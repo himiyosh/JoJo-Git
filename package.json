@@ -1,0 +1,17 @@
+{
+  "name": "jojo-git-guide",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "JoJo「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02 — Git 基礎入門 (Slidev)",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.16.0",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.39"
+  }
+}

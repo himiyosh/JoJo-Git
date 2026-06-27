@@ -1,0 +1,208 @@
+/* ============================================================
+   JoJo / Git 基礎入門 #02 — Dark Tech Theme
+   アクセント: グラデーション (amber #f9a13a → git-orange #f0502f)
+   方針: グラデは見出しキーワード/ラベル/装飾に限定。本文はソリッドで可読性優先。
+   ============================================================ */
+
+:root {
+  --brand-a: #f9a13a;
+  --brand-b: #f0502f;
+  --brand-grad: linear-gradient(90deg, var(--brand-a), var(--brand-b));
+  --bg-0: #07080d;
+  --bg-1: #0b0d15;
+  --ink: #e9edf6;
+  --ink-soft: #c6cdda;
+  --muted: #8b93a7;
+  --line: rgba(255, 255, 255, .08);
+}
+
+html { color-scheme: dark; }
+
+/* ---- Base slide surface ---- */
+.slidev-layout {
+  background:
+    radial-gradient(1200px 520px at 8% -12%, color-mix(in srgb, var(--brand-a) 15%, transparent), transparent 60%),
+    radial-gradient(1000px 520px at 112% 118%, color-mix(in srgb, var(--brand-b) 15%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  color: var(--ink);
+  font-family: 'Noto Sans JP', system-ui, sans-serif;
+  padding: 2.4rem 3rem;
+}
+/* faint grid overlay */
+.slidev-layout::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; opacity: .55; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask: radial-gradient(135% 135% at 0% 0%, black, transparent 78%);
+          mask: radial-gradient(135% 135% at 0% 0%, black, transparent 78%);
+}
+.slidev-layout > * { position: relative; z-index: 1; }
+
+/* ---- Typography ---- */
+.slidev-layout h1 { font-weight: 900; letter-spacing: .01em; line-height: 1.16; color: #f4f6fb; }
+.slidev-layout h2 { font-weight: 900; letter-spacing: .01em; color: #f1f4fa; }
+.slidev-layout h3 { font-weight: 700; color: #eaeefb; }
+.slidev-layout p, .slidev-layout li { color: var(--ink-soft); line-height: 1.7; }
+.slidev-layout strong { color: #ffffff; font-weight: 700; }
+.slidev-layout a { color: var(--brand-a); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--brand-a) 45%, transparent); }
+.slidev-layout code { font-family: 'JetBrains Mono', monospace; font-size: .92em; }
+.slidev-layout :not(pre) > code {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--line);
+  padding: .08em .4em; border-radius: .35em; color: #ffe2cf;
+}
+.slidev-layout blockquote {
+  border: 1px solid color-mix(in srgb, var(--brand-a) 26%, var(--line));
+  background: color-mix(in srgb, var(--brand-a) 7%, transparent);
+  padding: .6rem 1rem; border-radius: .5rem; color: var(--ink-soft);
+}
+.slidev-layout hr { border: none; border-top: 1px solid var(--line); margin: 1rem 0; }
+
+/* bullet markers in brand color */
+.slidev-layout ul > li::marker { color: var(--brand-a); }
+
+/* code blocks (ASCII 図 / コマンド) */
+.slidev-layout pre {
+  border: 1px solid var(--line); border-radius: .6rem;
+  font-size: .82rem; line-height: 1.55;
+}
+
+/* ---- Brand utilities ---- */
+.grad {
+  background: var(--brand-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: 'JetBrains Mono', monospace; font-weight: 800;
+  font-size: .8rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--brand-a);
+}
+.eyebrow::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--brand-a); box-shadow: 0 0 12px 2px var(--brand-a);
+}
+.muted { color: var(--muted); }
+.soft  { color: var(--ink-soft); }
+.glow-a { text-shadow: 0 0 26px color-mix(in srgb, var(--brand-a) 55%, transparent); }
+.lead { font-size: 1.15rem; color: var(--ink-soft); }
+
+/* ---- Chips (tags) ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .82rem;
+  padding: .38rem .72rem; border-radius: .6rem;
+  border: 1px solid color-mix(in srgb, var(--brand-a) 38%, var(--line));
+  background: color-mix(in srgb, var(--brand-a) 8%, transparent);
+  color: #f1e6dc; white-space: nowrap;
+}
+.chip .arrow { color: var(--brand-a); margin: 0 .15rem; }
+.chip-now {
+  border-color: var(--brand-b); color: #ffdccb;
+  box-shadow: 0 0 18px -4px var(--brand-b);
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+
+/* ---- Cards / grids ---- */
+.card {
+  border: 1px solid var(--line); border-radius: .85rem;
+  background: rgba(255, 255, 255, .025); padding: 1rem 1.15rem;
+}
+.card.accent { border-color: color-mix(in srgb, var(--brand-a) 45%, var(--line)); }
+.card.warn   { border-color: color-mix(in srgb, #f0502f 42%, var(--line)); background: color-mix(in srgb, #f0502f 6%, transparent); }
+.card.good   { border-color: color-mix(in srgb, #34d399 38%, var(--line)); background: color-mix(in srgb, #34d399 6%, transparent); }
+.card h3 { margin: 0 0 .35rem; }
+.card .k { font-family: 'JetBrains Mono', monospace; color: var(--brand-a); font-weight: 800; }
+.cols { display: grid; gap: 1rem; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.pro { color: #93e6c0; } /* good */
+.con { color: #f6a59b; } /* caution */
+
+/* ---- Timeline (横並びステップ) ---- */
+.tl { display: flex; align-items: stretch; gap: .5rem; }
+.tl-step {
+  flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: .7rem;
+  padding: .7rem .8rem; background: rgba(255, 255, 255, .02);
+  display: flex; flex-direction: column; gap: .25rem;
+}
+.tl-step .k { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.05rem; color: #eef1f8; }
+.tl-step .y { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted); }
+.tl-step .d { font-size: .82rem; color: var(--ink-soft); line-height: 1.5; }
+.tl-step.active {
+  border-color: var(--brand-b);
+  background: color-mix(in srgb, var(--brand-b) 12%, transparent);
+  box-shadow: 0 0 22px -6px var(--brand-b);
+}
+.tl-step.active .k { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tl-arrow { display: flex; align-items: center; color: var(--brand-a); font-weight: 800; }
+
+/* ---- Flow (4エリアのパイプライン / 手順) ---- */
+.flow { display: flex; align-items: stretch; gap: .35rem; flex-wrap: wrap; }
+.flow-step {
+  flex: 1; min-width: 116px; border: 1px solid var(--line); border-radius: .7rem;
+  padding: .7rem .75rem; background: rgba(255, 255, 255, .02);
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.flow-step .k { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .92rem; color: #eef1f8; }
+.flow-step .d { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+.flow-step.accent {
+  border-color: color-mix(in srgb, var(--brand-b) 50%, var(--line));
+  background: color-mix(in srgb, var(--brand-b) 10%, transparent);
+  box-shadow: 0 0 20px -7px var(--brand-b);
+}
+.flow-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; color: var(--brand-a); }
+.flow-arrow b { font-size: 1.1rem; line-height: 1; }
+.flow-arrow small { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--muted); margin-top: .25rem; white-space: nowrap; }
+
+/* ---- Cover ---- */
+.cover { display: flex; flex-direction: column; height: 100%; }
+.cover__top { display: flex; align-items: center; justify-content: space-between; }
+.cover__num { font-family: 'JetBrains Mono', monospace; font-size: .8rem; letter-spacing: .2em; color: var(--muted); }
+.cover__series {
+  margin-top: 2.2rem; font-size: .95rem; font-weight: 700; letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: .6rem; color: #a9b2c7;
+}
+.cover__series .tag {
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--brand-a);
+  border: 1px solid color-mix(in srgb, var(--brand-a) 45%, var(--line));
+  border-radius: .4rem; padding: .12rem .5rem;
+}
+.cover__title { margin: .7rem 0 0; font-size: 3.6rem; font-weight: 900; line-height: 1.1; }
+.cover__sub { margin-top: .8rem; font-size: 1.2rem; color: var(--ink-soft); font-weight: 500; }
+.cover__chips { margin-top: 1.4rem; }
+.cover__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.author { display: flex; align-items: center; gap: .7rem; }
+.author__avatar {
+  width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+  border: 1.5px solid color-mix(in srgb, var(--brand-a) 60%, transparent);
+  box-shadow: 0 0 18px -4px var(--brand-b);
+}
+.author__meta { display: flex; flex-direction: column; line-height: 1.25; }
+.author__meta small { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .22em; color: var(--brand-a); font-weight: 700; }
+.author__meta b { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.cover__url { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--muted); }
+
+/* ---- Section divider ---- */
+.slidev-layout.section { display: flex; flex-direction: column; justify-content: center; }
+.section__eyebrow { margin-bottom: .8rem; }
+.section__title { font-size: 2.8rem; font-weight: 900; line-height: 1.15; }
+.section__lead { margin-top: .8rem; font-size: 1.15rem; color: var(--ink-soft); max-width: 46ch; }
+
+/* ---- Mermaid: center & spacing ---- */
+.slidev-layout .mermaid { display: flex; justify-content: center; }
+.slidev-layout .mermaid svg { max-height: 360px; }
+
+/* ---- Tables ---- */
+.slidev-layout table { font-size: .9rem; border-collapse: collapse; }
+.slidev-layout th { color: var(--brand-a); border-bottom: 1px solid color-mix(in srgb, var(--brand-a) 40%, var(--line)); text-align: left; padding: .5rem .7rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.slidev-layout td { border-bottom: 1px solid var(--line); padding: .5rem .7rem; color: var(--ink-soft); }
+
+/* slightly smaller default heading top margin for content slides */
+.slidev-layout h1 { margin-bottom: .8rem; }
+
+/* spacing helpers used inline */
+.text-center { text-align: center; }
