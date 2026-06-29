@@ -403,15 +403,20 @@ class: section
 
 <div>
 
-```text
-【Before】
- ●──●──●        ← origin/main
-          \
-           ●    ← 私のコミット
+<div class="fig">
 
-【After】--ff-only
- ●──●──●──●     ← 一直線！
+```mermaid
+%%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
+gitGraph
+  commit
+  commit id:"origin/main"
+  branch fix
+  commit id:"私のコミット"
+  checkout main
+  merge fix
 ```
+
+</div>
 
 </div>
 
@@ -476,16 +481,13 @@ gitGraph
 
 <div class="fig">
 
-```text
-【Before】
- ●──●           ← 古い main
-     \
-      ● 8abd985
-
-【After】rebase
- ●──●──●──●     ← 最新 main
-           \
-           ● 7680301
+```mermaid
+%%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
+gitGraph
+  commit
+  commit id:"最新"
+  branch fix
+  commit id:"7680301"
 ```
 
 </div>
