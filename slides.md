@@ -227,11 +227,12 @@ class: section
 
 <div class="fig">
 
-```text
-  A ───── B ───── ● C
-(最初)          (最新)
-  │       │       │
-7a1c..  3f9d..  7680301
+```mermaid
+%%{init:{'gitGraph':{'showBranches':false,'mainBranchName':'main'}}}%%
+gitGraph
+  commit id:"7a1c"
+  commit id:"3f9d"
+  commit id:"7680301"
 ```
 
 </div>
@@ -265,11 +266,12 @@ class: section
 
 <div class="fig">
 
-```text
-        main ←(HEAD)
-          │
-A ── B ── ● C
-(古い)    (新しい)
+```mermaid
+%%{init:{'gitGraph':{'showBranches':false,'mainBranchName':'main'}}}%%
+gitGraph
+  commit id:"A"
+  commit id:"B"
+  commit id:"C ← HEAD"
 ```
 
 </div>
@@ -348,12 +350,16 @@ class: section
 
 <div class="fig">
 
-```text
-                a058279        c184b1f
-                   │              │
-origin/main:  ●──●──●──●──●   ← 3つ先
-                   │
-local main:   ●──●             ← 3つ遅れ
+```mermaid
+%%{init:{'gitGraph':{'mainBranchName':'origin/main'}}}%%
+gitGraph
+  commit
+  commit id:"a058279"
+  branch local
+  checkout origin/main
+  commit
+  commit
+  commit id:"c184b1f"
 ```
 
 </div>
