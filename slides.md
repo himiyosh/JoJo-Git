@@ -225,12 +225,16 @@ class: section
 
 <div>
 
+<div class="fig">
+
 ```text
   A ───── B ───── ● C
 (最初)          (最新)
   │       │       │
-7a1c..  3f9d..  7680301  ← 固有ID
+7a1c..  3f9d..  7680301
 ```
+
+</div>
 
 </div>
 
@@ -253,18 +257,22 @@ class: section
 - 新しいコミットで、付箋は **自動で前に進む**
 - `HEAD` ＝「**いま自分がいる場所**」の矢印
 
-<div class="note mt-4"><Ico name="bulb"/> たとえ ＝ 本に挟む <strong>付箋</strong>。ページは動かさず付箋を動かす</div>
+<div class="note mt-4"><Ico name="bulb"/> たとえ ＝ 本に挟む <strong>付箋</strong>。動かすのは付箋だけ</div>
 
 </div>
 
 <div>
 
+<div class="fig">
+
 ```text
-            main ←(HEAD)
-              │
-   A ──── B ──● C
- (古い)        (新しい)
+        main ←(HEAD)
+          │
+A ── B ── ● C
+(古い)    (新しい)
 ```
+
+</div>
 
 </div>
 
@@ -338,18 +346,22 @@ class: section
 
 <div class="lead mt-3"><code>Your branch is behind 'origin/main' by 3 commits</code> … のやつ。</div>
 
+<div class="fig">
+
 ```text
-                 a058279        c184b1f
-                    │              │
-origin/main:  ...●──●──●──●──●     ← サーバーは 3 つ先
-                    │
-local main:   ...●──●               ← 手元は 3 つ「遅れ(behind)」
+                a058279        c184b1f
+                   │              │
+origin/main:  ●──●──●──●──●   ← 3つ先
+                   │
+local main:   ●──●             ← 3つ遅れ
 ```
 
+</div>
+
 <div class="cols cols-3 mt-4">
-  <div class="card"><span class="k">behind（遅れ）</span><p>未取得コミットあり → <strong>pull</strong> で追いつく</p></div>
-  <div class="card"><span class="k">ahead（先行）</span><p>未送信コミットあり → <strong>push</strong> で送る</p></div>
-  <div class="card accent"><span class="k">diverged（乖離）</span><p>双方に独自 → <strong>merge / rebase</strong></p></div>
+  <div class="card"><span class="k">behind（遅れ）</span><p>未取得あり → <strong>pull</strong></p></div>
+  <div class="card"><span class="k">ahead（先行）</span><p>未送信あり → <strong>push</strong></p></div>
+  <div class="card accent"><span class="k">diverged（乖離）</span><p>双方に独自 → <strong>merge</strong></p></div>
 </div>
 
 <div class="tk concl">怖がらず、<strong>「いま、どこ?」</strong>を <code>git status</code> で見ればいい。</div>
@@ -375,7 +387,7 @@ class: section
 
 <div>
 
-**分岐していない**ときのマージ。新コミットを作らず付箋を <span class="nw">**前に滑らせるだけ**</span>。
+**分岐していない**ときのマージ。新コミットを作らず、<span class="nw">付箋を**前に滑らせるだけ**</span>。
 
 - <Ico name="check"/> 履歴が **一直線**（きれい）
 - <Ico name="check"/> 自分が相手の真上にあるときだけ
@@ -450,11 +462,13 @@ gitGraph
 
 コミットを <span class="nw">**別の土台に置き直す**</span>操作。歴史を一直線に保ちます。
 
-<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（`8abd985 → 7680301`）。中身が同じでも別物として作り直し ＝「歴史を書き換える」</div>
+<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（`8abd985`→`7680301`）。同じ中身でも別物＝「歴史を書き換える」</div>
 
 </div>
 
 <div>
+
+<div class="fig">
 
 ```text
 【Before】
@@ -465,8 +479,10 @@ gitGraph
 【After】rebase
  ●──●──●──●     ← 最新 main
            \
-            ● 7680301  ← ID変
+           ● 7680301
 ```
+
+</div>
 
 </div>
 
