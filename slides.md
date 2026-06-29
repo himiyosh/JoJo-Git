@@ -26,16 +26,11 @@ drawings:
 
   <div class="cover__series">
     <span class="tag">SERIES</span>
-    <span><span class="grad">「情報強者までいかずとも、情報弱者にならないためのコンテンツ」</span>シリーズ</span>
+    <span><span class="grad">「情報強者までいかずとも、<br>情報弱者にならないためのコンテンツ」</span>シリーズ</span>
   </div>
 
   <h1 class="cover__title">Git、<br><span class="grad glow-a">こわくない</span></h1>
-  <p class="cover__sub">〜 『付箋とスナップショット』で考える、Git の地図 〜</p>
-
-  <div class="cover__chips chip-row">
-    <span class="chip">Working Tree <span class="arrow">→</span> Staging <span class="arrow">→</span> Local <span class="arrow">→</span> Remote</span>
-    <span class="chip chip-now">迷ったら「いま、どこ?」</span>
-  </div>
+  <p class="cover__sub">〜 コマンドの丸暗記をやめて、仕組みで分かる 〜</p>
 
   <div class="cover__foot">
     <AuthorBadge />
@@ -49,35 +44,81 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 
 ---
 
-# このスライドのゴール <span class="grad">🎯</span>
+# <span class="kome">※</span> 免責事項 <span class="grad">Disclaimer</span>
+
+<div class="eyebrow">DISCLAIMER · 全シリーズ共通</div>
+
+<div class="stack mt-6">
+
+<div class="row warn">
+<div class="row__head">
+<span class="row__ico"><Ico name="warning"/></span>
+<span class="row__title">誤りがある可能性</span>
+</div>
+<div class="row__body">
+
+- <span class="nw">**かみ砕いた説明**</span>のため、正確さより**分かりやすさ**を優先しています
+- Git のバージョンや運用で挙動が変わる場合があります
+
+</div>
+</div>
+
+<div class="row">
+<div class="row__head">
+<span class="row__ico"><Ico name="search"/></span>
+<span class="row__title">一次情報で確認を</span>
+</div>
+<div class="row__body">
+
+- 重要な操作の前に、<span class="nw">**公式ドキュメント**</span>（git-scm.com）で確認を
+- 破壊的コマンド（`reset --hard` 等）は**手を動かす前に**裏取りを
+
+</div>
+</div>
+
+</div>
+
+<div class="tk concl">このシリーズは <strong>迷子にならないための地図</strong>。正確な現在地は <strong>一次情報</strong> で確かめてください。</div>
+
+---
+
+# このスライドのゴール <Ico name="target" class="h1ico"/>
 
 <div class="eyebrow">INTRO · ねらいと対象</div>
 
-<div class="cols cols-2 mt-6">
+<div class="stack mt-6">
 
-<div class="card accent">
+<div class="row accent">
+<div class="row__head">
+<span class="row__ico"><Ico name="help"/></span>
+<span class="row__title">こんな人向け</span>
+</div>
+<div class="row__body">
 
-### 🙋 こんな人向け
-- `git` を雰囲気で使っている。`add` / `commit` / `push` は分かるが **`rebase` で固まる**
-- `behind` / `detached HEAD` などのメッセージに毎回ドキッとする
-- 丸暗記でなく、**仕組み（なぜ動くか）** で理解したい
+- `add` / `commit` / `push` は分かるが <span class="nw">**`rebase` で固まる**</span>
+- `behind` / `detached HEAD` の表示に毎回ドキッとする
+- 丸暗記でなく<strong>仕組み（なぜ動くか）</strong>で理解したい
+
+</div>
+</div>
+
+<div class="row accent-b">
+<div class="row__head">
+<span class="row__ico"><Ico name="gift"/></span>
+<span class="row__title">持ち帰れること</span>
+</div>
+<div class="row__body">
+
+- Git の<strong>全体像（4つのエリア）</strong>という地図
+- <span class="nw">「ブランチ＝付箋・コミット＝写真」</span>という一生モノの比喩
+- **merge / rebase** の違いと安全な使い分け
+
+</div>
+</div>
 
 </div>
 
-<div class="card">
-
-### 🎁 持ち帰れること
-- Git の **全体像（4つのエリア）** という地図
-- 「**ブランチ = 付箋・コミット = 写真**」という一生使える比喩
-- **merge / rebase** の違いと「安全な使い分け」
-
-</div>
-
-</div>
-
-<div class="mt-6 lead">
-Git の内部実装には踏み込みません。<strong>たとえ話と図</strong>で、ゆっくり進みます。
-</div>
+<div class="tk concl">内部実装には踏み込みません。<strong>たとえ話と図</strong>で、ゆっくり進みます。</div>
 
 ---
 layout: section
@@ -92,7 +133,7 @@ class: section
 
 ---
 
-# Git の4つのエリア
+# Git の4つのエリア <Ico name="map" class="h1ico"/>
 
 <div class="eyebrow">THE MAP</div>
 
@@ -103,7 +144,7 @@ class: section
   <div class="flow-arrow"><b>→</b><small>git commit</small></div>
   <div class="flow-step"><span class="k">Local Repo</span><span class="d">.git ／ 自分の履歴</span></div>
   <div class="flow-arrow"><b>→</b><small>git push</small></div>
-  <div class="flow-step accent"><span class="k">Remote Repo</span><span class="d">origin ／ 共有履歴</span></div>
+  <div class="flow-step accent"><span class="k">Remote</span><span class="d">origin ／ 共有履歴</span></div>
 </div>
 
 <div class="mt-5">
@@ -117,17 +158,17 @@ class: section
 
 </div>
 
-<div class="mt-4 lead">コマンドは、この <strong>“引っ越し”</strong> を指示しているだけ。</div>
+<div class="tk concl">コマンドは、この <strong>“引っ越し”</strong> を指示しているだけ。</div>
 
 ---
 
-# なぜ Git は難しく感じる?
+# 用語が多いだけ。核は2つ <Ico name="bulb" class="h1ico"/>
 
 <div class="cols cols-2 mt-5">
 
 <div class="card warn">
 
-### ❌ よくある誤解
+### <Ico name="warning"/> よくある誤解
 - コマンドを **丸暗記** しないといけない
 - ブランチ ＝ **フォルダのコピー**
 - rebase は **黒魔術** で危険そう
@@ -136,27 +177,21 @@ class: section
 
 <div class="card good">
 
-### ✅ 実は…
-- **用語が多いだけ**。やっていることは単純
-- 核は **たった2つの比喩** で 8 割わかる
-- 仕組みが分かれば rebase も **こわくない**
+### <Ico name="check"/> 実は…
+- **用語が多いだけ**。やることは単純
+- 核は **2つの比喩** で 8 割わかる
+- 仕組みが分かれば <span class="nw">rebase も怖くない</span>
 
 </div>
 
 </div>
 
 <div class="cols cols-2 mt-6">
-  <div class="card accent text-center">
-    <div style="font-size:1.9rem">📸</div>
-    <div class="grad" style="font-weight:800;font-size:1.05rem">コミット ＝ スナップショット</div>
-  </div>
-  <div class="card accent text-center">
-    <div style="font-size:1.9rem">🔖</div>
-    <div class="grad" style="font-weight:800;font-size:1.05rem">ブランチ ＝ 付箋</div>
-  </div>
+  <div class="card accent text-center"><Ico name="camera" size="30" /><div class="grad" style="font-weight:800;margin-top:.3rem">コミット ＝ スナップショット</div></div>
+  <div class="card accent text-center"><Ico name="bookmark" size="30" /><div class="grad" style="font-weight:800;margin-top:.3rem">ブランチ ＝ 付箋</div></div>
 </div>
 
-<div class="mt-5 text-center lead">この <strong>2つ</strong> を、次の章で先に固めます。</div>
+<div class="tk concl">この <strong>2つ</strong> を、次の章で先に固めます。</div>
 
 ---
 layout: section
@@ -171,7 +206,7 @@ class: section
 
 ---
 
-# コミット ＝ スナップショット <span class="grad">📸</span>
+# コミット ＝ スナップショット <Ico name="camera" class="h1ico"/>
 
 <div class="eyebrow">MODEL 1</div>
 
@@ -179,12 +214,12 @@ class: section
 
 <div>
 
-変更の <strong>「写真」</strong>。各コミットに <strong>固有 ID</strong>（`7680301` のようなハッシュ）が付きます。
+変更の <span class="nw">**「写真」**</span>。各コミットに <strong>固有 ID</strong>（`7680301` のようなハッシュ）が付きます。
 
-- 差分ではなく「その時点の **全体像**」を記録
-- 一度撮った写真は **変わらない**（履歴は積み上がるだけ）
+- 差分でなく「その時点の **全体像**」を記録
+- 一度撮った写真は **変わらない**（履歴は積み上がる）
 
-<div class="mt-3 muted">＝ ゲームの <strong>セーブポイント</strong></div>
+<div class="note mt-4"><Ico name="bulb"/> たとえ ＝ ゲームの <strong>セーブポイント</strong></div>
 
 </div>
 
@@ -192,18 +227,20 @@ class: section
 
 ```text
   A ───── B ───── ● C
-(最初)          (最新コミット)
-  │       │        │
-7a1c..  3f9d..   7680301   ← 固有ID
+(最初)          (最新)
+  │       │       │
+7a1c..  3f9d..  7680301  ← 固有ID
 ```
 
 </div>
 
 </div>
 
+<div class="tk concl">コミットは消えない。だから <strong>安心して積める</strong>。</div>
+
 ---
 
-# ブランチ ＝ 付箋（ポインタ）<span class="grad">🔖</span>
+# ブランチ ＝ 付箋（ポインタ）<Ico name="bookmark" class="h1ico"/>
 
 <div class="eyebrow">MODEL 2</div>
 
@@ -211,13 +248,12 @@ class: section
 
 <div>
 
-ブランチは **フォルダのコピーではありません**。<br>
-**コミットを指す、軽い付箋** です。
+ブランチは **フォルダのコピーではありません**。<span class="nw">**コミットを指す軽い付箋**</span>です。
 
-- 新しいコミットをすると、付箋が **自動で前に進む**
-- `HEAD` ＝「**いま自分がいる場所**」を指す矢印
+- 新しいコミットで、付箋は **自動で前に進む**
+- `HEAD` ＝「**いま自分がいる場所**」の矢印
 
-<div class="mt-3 muted">＝ 本に挟む <strong>付箋</strong>。ページ（コミット）は動かさず、付箋（ブランチ）を動かす</div>
+<div class="note mt-4"><Ico name="bulb"/> たとえ ＝ 本に挟む <strong>付箋</strong>。ページは動かさず付箋を動かす</div>
 
 </div>
 
@@ -234,9 +270,11 @@ class: section
 
 </div>
 
+<div class="tk concl">ブランチ作成は <strong>一瞬</strong>。付箋を1枚足すだけだから。</div>
+
 ---
 
-# 基本用語を“地図”に置く
+# 基本用語を“地図”に置く <Ico name="compass" class="h1ico"/>
 
 <div class="eyebrow">VOCABULARY</div>
 
@@ -252,7 +290,7 @@ class: section
 
 </div>
 
-<div class="mt-5 lead">この <strong>5語</strong> が地図の“地名”。以降は、この上を動くだけ。</div>
+<div class="tk concl">この <strong>5語</strong> が地図の“地名”。以降は、この上を動くだけ。</div>
 
 ---
 layout: section
@@ -267,61 +305,54 @@ class: section
 
 ---
 
-# fetch / pull / push
+# fetch / pull / push <Ico name="swap" class="h1ico"/>
 
 <div class="eyebrow">SYNC</div>
 
-<div class="mt-4">
+<div class="stack gap-sm mt-4">
 
-```text
-           fetch（取ってくるだけ・作業に影響しない）
- origin ───────────────────────────▶ origin/main（手元の「写し」）
+<div class="row">
+<div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title">git fetch</span></div>
+<div class="row__body">取得 <strong>するだけ</strong>（手元は変えない）。<span class="nw">＝ ポストを見るだけ</span></div>
+</div>
 
-           pull = fetch ＋ merge（取ってきて、自分のブランチに合流まで）
+<div class="row">
+<div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
+<div class="row__body"><span class="nw">`fetch` ＋ 合流</span>。<span class="nw">＝ 取ってきて机に広げる</span></div>
+</div>
 
-           push（自分のコミットを送る）
- local main ────────────────────────▶ origin/main
-```
+<div class="row accent-b">
+<div class="row__head"><span class="row__ico"><Ico name="upload"/></span><span class="row__title">git push</span></div>
+<div class="row__body">自分のコミットを <strong>送る</strong>。<span class="nw">＝ ポストに投函</span></div>
+</div>
 
 </div>
 
-<div class="mt-3">
-
-| コマンド | やること | たとえ |
-|---|---|---|
-| `git fetch` | 取得 **するだけ**（手元は変えない） | ポストを見るだけ |
-| `git pull` | `fetch` ＋ 自分のブランチに **合流** | 取ってきて机に広げる |
-| `git push` | 自分のコミットを **送る** | ポストに投函 |
-
-</div>
-
-<blockquote class="mt-4">💡 <code>git fetch</code> は安全（作業に影響なし）。まず fetch して状況を見てから動くのが定石。</blockquote>
+<div class="tk concl"><Ico name="bulb"/> <code>fetch</code> は安全。まず取って <strong>状況を見てから</strong>動くのが定石。</div>
 
 ---
 
-# ahead / behind（先行・遅れ）
+# ahead / behind（先行・遅れ）<Ico name="warning" class="h1ico"/>
 
-<div class="eyebrow">⚠ つまずきポイント</div>
+<div class="eyebrow">つまずきポイント</div>
 
 <div class="lead mt-3"><code>Your branch is behind 'origin/main' by 3 commits</code> … のやつ。</div>
-
-<div class="mt-4">
 
 ```text
                  a058279        c184b1f
                     │              │
-origin/main:  ...●──●──●──●──●     ← サーバーは 3 つ先に進んでいる
+origin/main:  ...●──●──●──●──●     ← サーバーは 3 つ先
                     │
-local main:   ...●──●               ← 手元の main は 3 つ「遅れ (behind)」
+local main:   ...●──●               ← 手元は 3 つ「遅れ(behind)」
 ```
 
+<div class="cols cols-3 mt-4">
+  <div class="card"><span class="k">behind（遅れ）</span><p>未取得コミットあり → <strong>pull</strong> で追いつく</p></div>
+  <div class="card"><span class="k">ahead（先行）</span><p>未送信コミットあり → <strong>push</strong> で送る</p></div>
+  <div class="card accent"><span class="k">diverged（乖離）</span><p>双方に独自 → <strong>merge / rebase</strong></p></div>
 </div>
 
-<div class="cols cols-3 mt-4">
-  <div class="card"><span class="k">behind（遅れ）</span><div class="mt-1">サーバーに未取得コミット → <strong>pull</strong> で追いつく</div></div>
-  <div class="card"><span class="k">ahead（先行）</span><div class="mt-1">自分に未送信コミット → <strong>push</strong> で送る</div></div>
-  <div class="card accent"><span class="k">diverged（乖離）</span><div class="mt-1">双方に独自コミット → <strong>merge / rebase</strong>（次章）</div></div>
-</div>
+<div class="tk concl">怖がらず、<strong>「いま、どこ?」</strong>を <code>git status</code> で見ればいい。</div>
 
 ---
 layout: section
@@ -336,7 +367,7 @@ class: section
 
 ---
 
-# fast-forward（FF）— 付箋を滑らせるだけ
+# fast-forward ＝ 付箋を滑らせるだけ <Ico name="branch" class="h1ico"/>
 
 <div class="eyebrow">MERGE · 分岐なし</div>
 
@@ -344,12 +375,11 @@ class: section
 
 <div>
 
-**分岐していない** ときのマージ。<br>
-新しいマージコミットを作らず、ブランチの付箋を **前に滑らせるだけ**。
+**分岐していない**ときのマージ。新コミットを作らず付箋を <span class="nw">**前に滑らせるだけ**</span>。
 
-- ✅ 履歴が **一直線** になる（きれい）
-- ✅ 「自分が相手の真上にある」ときだけ可能
-- `--ff-only` で **意図しないマージを防ぐ**
+- <Ico name="check"/> 履歴が **一直線**（きれい）
+- <Ico name="check"/> 自分が相手の真上にあるときだけ
+- `--ff-only` で <span class="nw">意図しないマージを防ぐ</span>
 
 </div>
 
@@ -361,17 +391,19 @@ class: section
           \
            ●    ← 私のコミット
 
-【After】git merge --ff-only
- ●──●──●──●     ← 付箋を滑らせて一直線！
+【After】--ff-only
+ ●──●──●──●     ← 一直線！
 ```
 
 </div>
 
 </div>
 
+<div class="tk concl">分岐していなければ、合流は <strong>付箋移動</strong> で済む。</div>
+
 ---
 
-# merge（3-way）— ◆ マージコミット
+# merge ＝ ◆ で2本を1つに <Ico name="merge" class="h1ico"/>
 
 <div class="eyebrow">MERGE · 分岐あり</div>
 
@@ -379,11 +411,10 @@ class: section
 
 <div>
 
-**両方が分岐** しているときのマージ。<br>
-2 つの親を持つ **マージコミット ◆** が作られます。
+**両方が分岐**しているときの合流。2つの親を持つ <span class="nw">**マージコミット ◆**</span> ができます。
 
-- ⭕ いつ・どのブランチを合流したか **履歴に残る**
-- ⚠️ マージコミットが増えて **履歴が複雑** になりがち
+- <Ico name="check"/> いつ・何を合流したか **履歴に残る**
+- <Ico name="warning"/> ◆ が増えて **複雑**になりがち
 
 </div>
 
@@ -396,7 +427,6 @@ gitGraph
    branch feature
    checkout feature
    commit id: "C"
-   commit id: "D"
    checkout main
    commit id: "E"
    merge feature id: "M"
@@ -406,9 +436,11 @@ gitGraph
 
 </div>
 
+<div class="tk concl">共同作業の合流は <strong>merge</strong> が安全。記録が残る。</div>
+
 ---
 
-# rebase — コミットを別の土台に置き直す
+# rebase ＝ 土台を置き直す <Ico name="rebase" class="h1ico"/>
 
 <div class="eyebrow">REBASE</div>
 
@@ -416,35 +448,35 @@ gitGraph
 
 <div>
 
-コミットを **「別の土台の上に置き直す」** 操作。歴史を一直線に保つために使います。
+コミットを <span class="nw">**別の土台に置き直す**</span>操作。歴史を一直線に保ちます。
 
-<blockquote>⚠️ <strong>重要</strong>：rebase すると <strong>コミット ID が変わる</strong>（<code>8abd985 → 7680301</code>）。中身が同じでも「別の土台＝別物」として作り直されるため。</blockquote>
-
-<div class="mt-2 muted">＝ 積み木を <strong>別の土台に積み直す</strong></div>
+<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（`8abd985 → 7680301`）。中身が同じでも別物として作り直し ＝「歴史を書き換える」</div>
 
 </div>
 
 <div>
 
 ```text
-【Before】私のコミットは古い土台の上
- ●──●            ← 古い main
+【Before】
+ ●──●           ← 古い main
      \
-      ● 8abd985  ← 私のコミット
+      ● 8abd985
 
-【After】git rebase origin/main
- ●──●──●──●      ← 最新 origin/main
+【After】rebase
+ ●──●──●──●     ← 最新 main
            \
-            ● 7680301  ← ID が変わり置き直し
+            ● 7680301  ← ID変
 ```
 
 </div>
 
 </div>
 
+<div class="tk concl">＝ 積み木を <strong>別の土台に積み直す</strong>。中身は同じ、足元が変わる。</div>
+
 ---
 
-# merge vs rebase 使い分け
+# merge vs rebase：黄金ルール <Ico name="scales" class="h1ico"/>
 
 <div class="eyebrow">GOLDEN RULE</div>
 
@@ -452,14 +484,14 @@ gitGraph
 
 | | merge | rebase |
 |---|---|---|
-| 履歴の形 | 分岐＆合流が残る（◆） | **一直線** になる |
-| コミット ID | 変わらない | **変わる**（作り直し） |
-| 共有済みブランチ | ✅ 安全 | ⚠️ 危険 |
-| 向いている場面 | 共同作業の合流 | **自分専用ブランチ** を最新追従 |
+| 履歴の形 | 分岐＆合流（◆） | **一直線** |
+| コミット ID | 変わらない | **変わる** |
+| 共有済みブランチ | 安全 | 危険 |
+| 向く場面 | 共同作業の合流 | <span class="nw">自分専用</span>を最新追従 |
 
 </div>
 
-<blockquote class="mt-5">🔑 <strong>黄金ルール</strong>：「<strong>まだ push していない／自分しか使っていないブランチ</strong>」だけ rebase する。<br>共有済み（push 済み）のブランチを rebase すると、相手の履歴と食い違って事故になります。</blockquote>
+<div class="tk concl"><Ico name="bulb"/> <strong>まだ push していない</strong>ブランチだけ rebase。共有後は merge。</div>
 
 ---
 layout: section
@@ -474,33 +506,29 @@ class: section
 
 ---
 
-# 一連の流れ（4 ステップ）
+# 一連の流れ（4 ステップ）<Ico name="terminal" class="h1ico"/>
 
 <div class="eyebrow">WALKTHROUGH</div>
 
-<div class="mt-3">状況：local <code>main</code> が <code>origin/main</code> より 3 コミット遅れ。そこに自分の修正 1 個。</div>
+<div class="mt-3">状況：local <code>main</code> が 3 コミット遅れ ＋ 自分の修正 1 個。</div>
 
 <div class="flow mt-4">
-  <div class="flow-step"><span class="k">① 出発点</span><span class="d">main が3つ遅れ＋自分の修正</span></div>
+  <div class="flow-step"><span class="k">① 出発点</span><span class="d">3つ遅れ＋修正</span></div>
   <div class="flow-arrow"><b>→</b><small>rebase</small></div>
-  <div class="flow-step"><span class="k">② 置き直し</span><span class="d">最新の上へ（ID変わる）</span></div>
-  <div class="flow-arrow"><b>→</b><small>merge --ff-only</small></div>
-  <div class="flow-step"><span class="k">③ FF</span><span class="d">付箋を滑らせる</span></div>
+  <div class="flow-step"><span class="k">② 置き直し</span><span class="d">最新の上へ</span></div>
+  <div class="flow-arrow"><b>→</b><small>ff-only</small></div>
+  <div class="flow-step"><span class="k">③ FF</span><span class="d">付箋を滑らせ</span></div>
   <div class="flow-arrow"><b>→</b><small>push</small></div>
-  <div class="flow-step accent"><span class="k">④ 反映</span><span class="d">サーバーへ送信</span></div>
+  <div class="flow-step accent"><span class="k">④ 反映</span><span class="d">サーバーへ</span></div>
 </div>
 
-<div class="mt-4">
-
-```text
-② git rebase origin/main   私のコミットを最新の上に置き直す
-③ git merge --ff-only      main の付箋を 7680301 まで滑らせる
-④ git push origin main     一直線のままサーバーへ
+```bash
+git rebase origin/main    # ② 私のコミットを最新の上に置き直す
+git merge --ff-only fix    # ③ main の付箋を滑らせる
+git push origin main       # ④ 一直線のままサーバーへ
 ```
 
-</div>
-
-<div class="mt-3 lead">結果：マージコミットを作らず、<span class="grad" style="font-weight:700">きれいな一直線</span> で反映できました。</div>
+<div class="tk concl">マージコミットなしの <strong>きれいな一直線</strong> で反映完了。</div>
 
 ---
 layout: section
@@ -515,7 +543,7 @@ class: section
 
 ---
 
-# 困ったときの用語集
+# 困ったときの用語集 <Ico name="conflict" class="h1ico"/>
 
 <div class="eyebrow">RESCUE</div>
 
@@ -523,18 +551,20 @@ class: section
 
 | 用語 | 意味 | 対処 |
 |---|---|---|
-| **detached HEAD** | ブランチでなく特定コミットを直接指す状態 | `git switch -c 新ブランチ` で救出 |
-| **conflict（衝突）** | 同じ箇所を両方が変更して合流できない | 手で直して `git add` → 続行 |
-| **stash** | 作業中の変更を一時退避する棚 | `git stash` 退避 / `git stash pop` 復帰 |
-| **reset --soft** | コミット位置だけ戻す（変更は残す） | やり直しに使う（安全） |
-| **reset --hard** | ⚠️ 変更ごと完全に戻す（破壊的） | 取り消せないので慎重に |
-| **HEAD~1** | 「1 つ前のコミット」 | `HEAD~2` なら 2 つ前 |
+| **detached HEAD** | 特定コミットを直接指す状態 | `git switch -c 新` で救出 |
+| **conflict** | 同じ箇所を両方変更 | 手で直し `git add` → 続行 |
+| **stash** | 作業中の変更を一時退避 | `stash` / `stash pop` |
+| **reset --soft** | 位置だけ戻す（変更は残る） | やり直し（安全） |
+| **reset --hard** | 変更ごと戻す（破壊的） | 取り消せない・慎重に |
+| **HEAD~1** | 1つ前のコミット | `HEAD~2` は2つ前 |
 
 </div>
 
+<div class="tk concl">名前を知れば、半分は解決。<strong>慌てない</strong>。</div>
+
 ---
 
-# よく使うコマンド早見表
+# よく使うコマンド早見表 <Ico name="terminal" class="h1ico"/>
 
 <div class="eyebrow">CHEATSHEET</div>
 
@@ -544,11 +574,11 @@ class: section
 
 | コマンド | 何をする |
 |---|---|
-| `git status` | いまの状態（変更・ahead/behind） |
-| `git branch --show-current` | 今いるブランチ名 |
-| `git fetch origin main` | サーバーの最新を取得（影響なし） |
-| `git log --oneline -5` | 直近 5 コミットを 1 行で |
-| `git log --oneline A..B` | A になく B にあるコミット |
+| `git status` | いまの状態・ahead/behind |
+| `git branch` | 今いるブランチ |
+| `git fetch` | 最新を取得（影響なし） |
+| `git log --oneline` | 履歴を1行ずつ |
+| `git log A..B` | A になく B にある差 |
 
 </div>
 
@@ -556,17 +586,17 @@ class: section
 
 | コマンド | 何をする |
 |---|---|
-| `git merge-base A B` | A と B の共通祖先 |
-| `git checkout -b 新` | ブランチを作って移動 |
-| `git rebase origin/main` | 最新 main の上に置き直す |
-| `git merge --ff-only 〜` | FF だけ許可（安全） |
-| `git push origin main` | main をサーバーへ |
+| `git merge-base A B` | 共通祖先 |
+| `git checkout -b 新` | 作って移動 |
+| `git rebase main` | 上に置き直す |
+| `git merge --ff-only` | FF だけ許可 |
+| `git push origin main` | サーバーへ |
 
 </div>
 
 </div>
 
-<blockquote class="mt-4">困ったら <code>git status</code> で「<strong>いま、どこ?</strong>」を確認。</blockquote>
+<div class="tk concl">困ったら <code>git status</code>。<strong>「いま、どこ?」</strong>に戻る。</div>
 
 ---
 layout: section
@@ -579,63 +609,48 @@ class: section
 
 ---
 
-# 7つのメンタルモデル（これだけ覚える）
+# これだけ覚える：7つの核 <Ico name="check" class="h1ico"/>
 
 <div class="eyebrow">RECAP</div>
 
-<div class="cols cols-2 mt-4">
-
-<div class="card">
-
-1. **コミット** = 写真（固有 ID）
-2. **ブランチ** = 写真を指す付箋
-3. **HEAD** = 現在地
-4. **fast-forward** = 付箋を滑らせるだけ
-
+<div class="pillars mt-4">
+  <div class="pillar"><span class="pillar__k">commit</span><span class="pillar__d">写真（固有ID）。一度撮れば<strong>消えない</strong></span></div>
+  <div class="pillar"><span class="pillar__k">branch</span><span class="pillar__d">写真を指す<strong>付箋</strong>。作成は一瞬</span></div>
+  <div class="pillar"><span class="pillar__k">HEAD</span><span class="pillar__d">いまの<strong>現在地</strong></span></div>
+  <div class="pillar"><span class="pillar__k">fast-forward</span><span class="pillar__d">付箋を<strong>滑らせるだけ</strong>（分岐なし）</span></div>
+  <div class="pillar"><span class="pillar__k">merge / rebase</span><span class="pillar__d">合流。◆ が残る ／ 一直線に置き直す</span></div>
+  <div class="pillar b"><span class="pillar__k">fetch / push</span><span class="pillar__d">fetch は安全 ／ <strong>push 前だけ</strong> rebase</span></div>
 </div>
 
-<div class="card">
-
-5. **merge** = 2 本を合流（◆ が増える）
-6. **rebase** = 土台を置き直す（ID 変わる・push 前だけ）
-7. **fetch** 安全 / **push** 送信 / **pull** = fetch + merge
-
-</div>
-
-</div>
-
-<div class="mt-5 text-center lead">この 7 つで <code>behind/ahead</code>・<code>FF</code>・<code>rebase</code> の会話は、ほぼ読める。</div>
+<div class="tk concl">この核で <code>behind</code>・<code>FF</code>・<code>rebase</code> の会話は、ほぼ読める。</div>
 
 ---
 
-# 次の一歩 & 情報弱者にならないために
+# 次の一歩 & 迷子にならないために <Ico name="rocket" class="h1ico"/>
 
 <div class="cols cols-2 mt-4">
 
 <div class="card accent">
 
-### 🚀 まず試すなら
-- ブランチを 1 つ切って `git log --oneline` で履歴を眺める
-- `git fetch` してから `git status`（安全に状況把握）
-- 自分用ブランチで `git rebase` を **1 回体験** してみる
+### <Ico name="rocket"/> まず試すなら
+- ブランチを1つ切り `git log --oneline` で履歴を眺める
+- `git fetch` → `git status` で安全に状況把握
+- 自分用ブランチで `rebase` を **1回体験**
 
 </div>
 
 <div class="card">
 
-### 📚 キャッチアップのコツ
-- 迷ったら「**いま、どこ?**」（`status` / `HEAD`）
-- 英語のエラーメッセージも **読んでみる**
-- 内部実装より、まず **比喩** で全体像を
+### <Ico name="book"/> キャッチアップ
+- 一次情報：<a class="doc" href="https://git-scm.com" target="_blank">git-scm.com</a>（公式 Book）
+- 迷ったら「**いま、どこ?**」（`status`/`HEAD`）
+- 英語のエラーも **読んでみる**
 
 </div>
 
 </div>
 
-<blockquote class="mt-6">
-全部のコマンドを覚えなくていい。<strong>地図（4エリア＋付箋＋写真）</strong> さえ持っていれば、新しい操作も迷子になりません。<br>
-—— それが「情報弱者にならない」ということ。
-</blockquote>
+<div class="tk concl">全部覚えなくていい。<strong>地図</strong>さえあれば迷子にならない ── それが「情報弱者にならない」。</div>
 
 ---
 layout: center
@@ -647,7 +662,7 @@ class: section
 <BrandLogo size="lg" />
 
 <div class="mt-6" style="font-size: 1.8rem; font-weight: 900">
-ありがとうございました <span class="grad">🙌</span>
+ありがとうございました <Ico name="thumbsup" class="h1ico"/>
 </div>
 
 <div class="cover__series mt-4" style="justify-content:center">
