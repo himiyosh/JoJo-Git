@@ -50,7 +50,7 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 
 <div class="stack mt-6">
 
-<div class="row warn">
+<div class="row accent-b">
 <div class="row__head">
 <span class="row__ico"><Ico name="warning"/></span>
 <span class="row__title">誤りがある可能性</span>
@@ -63,7 +63,7 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 </div>
 </div>
 
-<div class="row">
+<div class="row accent">
 <div class="row__head">
 <span class="row__ico"><Ico name="search"/></span>
 <span class="row__title">一次情報で確認を</span>
@@ -146,7 +146,7 @@ class: section
   <div class="flow-arrow"><b>→</b><small>git commit</small></div>
   <div class="flow-step"><span class="k">Local Repo</span><span class="d">.git ／ 自分の履歴</span></div>
   <div class="flow-arrow"><b>→</b><small>git push</small></div>
-  <div class="flow-step accent"><span class="k">Remote</span><span class="d">origin ／ 共有履歴</span></div>
+  <div class="flow-step"><span class="k">Remote</span><span class="d">origin ／ 共有履歴</span></div>
 </div>
 
 <div class="mt-5">
@@ -329,12 +329,12 @@ class: section
 
 <div class="stack gap-sm mt-4">
 
-<div class="row">
+<div class="row accent">
 <div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title">git fetch</span></div>
 <div class="row__body">取得 <strong>するだけ</strong>（手元は変えない）。<span class="nw">＝ ポストを見るだけ</span></div>
 </div>
 
-<div class="row">
+<div class="row accent">
 <div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
 <div class="row__body"><span class="nw">`fetch` ＋ 合流</span>。<span class="nw">＝ 取ってきて机に広げる</span></div>
 </div>
@@ -373,8 +373,8 @@ gitGraph
 </div>
 
 <div class="cols cols-3 mt-4">
-  <div class="card"><span class="k">behind（遅れ）</span><p>未取得あり → <strong>pull</strong></p></div>
-  <div class="card"><span class="k">ahead（先行）</span><p>未送信あり → <strong>push</strong></p></div>
+  <div class="card accent"><span class="k">behind（遅れ）</span><p>未取得あり → <strong>pull</strong></p></div>
+  <div class="card accent"><span class="k">ahead（先行）</span><p>未送信あり → <strong>push</strong></p></div>
   <div class="card accent"><span class="k">diverged（乖離）</span><p>双方に独自 → <strong>merge</strong></p></div>
 </div>
 
@@ -555,7 +555,7 @@ class: section
   <div class="flow-arrow"><b>→</b><small>ff-only</small></div>
   <div class="flow-step"><span class="k">③ FF</span><span class="d">付箋を滑らせ</span></div>
   <div class="flow-arrow"><b>→</b><small>push</small></div>
-  <div class="flow-step accent"><span class="k">④ 反映</span><span class="d">サーバーへ</span></div>
+  <div class="flow-step"><span class="k">④ 反映</span><span class="d">サーバーへ</span></div>
 </div>
 
 ```bash
@@ -659,7 +659,7 @@ class: section
   <div class="pillar"><span class="pillar__k">HEAD</span><span class="pillar__d">いまの<strong>現在地</strong></span></div>
   <div class="pillar"><span class="pillar__k">fast-forward</span><span class="pillar__d">付箋を<strong>滑らせるだけ</strong>（分岐なし）</span></div>
   <div class="pillar"><span class="pillar__k">merge / rebase</span><span class="pillar__d">合流。◆ が残る ／ 一直線に置き直す</span></div>
-  <div class="pillar b"><span class="pillar__k">fetch / push</span><span class="pillar__d">fetch は安全 ／ <strong>push 前だけ</strong> rebase</span></div>
+  <div class="pillar"><span class="pillar__k">fetch / push</span><span class="pillar__d">fetch は安全 ／ <strong>push 前だけ</strong> rebase</span></div>
 </div>
 
 <div class="tk concl">この核で <code>behind</code>・<code>FF</code>・<code>rebase</code> の会話は、ほぼ読める。</div>
@@ -679,7 +679,7 @@ class: section
 
 </div>
 
-<div class="card">
+<div class="card accent">
 
 ### <Ico name="book"/> キャッチアップ
 - 一次情報：<a class="doc" href="https://git-scm.com" target="_blank">git-scm.com</a>（公式 Book）
