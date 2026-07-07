@@ -618,6 +618,11 @@ html { color-scheme: dark; }
 .fig pre { display: inline-block; width: auto; margin: 0; }
 .fig pre code { white-space: pre; }
 
+/* gitGraph は既定で小さく描かれる → 図を主役サイズに拡大（履歴の流れが読める大きさに）。
+   全幅図（p13 等）は大きめ、2カラム内の図は列幅を尊重して控えめに。 */
+.fig .mermaid { transform: scale(1.34); transform-origin: center; }
+.cols .fig .mermaid, .cols .mermaid { transform: scale(1.12); transform-origin: center; }
+
 /* ── コンセプト図: 比喩を“実際に”描く（抽象 gitGraph チェーンの置換）── */
 .figwrap { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; min-height: 240px; }
 .figcap { margin-top: .95rem; text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.7; max-width: 23em; word-break: auto-phrase; }

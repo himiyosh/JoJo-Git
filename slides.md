@@ -336,21 +336,23 @@ class: section
 
 <div class="eyebrow">SYNC</div>
 
-<div class="stack gap-sm mt-4">
+<div class="lead mt-3">初回だけ <code>git clone</code> ＝ <span class="nw">リポジトリを<strong>丸ごと複製</strong></span>（履歴も作業ファイルも <code>origin</code> 設定も）。<span class="nw">2 回目以降の取得が <code>fetch</code></span>。</div>
+
+<div class="stack gap-sm mt-3">
 
 <div class="row accent">
 <div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title">git fetch</span></div>
-<div class="row__body">取得 <strong>するだけ</strong>（手元は変えない）。<span class="nw">＝ ポストを見るだけ</span></div>
+<div class="row__body">取得 <strong>するだけ</strong>（手元は変えない） <span class="nw">＝ ポストを見るだけ</span></div>
 </div>
 
 <div class="row accent">
 <div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
-<div class="row__body"><span class="nw">`fetch` ＋ 合流</span>。<span class="nw">＝ 取ってきて机に広げる</span></div>
+<div class="row__body"><span class="nw">`fetch` ＋ 合流</span> <span class="nw">＝ 取ってきて机に広げる</span></div>
 </div>
 
 <div class="row accent-b">
 <div class="row__head"><span class="row__ico"><Ico name="upload"/></span><span class="row__title">git push</span></div>
-<div class="row__body">自分のコミットを <strong>送る</strong>。<span class="nw">＝ ポストに投函</span></div>
+<div class="row__body">自分のコミットを <strong>送る</strong> <span class="nw">＝ ポストに投函</span></div>
 </div>
 
 </div>
@@ -370,13 +372,12 @@ class: section
 ```mermaid
 %%{init:{'gitGraph':{'mainBranchName':'origin/main'}}}%%
 gitGraph
-  commit
-  commit id:"a058279"
+  commit id:"a05"
   branch local
   checkout origin/main
-  commit
-  commit
-  commit id:"c184b1f"
+  commit id:"92b"
+  commit id:"5c2"
+  commit id:"c18"
 ```
 
 </div>
@@ -427,10 +428,10 @@ class: section
 ```mermaid
 %%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
 gitGraph
-  commit
-  commit id:"origin/main"
+  commit id:"A"
+  commit id:"B"
   branch fix
-  commit id:"私のコミット"
+  commit id:"C"
   checkout main
   merge fix
 ```
@@ -503,7 +504,7 @@ gitGraph
 ```mermaid
 %%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
 gitGraph
-  commit
+  commit id:"土台"
   commit id:"最新"
   branch fix
   commit id:"7680301"
