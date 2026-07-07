@@ -347,7 +347,7 @@ class: section
 
 <div class="row accent">
 <div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
-<div class="row__body"><span class="nw">`fetch` ＋ 合流</span> <span class="nw">＝ 取ってきて机に広げる</span></div>
+<div class="row__body"><span class="nw"><code>fetch</code> ＋ 合流</span> <span class="nw">＝ 取ってきて机に広げる</span></div>
 </div>
 
 <div class="row accent-b">
