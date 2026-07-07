@@ -229,15 +229,17 @@ class: section
 
 <div>
 
-<div class="fig">
+<div class="figwrap">
 
-```mermaid
-%%{init:{'gitGraph':{'showBranches':false,'mainBranchName':'main'}}}%%
-gitGraph
-  commit id:"7a1c"
-  commit id:"3f9d"
-  commit id:"7680301"
-```
+<div class="snapfig">
+  <div class="snap"><div class="snap__frame"><i></i><i></i><i></i></div><div class="snap__id">7a1c</div></div>
+  <div class="snaparrow">→</div>
+  <div class="snap"><div class="snap__frame"><i></i><i></i><i></i></div><div class="snap__id">3f9d</div></div>
+  <div class="snaparrow">→</div>
+  <div class="snap is-latest"><div class="snap__badge">最新</div><div class="snap__frame"><i></i><i></i><i></i></div><div class="snap__id">7680301</div></div>
+</div>
+
+<div class="figcap">各コミット＝その瞬間の<strong>全体像</strong>を丸ごと写した<span class="nw">“写真”</span>。差分ではなく、撮るたびに<strong>積み上がる</strong>。</div>
 
 </div>
 
@@ -268,15 +270,22 @@ gitGraph
 
 <div>
 
-<div class="fig">
+<div class="figwrap">
 
-```mermaid
-%%{init:{'gitGraph':{'showBranches':false,'mainBranchName':'main'}}}%%
-gitGraph
-  commit id:"A"
-  commit id:"B"
-  commit id:"C ← HEAD"
-```
+<div class="brfig">
+  <div class="brlane">
+    <div class="cdot">A</div>
+    <div class="cedge"></div>
+    <div class="cdot">B</div>
+    <div class="cedge"></div>
+    <div class="cdot">C<div class="tag"><span class="tag__k">main</span></div></div>
+    <div class="cedge is-ghost"></div>
+    <div class="cdot is-ghost">D<div class="tag is-ghost"><span class="tag__k">main</span></div></div>
+  </div>
+  <div class="brhead"><span class="chip k-head">HEAD</span><span class="ar">→</span><span class="chip">main</span><span class="ar">→</span> いまいる <strong>C</strong></div>
+</div>
+
+<div class="figcap"><strong>main</strong> は commit を指す<span class="nw">“付箋”</span>。commit <strong>D</strong> を作ると、付箋（と HEAD）は<strong>自動で D へ前進</strong>する（動くのは付箋だけ）。</div>
 
 </div>
 

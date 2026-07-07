@@ -617,3 +617,69 @@ html { color-scheme: dark; }
 .fig { display: flex; justify-content: center; margin: .4rem 0; }
 .fig pre { display: inline-block; width: auto; margin: 0; }
 .fig pre code { white-space: pre; }
+
+/* ── コンセプト図: 比喩を“実際に”描く（抽象 gitGraph チェーンの置換）── */
+.figwrap { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; min-height: 240px; }
+.figcap { margin-top: .95rem; text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.7; max-width: 23em; word-break: auto-phrase; }
+.figcap strong { color: var(--ink); }
+.figcap code { font-size: .78rem; }
+
+/* p8 — コミット＝スナップショット（＝各時点の全体像を丸ごと保存した“写真”が積み上がる）*/
+.snapfig { display: flex; align-items: center; justify-content: center; gap: .15rem; }
+.snap { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.snap__frame {
+  width: 76px; height: 60px; border-radius: .55rem; padding: 0 13px;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--brand-a) 34%, var(--line));
+  background: color-mix(in srgb, var(--brand-a) 8%, var(--bg-1));
+  box-shadow: 0 8px 18px -14px #000;
+}
+.snap__frame i { display: block; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--brand-a) 45%, transparent); }
+.snap__frame i:nth-child(2) { width: 74%; }
+.snap__frame i:nth-child(3) { width: 52%; }
+.snap__id { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+.snap.is-latest .snap__frame {
+  border-color: color-mix(in srgb, var(--brand-b) 55%, var(--line));
+  background: color-mix(in srgb, var(--brand-b) 13%, var(--bg-1));
+  box-shadow: 0 0 22px -8px var(--brand-b);
+}
+.snap.is-latest .snap__frame i { background: color-mix(in srgb, var(--brand-b) 58%, transparent); }
+.snap.is-latest .snap__id { color: var(--ink); }
+.snap__badge {
+  position: absolute; top: -11px; right: -10px;
+  font-size: .58rem; font-weight: 800; letter-spacing: .05em;
+  color: #1a1205; background: var(--brand-a); padding: .1rem .4rem; border-radius: 999px;
+}
+.snaparrow { align-self: flex-start; margin-top: 22px; color: color-mix(in srgb, var(--brand-a) 72%, transparent); font-weight: 800; font-size: 1.15rem; }
+
+/* p9 — ブランチ＝付箋（ポインタ）：commit 列 + tip に付箋 main + HEAD + 前進する ghost */
+.brfig { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding-top: 34px; }
+.brlane { display: flex; align-items: center; }
+.cdot {
+  position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .84rem; color: #fff;
+  background: var(--brand-b); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-b) 20%, transparent);
+}
+.cedge { width: 30px; height: 4px; background: var(--brand-b); }
+.cdot.is-ghost { color: var(--muted); background: transparent; border: 2px dashed color-mix(in srgb, var(--muted) 55%, transparent); box-shadow: none; }
+.cedge.is-ghost { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--muted) 50%, transparent) 0 6px, transparent 6px 13px); }
+.tag { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); white-space: nowrap; }
+.tag__k {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .74rem;
+  color: #1a1205; background: var(--brand-a); padding: .16rem .5rem; border-radius: .32rem;
+  box-shadow: 0 5px 14px -6px var(--brand-a);
+}
+.tag::after {
+  content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--brand-a);
+}
+.tag.is-ghost .tag__k { color: var(--muted); background: transparent; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); box-shadow: none; }
+.tag.is-ghost::after { border-top-color: color-mix(in srgb, var(--muted) 55%, transparent); }
+.brhead { display: flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--ink-soft); }
+.chip {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .76rem;
+  padding: .12rem .42rem; border-radius: .32rem; border: 1px solid var(--line); color: var(--ink-soft);
+}
+.chip.k-head { color: var(--brand-a); border-color: color-mix(in srgb, var(--brand-a) 40%, var(--line)); }
+.brhead .ar { color: var(--muted); font-weight: 700; }
