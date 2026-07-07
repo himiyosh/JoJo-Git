@@ -223,6 +223,12 @@ html { color-scheme: dark; }
   display: inline-flex; align-items: flex-start; gap: .6rem; color: #a9b2c7;
   max-width: 60%; line-height: 1.5;
 }
+.cover__series .cs-nowrap { white-space: nowrap; }
+.cover__series .cs-hang {
+  display: inline-block;
+  padding-left: 1.02em;   /* = 「 advance (1em + .02em letter-spacing) */
+  text-indent: -1.02em;   /* hang the bracket; both 情報 align at the same x */
+}
 .cover__series .tag {
   font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--brand-a);
   border: 1px solid color-mix(in srgb, var(--brand-a) 45%, var(--line));

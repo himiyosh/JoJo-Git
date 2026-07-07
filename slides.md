@@ -26,7 +26,7 @@ drawings:
 
   <div class="cover__series">
     <span class="tag">SERIES</span>
-    <span><span class="grad">「情報強者までいかずとも、<br>情報弱者にならないためのコンテンツ」</span>シリーズ</span>
+    <span class="cs-hang"><span class="grad">「情報強者までいかずとも、<br>情報弱者にならないためのコンテンツ」</span>シリーズ</span>
   </div>
 
   <h1 class="cover__title">Git、<br><span class="grad glow-a">こわくない</span></h1>
