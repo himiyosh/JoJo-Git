@@ -14,6 +14,12 @@
   --ink-soft: #c6cdda;
   --muted: #8b93a7;
   --line: rgba(255, 255, 255, .08);
+  /* Warm accent tier — sparse semantic emphasis over the immutable orange base (DESIGN §6).
+     Base is amber→orange, so the "now/key" accent is a brighter gold and "warn" is rose,
+     both distinct from the base. gold = 重要/結論/いま を1点強調 ・ rose = 注意/リスク. Keep ≤~10%. */
+  --accent-warm: #fde047;
+  --accent-warm-ink: #fde047;
+  --accent-warn: #fb7185;
 }
 
 html { color-scheme: dark; }
@@ -246,9 +252,70 @@ html { color-scheme: dark; }
   position: absolute; top: 1.4rem; right: 2.2rem; z-index: 0;
   font-family: 'JetBrains Mono', monospace; font-weight: 900;
   font-size: 11rem; line-height: 1; letter-spacing: -.05em;
-  color: transparent; -webkit-text-stroke: 1.6px rgba(124, 200, 255, .15);
+  color: transparent; -webkit-text-stroke: 1.6px color-mix(in srgb, var(--brand-a) 22%, transparent);
   pointer-events: none; user-select: none;
 }
+
+/* ---- Entrance motion: dividers / cover / closing (DESIGN §6.1) ----
+   Enhances an already-visible default. Guarded by prefers-reduced-motion:no-preference,
+   so reduced-motion (and any non-animating renderer) shows content fully visible with no
+   motion. Transform + opacity only; ease-out (no bounce). "Breath" slides get motion;
+   dense content slides stay static (motion should fit what it reveals). */
+@keyframes riseIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+@keyframes chnoIn { from { opacity: 0; transform: translateY(-12px) scale(.93); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .slidev-layout.section .section__eyebrow { animation: riseIn .55s cubic-bezier(.22,1,.36,1) .04s both; }
+  .slidev-layout.section h1                { animation: riseIn .60s cubic-bezier(.22,1,.36,1) .12s both; }
+  .slidev-layout.section .section__lead    { animation: riseIn .60s cubic-bezier(.22,1,.36,1) .22s both; }
+  .slidev-layout.section .section__chno    { animation: chnoIn .90s cubic-bezier(.16,1,.3,1) both; }
+  .cover .cover__series { animation: riseIn .60s cubic-bezier(.22,1,.36,1) .12s both; }
+  .cover .cover__title  { animation: riseIn .70s cubic-bezier(.22,1,.36,1) .22s both; }
+  .cover .cover__sub    { animation: riseIn .70s cubic-bezier(.22,1,.36,1) .34s both; }
+  .closing-in > * { animation: riseIn .60s cubic-bezier(.22,1,.36,1) both; }
+  .closing-in > *:nth-child(1) { animation-delay: .08s; }
+  .closing-in > *:nth-child(2) { animation-delay: .18s; }
+  .closing-in > *:nth-child(3) { animation-delay: .28s; }
+  .closing-in > *:nth-child(4) { animation-delay: .38s; }
+}
+
+/* ---- Warm semantic emphasis: the ONE takeaway / いま per slide (≤1 phrase, DESIGN §6) ---- */
+.ac-wm { --c: var(--accent-warm); } .ac-wn { --c: var(--accent-warn); }
+.hot { color: var(--accent-warm-ink); font-weight: 800; }
+/* gold "highlighter": white text on a soft gold underline-wash — signals 重要 without gradient text */
+.mk {
+  color: #fff; font-weight: 800; border-radius: .12em;
+  padding: .02em .14em; margin: 0 -.02em;
+  background: linear-gradient(180deg, transparent 58%,
+    color-mix(in srgb, var(--accent-warm) 42%, transparent) 0);
+}
+/* gold "いま/NOW" pill for current-state markers */
+.nowpill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 800;
+  font-size: .62em; letter-spacing: .04em; vertical-align: .12em;
+  padding: .12em .5em; border-radius: 1em; white-space: nowrap;
+  color: #1a1205; background: var(--accent-warm);
+  box-shadow: 0 2px 10px -3px color-mix(in srgb, var(--accent-warm) 70%, transparent);
+}
+/* rose caution mark for 注意/危険 (short phrase) */
+.warnmk { color: var(--accent-warn); font-weight: 800; }
+
+/* ---- next-slide preview hook (予告→回収, DESIGN §7.1) ----
+   centre-fading SOLID hairline — deliberately NOT dashed, so it can't be mistaken for a
+   diagram flow / loop-back line. Shorter + centred + no arrowhead separates the two. Use
+   only where a real narrative gap exists (not every slide). */
+.nextcue {
+  margin: 1.15rem auto 0; max-width: 52em; text-align: center;
+  font-size: .95rem; line-height: 1.55; color: var(--muted);
+  text-wrap: balance; word-break: auto-phrase;
+  padding-top: 1rem; position: relative;
+}
+.nextcue::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(48%, 21em); height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-a) 38%, transparent), transparent);
+}
+.nextcue strong { color: var(--ink-soft); font-weight: 700; }
+.nextcue .go { color: var(--accent-warm-ink); font-weight: 800; }
 
 /* ---- Mermaid: center & spacing ---- */
 .slidev-layout .mermaid { display: flex; justify-content: center; }

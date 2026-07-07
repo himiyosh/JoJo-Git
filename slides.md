@@ -21,7 +21,7 @@ drawings:
 <div class="cover">
   <div class="cover__top">
     <BrandLogo size="md" />
-    <span class="cover__num">#02 · GIT BASICS</span>
+    <span class="cover__num">#02 · GIT BASICS · AS OF 2026.07</span>
   </div>
 
   <div class="cover__series">
@@ -58,7 +58,7 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 <div class="row__body">
 
 - <span class="nw">**かみ砕いた説明**</span>のため、正確さより**分かりやすさ**を優先しています
-- Git のバージョンや運用で挙動が変わる場合があります
+- 内容は <span class="nw">**2026年7月時点**</span> のスナップショットです（後日変わることも）
 
 </div>
 </div>
@@ -71,7 +71,7 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 <div class="row__body">
 
 - 重要な操作の前に、<span class="nw">**公式ドキュメント**</span>（git-scm.com）で確認を
-- 破壊的コマンド（`reset --hard` 等）は**手を動かす前に**裏取りを
+- <span class="nw"><span class="warnmk">破壊的コマンド</span>（`reset --hard` 等）</span>は**手を動かす前に**裏取りを
 
 </div>
 </div>
@@ -124,6 +124,8 @@ JoJoシリーズ第2弾。git-notes の Wiki を作り直す。コマンドの�
 layout: section
 class: section
 ---
+
+<div class="section__chno">01</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 01</div>
 
@@ -197,6 +199,8 @@ class: section
 layout: section
 class: section
 ---
+
+<div class="section__chno">02</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 02</div>
 
@@ -302,10 +306,14 @@ gitGraph
 
 <div class="tk concl">この <strong>5語</strong> が地図の“地名”。以降は、この上を動くだけ。</div>
 
+<div class="nextcue">ここまでは <strong>自分の PC の中</strong> の話。次は <span class="go">サーバー（origin）との関係</span> ── fetch / push と「遅れ・先行」へ。</div>
+
 ---
 layout: section
 class: section
 ---
+
+<div class="section__chno">03</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 03</div>
 
@@ -376,6 +384,8 @@ gitGraph
 layout: section
 class: section
 ---
+
+<div class="section__chno">04</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 04</div>
 
@@ -515,12 +525,14 @@ gitGraph
 
 </div>
 
-<div class="tk concl"><Ico name="bulb"/> <strong>まだ push していない</strong>ブランチだけ rebase。共有後は merge。</div>
+<div class="tk concl"><Ico name="bulb"/> <span class="mk">まだ push していない</span>ブランチだけ rebase。共有後は merge。</div>
 
 ---
 layout: section
 class: section
 ---
+
+<div class="section__chno">05</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 05</div>
 
@@ -558,6 +570,8 @@ git push origin main       # ④ 一直線のままサーバーへ
 layout: section
 class: section
 ---
+
+<div class="section__chno">06</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 06</div>
 
@@ -627,6 +641,8 @@ layout: section
 class: section
 ---
 
+<div class="section__chno">07</div>
+
 <div class="section__eyebrow eyebrow">CHAPTER 07</div>
 
 # まとめ ＆ <span class="grad">次の一歩</span>
@@ -681,7 +697,7 @@ layout: center
 class: section
 ---
 
-<div class="flex flex-col items-center text-center">
+<div class="closing-in flex flex-col items-center text-center">
 
 <BrandLogo size="lg" />
 
