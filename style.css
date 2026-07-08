@@ -690,3 +690,39 @@ html { color-scheme: dark; }
 }
 .chip.k-head { color: var(--brand-a); border-color: color-mix(in srgb, var(--brand-a) 40%, var(--line)); }
 .brhead .ar { color: var(--muted); font-weight: 700; }
+
+/* ---- 縦積みパネルのコンパクト版（1行ボディ用：アイコンとタイトルを横並びにして高さを詰める） ---- */
+.row.rowline { grid-template-columns: minmax(150px, 210px) 1fr; align-items: center; padding: .62rem 1.15rem; }
+.row.rowline .row__head { flex-direction: row; align-items: center; gap: .6rem; }
+.row.rowline .row__ico { width: 2.3rem; height: 2.3rem; font-size: 1.3rem; margin-bottom: 0; }
+.row.rowline .row__title { font-size: 1.02rem; }
+
+/* ---- 実行コマンドの具体例（ラベル + code + ひとこと） ---- */
+.cmd { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .55rem; }
+.cmd__lbl {
+  font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .64rem; letter-spacing: .08em;
+  color: #1a1205; background: var(--brand-a); padding: .1rem .42rem; border-radius: .32rem; flex: none;
+}
+.cmd code {
+  font-family: 'JetBrains Mono', monospace; font-size: .9rem; color: #e7ecfb;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  padding: .12em .5em; border-radius: .4em;
+}
+.cmd__cap { color: var(--muted); font-size: .82rem; }
+
+/* ---- こんなとき / こうなる（場面 → 結果） ---- */
+.uses { display: flex; flex-direction: column; gap: .4rem; }
+.use { display: grid; grid-template-columns: 5.4rem 1fr; align-items: baseline; gap: .6rem; font-size: .92rem; line-height: 1.5; }
+.use__k {
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-align: center;
+  padding: .16rem 0; border-radius: .4rem; color: var(--ink-soft);
+  border: 1px solid var(--line); background: rgba(255,255,255,.03);
+}
+.use.is-when .use__k { color: var(--brand-a); border-color: color-mix(in srgb, var(--brand-a) 40%, var(--line)); }
+.use.is-then .use__k { color: var(--accent-warm); border-color: color-mix(in srgb, var(--accent-warm) 38%, var(--line)); }
+.use__b { color: var(--ink-soft); }
+
+/* ---- 表紙の装飾グラフィック（Git のコミットグラフ：分岐して合流） ---- */
+.cover__art { position: absolute; z-index: 0; top: 17%; right: 6%; width: 27%; max-width: 320px; pointer-events: none; opacity: .82; }
+.cover__art svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cover__art text { font-size: 13px; letter-spacing: .04em; }

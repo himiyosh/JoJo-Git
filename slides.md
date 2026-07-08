@@ -19,6 +19,31 @@ drawings:
 ---
 
 <div class="cover">
+  <div class="cover__art hero" aria-hidden="true">
+    <svg viewBox="0 0 360 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gnode" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f9a13a"/>
+          <stop offset="1" stop-color="#f0502f"/>
+        </linearGradient>
+        <filter id="gglow" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="M250 45 L250 425" stroke="url(#gnode)" stroke-width="3" stroke-opacity=".26"/>
+      <path d="M250 175 C210 205 120 205 120 238" stroke="url(#gnode)" stroke-width="3" stroke-opacity=".55"/>
+      <path d="M120 238 L120 322" stroke="url(#gnode)" stroke-width="3" stroke-opacity=".55"/>
+      <path d="M120 322 C120 358 210 408 250 408" stroke="url(#gnode)" stroke-width="3" stroke-opacity=".55"/>
+      <circle cx="120" cy="238" r="10" fill="#0b0d15" stroke="url(#gnode)" stroke-width="3"/>
+      <circle cx="120" cy="322" r="10" fill="#0b0d15" stroke="url(#gnode)" stroke-width="3"/>
+      <circle cx="250" cy="58" r="11" fill="url(#gnode)" filter="url(#gglow)"/>
+      <circle cx="250" cy="175" r="11" fill="url(#gnode)" filter="url(#gglow)"/>
+      <circle cx="250" cy="408" r="15" fill="url(#gnode)" filter="url(#gglow)"/>
+      <text x="274" y="63" fill="#8b93a7" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">main</text>
+      <text x="14" y="243" fill="#8b93a7" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700">feature</text>
+    </svg>
+  </div>
   <div class="cover__top">
     <BrandLogo size="md" />
     <span class="cover__num">#02 · GIT BASICS · AS OF 2026.07</span>
@@ -173,7 +198,7 @@ class: section
 ### <Ico name="warning"/> よくある誤解
 - コマンドを **丸暗記** しないといけない
 - ブランチ ＝ **フォルダのコピー**
-- rebase は **黒魔術** で危険そう
+- 一度の操作で **壊してしまい** そう
 
 </div>
 
@@ -182,7 +207,7 @@ class: section
 ### <Ico name="check"/> 実は…
 - **用語が多いだけ**。やることは単純
 - 核は **2つの比喩** で 8 割わかる
-- 仕組みが分かれば <span class="nw">rebase も怖くない</span>
+- 仕組みが分かれば <span class="nw">**もう怖くない**</span>
 
 </div>
 
@@ -225,6 +250,8 @@ class: section
 
 <div class="note mt-4"><Ico name="bulb"/> たとえ ＝ ゲームの <strong>セーブポイント</strong></div>
 
+<div class="cmd mt-4"><span class="cmd__lbl">例</span><code>git commit -m "ログイン機能を追加"</code></div>
+
 </div>
 
 <div>
@@ -266,6 +293,8 @@ class: section
 
 <div class="note mt-4"><Ico name="bulb"/> たとえ ＝ 本に挟む <strong>付箋</strong>。動かすのは付箋だけ</div>
 
+<div class="cmd mt-4"><span class="cmd__lbl">例</span><code>git switch -c feature</code><span class="cmd__cap">付箋を1枚足して移動</span></div>
+
 </div>
 
 <div>
@@ -282,10 +311,10 @@ class: section
     <div class="cedge is-ghost"></div>
     <div class="cdot is-ghost">D<div class="tag is-ghost"><span class="tag__k">main</span></div></div>
   </div>
-  <div class="brhead"><span class="chip k-head">HEAD</span> は <span class="chip">main</span> を指し、<span class="chip">main</span> は <strong>C</strong> を指す</div>
+  <div class="brhead">いま <span class="chip">main</span> の <strong>C</strong> にいる。だから <span class="chip k-head">HEAD</span> ＝ <strong>C</strong></div>
 </div>
 
-<div class="figcap">だから“いる場所”は <strong>C</strong>。新しく <strong>D</strong> を作ると <span class="nw"><strong>main</strong>（と HEAD）が <strong>D</strong> へ進む</span>＝<span class="nw">動くのは付箋だけ</span>で、A・B・C は動かない。</div>
+<div class="figcap"><span class="chip k-head">HEAD</span> は正確には <strong>main を通して</strong> C を指す（HEAD→main→C）。新しく <strong>D</strong> を作ると <strong>main</strong>（と HEAD）が <strong>D</strong> へ動く＝<span class="nw">動くのは付箋だけ</span>で、A・B・C はそのまま。</div>
 
 </div>
 
@@ -332,32 +361,32 @@ class: section
 
 ---
 
-# fetch / pull / push <Ico name="swap" class="h1ico"/>
+# clone / fetch / pull / push <Ico name="swap" class="h1ico"/>
 
 <div class="eyebrow">SYNC</div>
 
-<div class="lead mt-3">初回だけ <code>git clone</code> ＝ <span class="nw">リポジトリを<strong>丸ごと複製</strong></span>（履歴も作業ファイルも <code>origin</code> 設定も）。<span class="nw">2 回目以降の取得が <code>fetch</code></span>。</div>
+<div class="lead mt-3">初回だけ <code>git clone</code> ＝ <span class="nw">リポジトリを<strong>丸ごと複製</strong></span>（履歴も作業ファイルも <code>origin</code> 設定も）。<span class="nw">2 回目以降の取得が <code>git fetch</code></span>。</div>
 
 <div class="stack gap-sm mt-3">
 
-<div class="row accent">
+<div class="row accent rowline">
 <div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title">git fetch</span></div>
 <div class="row__body">取得 <strong>するだけ</strong>（手元は変えない） <span class="nw">＝ ポストを見るだけ</span></div>
 </div>
 
-<div class="row accent">
+<div class="row accent rowline">
 <div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
-<div class="row__body"><span class="nw"><code>fetch</code> ＋ 合流</span> <span class="nw">＝ 取ってきて机に広げる</span></div>
+<div class="row__body"><span class="nw"><code>git fetch</code> ＋ 合流</span> <span class="nw">＝ 取ってきて机に広げる</span></div>
 </div>
 
-<div class="row accent-b">
+<div class="row accent-b rowline">
 <div class="row__head"><span class="row__ico"><Ico name="upload"/></span><span class="row__title">git push</span></div>
 <div class="row__body">自分のコミットを <strong>送る</strong> <span class="nw">＝ ポストに投函</span></div>
 </div>
 
 </div>
 
-<div class="tk concl"><Ico name="bulb"/> <code>fetch</code> は安全。まず取って <strong>状況を見てから</strong>動くのが定石。</div>
+<div class="tk concl"><Ico name="bulb"/> <code>git fetch</code> は安全。まず取って <strong>状況を見てから</strong>動くのが定石。</div>
 
 ---
 
@@ -365,7 +394,7 @@ class: section
 
 <div class="eyebrow">つまずきポイント</div>
 
-<div class="lead mt-3"><code>Your branch is behind 'origin/main' by 3 commits</code> … のやつ。</div>
+<div class="lead mt-3"><code>Your branch is behind 'origin/main' by 3 commits</code> ── <code>git status</code> でよく見る、あの状態です。</div>
 
 <div class="fig">
 
@@ -417,7 +446,13 @@ class: section
 
 - <Ico name="check"/> 履歴が **一直線**（きれい）
 - <Ico name="check"/> 自分が相手の真上にあるときだけ
-- `--ff-only` で <span class="nw">意図しないマージを防ぐ</span>
+
+<div class="uses mt-3">
+  <div class="use is-when"><span class="use__k">こんなとき</span><span class="use__b">分岐しておらず、自分が相手の<strong>真上</strong>にいる</span></div>
+  <div class="use is-then"><span class="use__k">こうなる</span><span class="use__b">付箋が前へ滑るだけ。<strong>新コミットは増えない</strong></span></div>
+</div>
+
+<div class="cmd mt-3"><span class="cmd__lbl">例</span><code>git merge --ff-only main</code></div>
 
 </div>
 
@@ -456,6 +491,13 @@ gitGraph
 - <Ico name="check"/> いつ・何を合流したか **履歴に残る**
 - <Ico name="warning"/> <span class="nw">**マージコミット**が増えて</span> **複雑**になりがち
 
+<div class="uses mt-3">
+  <div class="use is-when"><span class="use__k">こんなとき</span><span class="use__b">複数人が<strong>それぞれ分岐</strong>して進めた後の合流</span></div>
+  <div class="use is-then"><span class="use__k">こうなる</span><span class="use__b">合流点に <strong>M</strong> ができ、両方の履歴が<strong>残る</strong></span></div>
+</div>
+
+<div class="cmd mt-3"><span class="cmd__lbl">例</span><code>git merge feature</code></div>
+
 </div>
 
 <div>
@@ -489,6 +531,13 @@ gitGraph
 <div>
 
 コミットを <span class="nw">**別の土台に置き直す**</span>操作。歴史を一直線に保ちます。
+
+<div class="uses mt-3">
+  <div class="use is-when"><span class="use__k">こんなとき</span><span class="use__b"><strong>自分専用</strong>ブランチを最新に追従させたい</span></div>
+  <div class="use is-then"><span class="use__k">こうなる</span><span class="use__b">自分のコミットが最新の<strong>上に積み直り</strong>、履歴は一直線</span></div>
+</div>
+
+<div class="cmd mt-3"><span class="cmd__lbl">例</span><code>git rebase main</code></div>
 
 <div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（<code>8abd985</code>→<code>7680301</code>）。同じ中身でも別物＝「歴史を書き換える」</div>
 
