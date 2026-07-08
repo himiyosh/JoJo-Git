@@ -282,10 +282,10 @@ class: section
     <div class="cedge is-ghost"></div>
     <div class="cdot is-ghost">D<div class="tag is-ghost"><span class="tag__k">main</span></div></div>
   </div>
-  <div class="brhead"><span class="chip k-head">HEAD</span><span class="ar">→</span><span class="chip">main</span><span class="ar">→</span> いまいる <strong>C</strong></div>
+  <div class="brhead"><span class="chip k-head">HEAD</span> は <span class="chip">main</span> を指し、<span class="chip">main</span> は <strong>C</strong> を指す</div>
 </div>
 
-<div class="figcap"><strong>main</strong> は commit を指す<span class="nw">“付箋”</span>。commit <strong>D</strong> を作ると、付箋（と HEAD）は<strong>自動で D へ前進</strong>する（動くのは付箋だけ）。</div>
+<div class="figcap">だから“いる場所”は <strong>C</strong>。新しく <strong>D</strong> を作ると <span class="nw"><strong>main</strong>（と HEAD）が <strong>D</strong> へ進む</span>＝<span class="nw">動くのは付箋だけ</span>で、A・B・C は動かない。</div>
 
 </div>
 
