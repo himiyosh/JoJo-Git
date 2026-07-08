@@ -429,11 +429,8 @@ class: section
 %%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
 gitGraph
   commit id:"A"
-  commit id:"B"
-  branch fix
-  commit id:"C"
-  checkout main
-  merge fix
+  commit id:"B" tag:"main"
+  commit id:"C" tag:"fix"
 ```
 
 </div>
@@ -657,6 +654,8 @@ class: section
 
 # まとめ ＆ <span class="grad">次の一歩</span>
 
+<p class="section__lead">核をおさらいして、明日から動ける形に。</p>
+
 ---
 
 # これだけ覚える：7つの核 <Ico name="check" class="h1ico"/>
@@ -668,7 +667,8 @@ class: section
   <div class="pillar"><span class="pillar__k">branch</span><span class="pillar__d">写真を指す<strong>付箋</strong>。作成は一瞬</span></div>
   <div class="pillar"><span class="pillar__k">HEAD</span><span class="pillar__d">いまの<strong>現在地</strong></span></div>
   <div class="pillar"><span class="pillar__k">fast-forward</span><span class="pillar__d">付箋を<strong>滑らせるだけ</strong>（分岐なし）</span></div>
-  <div class="pillar"><span class="pillar__k">merge / rebase</span><span class="pillar__d">合流。<strong>記録が残る</strong> ／ 一直線に置き直す</span></div>
+  <div class="pillar"><span class="pillar__k">merge</span><span class="pillar__d">分岐を合流。<strong>記録が残る</strong></span></div>
+  <div class="pillar"><span class="pillar__k">rebase</span><span class="pillar__d"><strong>一直線</strong>に置き直す（ID は変わる）</span></div>
   <div class="pillar"><span class="pillar__k">fetch / push</span><span class="pillar__d">fetch は安全 ／ <strong>push 前だけ</strong> rebase</span></div>
 </div>
 
