@@ -715,9 +715,9 @@ class: section
 ありがとうございました <Ico name="thumbsup" class="h1ico"/>
 </div>
 
-<div class="cover__series mt-4" style="justify-content:center">
+<div class="cover__series is-1line mt-4" style="justify-content:center">
   <span class="tag">SERIES</span>
-  <span>「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02</span>
+  <span class="cs-nowrap">「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02</span>
 </div>
 
 <div class="mt-8">

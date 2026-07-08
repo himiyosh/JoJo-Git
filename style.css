@@ -223,6 +223,7 @@ html { color-scheme: dark; }
   display: inline-flex; align-items: flex-start; gap: .6rem; color: #a9b2c7;
   max-width: 60%; line-height: 1.5;
 }
+.cover__series.is-1line { max-width: none; }
 .cover__series .cs-nowrap { white-space: nowrap; }
 .cover__series .cs-hang {
   display: inline-block;
