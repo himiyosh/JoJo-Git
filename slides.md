@@ -446,7 +446,7 @@ gitGraph
 
 ---
 
-# merge ＝ ◆ で2本を1つに <Ico name="merge" class="h1ico"/>
+# merge ＝ 合流点で2本を1つに <Ico name="merge" class="h1ico"/>
 
 <div class="eyebrow">MERGE · 分岐あり</div>
 
@@ -454,10 +454,10 @@ gitGraph
 
 <div>
 
-**両方が分岐**しているときの合流。2つの親を持つ <span class="nw">**マージコミット ◆**</span> ができます。
+**両方が分岐**しているときの合流。合流点に、2つの親を持つ <span class="nw">**マージコミット M**</span> が生まれます（図の右端）。
 
 - <Ico name="check"/> いつ・何を合流したか **履歴に残る**
-- <Ico name="warning"/> ◆ が増えて **複雑**になりがち
+- <Ico name="warning"/> <span class="nw">**マージコミット**が増えて</span> **複雑**になりがち
 
 </div>
 
@@ -493,7 +493,7 @@ gitGraph
 
 コミットを <span class="nw">**別の土台に置き直す**</span>操作。歴史を一直線に保ちます。
 
-<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（`8abd985`→`7680301`）。同じ中身でも別物＝「歴史を書き換える」</div>
+<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（<code>8abd985</code>→<code>7680301</code>）。同じ中身でも別物＝「歴史を書き換える」</div>
 
 </div>
 
@@ -528,7 +528,7 @@ gitGraph
 
 | | merge | rebase |
 |---|---|---|
-| 履歴の形 | 分岐＆合流（◆） | **一直線** |
+| 履歴の形 | **分岐＆合流** | **一直線** |
 | コミット ID | 変わらない | **変わる** |
 | 共有済みブランチ | 安全 | 危険 |
 | 向く場面 | 共同作業の合流 | <span class="nw">自分専用</span>を最新追従 |
@@ -668,7 +668,7 @@ class: section
   <div class="pillar"><span class="pillar__k">branch</span><span class="pillar__d">写真を指す<strong>付箋</strong>。作成は一瞬</span></div>
   <div class="pillar"><span class="pillar__k">HEAD</span><span class="pillar__d">いまの<strong>現在地</strong></span></div>
   <div class="pillar"><span class="pillar__k">fast-forward</span><span class="pillar__d">付箋を<strong>滑らせるだけ</strong>（分岐なし）</span></div>
-  <div class="pillar"><span class="pillar__k">merge / rebase</span><span class="pillar__d">合流。◆ が残る ／ 一直線に置き直す</span></div>
+  <div class="pillar"><span class="pillar__k">merge / rebase</span><span class="pillar__d">合流。<strong>記録が残る</strong> ／ 一直線に置き直す</span></div>
   <div class="pillar"><span class="pillar__k">fetch / push</span><span class="pillar__d">fetch は安全 ／ <strong>push 前だけ</strong> rebase</span></div>
 </div>
 
