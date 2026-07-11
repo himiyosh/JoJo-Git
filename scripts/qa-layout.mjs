@@ -37,6 +37,11 @@ const expectedChapters = deck.slides.map((slide) => {
     activeChapter = chapter
   return activeChapter
 })
+const expectedChrome = deck.slides.map((slide, index) => (
+  index > 0
+  && index < deck.slides.length - 1
+  && slide.frontmatter?.foot !== false
+))
 const issues = []
 const serverOutput = []
 
@@ -201,7 +206,7 @@ try {
       issues.push(`slide ${number}: heading top margin is only ${result.h1Top.toFixed(1)}px`)
     for (const item of result.outside)
       issues.push(`slide ${number}: ${item.tag}.${item.className} leaves the canvas (${item.text})`)
-    const shouldShowChrome = number > 1 && number < slideCount
+    const shouldShowChrome = expectedChrome[number - 1]
     if (shouldShowChrome && !result.chromePresent)
       issues.push(`slide ${number}: deck chrome is missing`)
     if (!shouldShowChrome && result.chromePresent)

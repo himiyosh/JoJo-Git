@@ -111,6 +111,19 @@ try {
     viewport: { width: 1280, height: 720 },
     colorScheme: 'dark',
   })
+  const waitForPath = async (expectedPath) => {
+    const expected = expectedPath.replace(/\/+$/, '') || '/'
+    try {
+      await page.waitForFunction(
+        target => (window.location.pathname.replace(/\/+$/, '') || '/') === target,
+        expected,
+        { timeout: 10_000 },
+      )
+    }
+    catch {
+      throw new Error(`expected path ${expected}, got ${new URL(page.url()).pathname}`)
+    }
+  }
 
   page.on('pageerror', (error) => {
     if (error.name !== 'NotAllowedError' || !error.message.includes('Wake Lock'))
@@ -151,10 +164,40 @@ try {
   await page.waitForLoadState('networkidle')
   if (new URL(page.url()).pathname.includes(`${baseName}/${baseName}/`))
     issues.push(`navigation duplicated the base path: ${page.url()}`)
+  await page.evaluate(() => window.history.back())
+  await waitForPath(`${base}1`)
+  await page.evaluate(() => window.history.forward())
+  await waitForPath(`${base}2`)
 
   await page.goto(`${origin}${base}12`, { waitUntil: 'networkidle' })
   await page.reload({ waitUntil: 'networkidle' })
   await page.waitForSelector('.slidev-page-12 .slidev-layout', { timeout: 15_000 })
+
+  await page.goto(`${origin}${base}13`, { waitUntil: 'networkidle' })
+  const glossaryTerm = page.locator('.slidev-page-13 .gterm[data-term="clone"]').nth(1)
+  await glossaryTerm.waitFor({ state: 'visible' })
+  await page.waitForFunction(
+    element => element?.getAttribute('role') === 'link' && element?.getAttribute('tabindex') === '0',
+    await glossaryTerm.elementHandle(),
+  )
+  await glossaryTerm.focus()
+  await page.keyboard.press('Enter')
+  await waitForPath(`${base}glossary`)
+  await page.waitForSelector('.gl__item.is-hit', { timeout: 10_000 })
+  await page.waitForFunction(() => document.activeElement?.classList.contains('gl__item'))
+  const glossaryBack = page.locator('.gl__back')
+  if (!await glossaryBack.isVisible())
+    issues.push('glossary back button is not visible after an inline term jump')
+  else {
+    await glossaryBack.click()
+    await waitForPath(`${base}13`)
+    await page.waitForFunction(() => {
+      const terms = document.querySelectorAll('.slidev-page-13 .gterm[data-term="clone"]')
+      return document.activeElement === terms[1]
+    })
+    await page.evaluate(() => window.history.back())
+    await waitForPath(`${base}12`)
+  }
 
   await page.setViewportSize({ width: 390, height: 844 })
   const hasViewportOverflow = await page.evaluate(
@@ -178,5 +221,5 @@ if (issues.length) {
   process.exitCode = 1
 }
 else {
-  console.log(`Pages QA passed: navigation, deep reload, assets, and narrow viewport checked at ${base}.`)
+  console.log(`Pages QA passed: navigation history, deep reload, glossary focus/back, assets, and narrow viewport checked at ${base}.`)
 }

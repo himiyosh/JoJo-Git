@@ -1,64 +1,102 @@
-# Git の「いま、どこ？」がわかるようになる話
+<a href="https://himiyosh.github.io/JoJo-Git/">
+  <img src="./public/series-banner.jpg" alt="JoJo「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ" width="100%">
+</a>
 
-Git をコマンド集ではなく、**4つのエリア**、**コミットはスナップショット**、**ブランチは付箋**という一貫した地図で学ぶ、日本語の Slidev プレゼンテーションです。
+# 🌿 Git、こわくない
+
+> **JoJo「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02**
+> Git をコマンド集ではなく、**4つのエリア**、**コミットは写真**、**ブランチは付箋**という地図で学ぶ、日本語の Slidev プレゼンテーション。
+
+<a href="https://himiyosh.github.io/JoJo-Git/">
+  <img src="./public/cover.jpg" alt="濃紺の背景に Git の分岐図と「Git の『いま、どこ？』がわかるようになる話」という表紙タイトル" width="100%">
+</a>
+
+<p align="center">
+  <a href="https://himiyosh.github.io/JoJo-Git/"><b>▶ ブラウザで見る（GitHub Pages）</b></a>
+</p>
+
+---
+
+## ▶︎ プレゼンを見る
+
+### 🔗 公開 URL 👉 **<https://himiyosh.github.io/JoJo-Git/>**
+
+インストール不要。ブラウザで開くだけで見られます。
+
+- **← →** キー、`Space`、または画面クリックでスライドを送る
+- **`f`** で全画面 / **`o`** でスライド一覧
+- 点線付きの Git 用語は、クリックまたは `Enter` / `Space` で用語集へ移動
+- 発表者ビューは URL 末尾の `/presenter/`
+- 16:9 の投影資料です。スマートフォンでは再配置せず縮小表示されるため、配布用 PDF も利用してください
+
+---
+
+## 📚 シリーズ
+
+「**情報強者までいかずとも、情報弱者にならないためのコンテンツ**」──難しいテーマを、専門用語へ飛び込む前に **全体像から**つかむための入門プレゼン集です。
+
+| # | タイトル | 見る | ソース |
+|:--:|---|:--:|---|
+| **#01** | 🎤 AIエージェント、いま何が起きている? | [**🔗 見る**](https://himiyosh.github.io/JoJo-AIAgent/) | [himiyosh/JoJo-AIAgent](https://github.com/himiyosh/JoJo-AIAgent) |
+| **#02** | 🌿 Git、こわくない（このリポジトリ） | [**🔗 見る**](https://himiyosh.github.io/JoJo-Git/) | [himiyosh/JoJo-Git](https://github.com/himiyosh/JoJo-Git) |
+
+---
+
+## 🧭 この回で話すこと
 
 `add`、`commit`、`push` は使ったことがあっても、clone / shallow clone / fetch / pull / fork の違いは初めて確認する人を想定しています。ブランチ、HEAD、ahead / behind、merge、rebase に不安がある人が、現在地を確認し、安全な次の操作を説明できる状態を目指します。
 
-<img src="./public/cover.jpg" alt="濃紺の背景に Git の分岐図と「Git の『いま、どこ？』がわかるようになる話」という表紙タイトル" width="100%">
-
-<p align="center">
-  <strong>公開URL: 公開準備中</strong><br>
-  <code>https://himiyosh.github.io/JoJo-Git/</code>
-</p>
-
-## シリーズ
-
-「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズの第2弾です。
-
-| # | 資料 | ソース |
-| --- | --- | --- |
-| 01 | [AI Agent時代の「情報弱者にならないための」超入門](https://himiyosh.github.io/JoJo-AIAgent/) | [JoJo-AIAgent](https://github.com/himiyosh/JoJo-AIAgent) |
-| 02 | Git の「いま、どこ？」がわかるようになる話（本資料・公開準備中） | [JoJo-Git](https://github.com/himiyosh/JoJo-Git) |
-
-## スライド構成
-
-全30枚、7章構成です。
+全32枚、7章＋付録です。
 
 | 範囲 | 章 | 持ち帰ること |
 | --- | --- | --- |
-| 1–3 | 導入 | 対象者、免責、学習ゴール |
-| 4–6 | 01 · 地図 | 作業ツリー、ステージ、ローカル、リモート |
-| 7–10 | 02 · メンタルモデル | commit、branch、HEAD、remote-tracking branch |
-| 11–15 | 03 · 同期 | clone、shallow clone、fetch、pull、push、fork、ahead / behind |
-| 16–20 | 04 · 合流 | fast-forward、merge、rebase の判断 |
-| 21–22 | 05 · 実例 | 確認から反映までの安全な6コマンド |
-| 23–26 | 06 · 復旧 | stash、revert、reflog、conflict、早見表 |
-| 27–30 | 07 · まとめ | 7つの核、翌日の練習、参考リンク |
+| 1–4 | 導入 | 対象者、免責、学習ゴール、全体の地図 |
+| 5–7 | 01 · 地図 | Working Tree、Staging、Local、Remote |
+| 8–11 | 02 · メンタルモデル | commit、branch、HEAD、detached HEAD |
+| 12–16 | 03 · 同期 | clone、shallow clone、fetch、pull、push、fork、ahead / behind |
+| 17–21 | 04 · 合流 | fast-forward、merge、rebase の判断 |
+| 22–23 | 05 · 実例 | 前提図から確認・整列・共有まで |
+| 24–27 | 06 · 復旧 | stash、revert、reflog、conflict、早見表 |
+| 28–30 | 07 · まとめ | 7つの判断軸、翌日の練習、公式資料 |
+| 31–32 | 付録・締め | 用語集、クロージング |
 
-## クイックスタート
+- 言語: **日本語**（技術用語は英語併記）
+- 基準日: **2026年7月**
+- スライド内の説明は意図的に単純化しています。重要な操作は対象リポジトリの運用ルールと公式資料を優先してください
 
-Node.js 20.19 以上の 20 系、または Node.js 22.12 以上と npm が必要です。
+---
+
+## 🛠 開発・自分で公開する
+
+<details>
+<summary>ローカル起動、QA、成果物生成、GitHub Pages 公開の手順</summary>
+
+### 必要環境
+
+- Node.js 20.19 以上の 20 系、または Node.js 22.12 以上
+- npm
+- Playwright Chromium（レイアウト QA、PDF / PNG 出力）
 
 ```bash
 npm ci
 npm run dev
 ```
 
-表示された `http://localhost:3030/` をブラウザで開きます。自動でブラウザも開く場合は `npm run dev:open` を使います。
+表示された `http://localhost:3030/` を開きます。自動でブラウザも開く場合は `npm run dev:open` を使います。
 
-## コマンド
+### コマンド
 
 | コマンド | 用途 |
 | --- | --- |
 | `npm run dev` | ローカルの Slidev サーバーを起動 |
 | `npm run dev:open` | サーバーを起動してブラウザを開く |
-| `npm run qa` | 内容 QA と全スライドのレイアウト QA |
-| `npm run qa:content` | 言語、登壇者ノート、リンク、重要表現を検査 |
-| `npm run qa:layout` | 1960×1104 で全30枚をレンダリング検査 |
-| `npm run qa:pages` | Pages build 後にサブパス遷移、deep reload、狭幅表示を検査 |
+| `npm run qa` | 内容 QA と全32枚のレイアウト QA |
+| `npm run qa:content` | 構成、150〜350字ノート、リンク、用語、重要表現を検査 |
+| `npm run qa:layout` | 1960×1104 で全32枚をレンダリング検査 |
 | `npm run build` | 通常の静的ビルド |
 | `npm run build:pages` | GitHub Pages のサブパスを含むビルド |
-| `npm run export:pdf` | `_qa/jojo-git-guide.pdf` を生成 |
+| `npm run qa:pages` | サブパス遷移、deep reload、用語集往復、狭幅表示を検査 |
+| `npm run export:handout` | 検索可能な32ページ PDF を生成 |
 | `npm run export:png` | `_qa/slides/` に全ページの PNG を生成 |
 
 全ページの QA スクリーンショットが必要な場合:
@@ -69,74 +107,49 @@ QA_SCREENSHOTS=1 npm run qa:layout
 
 画像は `_qa/screenshots/` に保存されます。`dist/`、`_qa/`、`.slidev/`、`node_modules/` は Git 管理対象外です。
 
-## 発表する
+### 発表前チェック
 
-スライド表示中の主な操作:
+1. `npm run qa`
+2. `npm run build:pages`
+3. `npm run qa:pages`
+4. `npm run export:handout`
+5. `npm run export:png`
+6. 投影先で表紙、目次、4エリア、同期3状態、merge/rebase、実例、復旧、用語集、closing を目視
+7. `/presenter/` で全ページの登壇者ノートとページ送りを確認
 
-| 操作 | 方法 |
+### さわる場所
+
+| やりたいこと | 編集する場所 |
 | --- | --- |
-| 前後のスライドへ移動 | `←` / `→`、`Space` |
-| オーバービュー | `O` |
-| ページ番号で移動 | `G` を押して番号を入力 |
-| 発表者ビュー | 公開URLの末尾に `presenter/` を付ける（例: `/JoJo-Git/presenter/`）、または操作バーの **Presenter Mode** |
+| スライド本文・frontmatter・登壇者ノート | `slides.md` |
+| 配色・レイアウト・図のスタイル | `style.css` / `DESIGN.md` |
+| Git 用語の定義 | `composables/glossary.ts` |
+| 用語集 UI | `components/Glossary.vue` |
+| アイコン | `components/Ico.vue` |
+| ロゴ・著者情報 | `components/BrandLogo.vue` / `components/AuthorBadge.vue` |
+| 章表示、進捗、用語集往復 | `global-bottom.vue` |
+| 対象者・学習成果 | `PRODUCT.md` |
+| 変更手順と完了条件 | `AGENTS.md` |
 
-発表者ビューでは `slides.md` の登壇者ノートを確認できます。実際の登壇前に、投影先の解像度で全ページ、コードの可読性、リンク、発表者ビュー、PDF の改ページを確認してください。
+### GitHub Pages で公開する
 
-## 編集する
+`.github/workflows/deploy.yml` が `main` への push または手動実行で公開します。
 
-- 本文、frontmatter、登壇者ノート: `slides.md`
-- デザインとレイアウト: `style.css`
-- Git 図解と表紙図解: `slides.md` 内の HTML / SVG
-- アイコン: `components/Ico.vue`
-- JoJo ロゴ: `components/BrandLogo.vue`
-- 著者情報: `components/AuthorBadge.vue`
-- ページ番号と章表示: `global-bottom.vue`
-- 製品判断: `PRODUCT.md`
-- デザイン規約: `DESIGN.md`
-- エージェント向け変更規約: `AGENTS.md`
+1. **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定
+2. `main` に push
+3. `https://<owner>.github.io/<repo>/` を確認
 
-各スライドは frontmatter の `---` で区切られ、その末尾に HTML コメント形式の登壇者ノートがあります。
+ワークフローはリポジトリ名から base path を動的に設定し、公開前に content/layout/Pages QA を実行します。
 
-```md
----
-chapter: 03 · 同期
+</details>
+
 ---
 
-# fetch は確認、pull は統合、push は送信
+## 規約
 
-<!--
-ここには、本文を読み上げるだけではない補足、問いかけ、注意点を書く。
--->
-```
-
-変更後は最低限 `npm run qa` と `npm run build:pages` を実行してください。構成、色、文字サイズ、共通 CSS を変えた場合は、PNG または QA スクリーンショットで全30枚を目視確認します。
-
-## 品質チェック
-
-`scripts/qa-content.mjs` は Slidev parser を使い、次を検査します。
-
-- 日本語の文書言語
-- 全スライドの登壇者ノート
-- 外部リンクの安全属性
-- 使用アイコン名
-- 危険または不正確になりやすい定型表現
-
-`scripts/qa-layout.mjs` は Playwright Chromium で全ページを開き、次を検査します。
-
-- スライド内の overflow
-- キャンバス外へ出た要素
-- 見出しの上余白
-- ブラウザの console error / page error
-
-`scripts/qa-pages.mjs` は Pages build を配信し、サブパス上の矢印移動、deep reload、asset failure、390px 幅での横 overflow を検査します。先に `npm run build:pages` を実行してください。
-
-Pull Request と main 以外への push では `.github/workflows/ci.yml` が同じ QA、Pages build、production route 検査を実行します。
-
-## 公開
-
-`main` への push または手動実行で `.github/workflows/deploy.yml` が GitHub Pages 用にビルドし、公開します。リポジトリ設定の **Settings → Pages → Source** は **GitHub Actions** を選択してください。
-
-サブパスはリポジトリ名から自動決定されるため、プロジェクト名を CSS やルーターへハードコードしません。
+- 対象者と成果: [`PRODUCT.md`](./PRODUCT.md)
+- デザインと教材構成: [`DESIGN.md`](./DESIGN.md)
+- 変更・検証プロトコル: [`AGENTS.md`](./AGENTS.md)
 
 ## ライセンス
 

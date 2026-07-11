@@ -68,8 +68,7 @@ drawings:
 </div>
 
 <!--
-JoJo シリーズ第2弾です。今日はコマンドを覚える回ではなく、Git の中で何が動くのかを「地図」と「付箋」で理解します。
-最後には behind や rebase という表示を見ても、現在地と次の一手を自分で説明できる状態を目指します。
+JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具ではなく、状態の置き場所と参照の動きを見る道具」と伝えます。表紙右の分岐図は、このあと扱う branch と merge の予告です。受講者には、いま怖い表示や操作を一つ思い浮かべてもらい、最後に同じ表示を自分の言葉で説明できるか確かめます。今日は速さより、迷ったときに戻れる地図を持ち帰ることを優先します。
 -->
 
 ---
@@ -109,49 +108,60 @@ JoJo シリーズ第2弾です。今日はコマンドを覚える回ではな�
 <div class="tk concl">このシリーズは <strong>迷子にならないための地図</strong>。正確な現在地は <strong>一次情報</strong> で確かめてください。</div>
 
 <!--
-この資料は初心者向けに意図的に単純化しています。実務で破壊的な操作を行う前には、対象リポジトリの運用ルールと公式ドキュメントを確認してください。
+このページでは、単純化と不正確さを同じものにしない姿勢を共有します。本文では代表的な状態へ絞りますが、実際の結果は Git の設定、ホスティングサービス、チーム運用で変わります。特に reset、強制 push、共有履歴の書き換えは、この資料だけを根拠に実行しません。まず status と log で対象を確認し、必要ならバックアップを作り、各ページ末尾の公式資料から一次情報へ進むよう案内します。
 -->
 
 ---
 
 # 「いま、どこ？」を説明できるようになる <Ico name="target" class="h1ico"/>
 
-<div class="stack mt-6">
-
-<div class="row accent">
-<div class="row__head">
-<span class="row__ico"><Ico name="help"/></span>
-<span class="row__title">こんな人向け</span>
-</div>
-<div class="row__body">
-
-- `add` / `commit` / `push` は使うが、<span class="nw">**clone / fetch / fork の違いは曖昧**</span>
-- `behind` / `detached HEAD` の表示に毎回ドキッとする
-- 丸暗記でなく<strong>仕組み（なぜ動くか）</strong>で理解したい
-
-</div>
-</div>
-
-<div class="row accent-b">
-<div class="row__head">
-<span class="row__ico"><Ico name="gift"/></span>
-<span class="row__title">持ち帰れること</span>
-</div>
-<div class="row__body">
-
-- Git の<strong>全体像（4つのエリア）</strong>という地図
-- <span class="nw">「ブランチ＝付箋・コミット＝写真」</span>という一生モノの比喩
-- **merge / rebase** の違いと安全な使い分け
-
-</div>
+<div class="goal-bridge">
+  <div class="goal-side is-start">
+    <div class="goal-side__label"><Ico name="help"/> 入口：表示の意味が不安</div>
+    <ul>
+      <li><code>add</code> / <code>commit</code> / <code>push</code> は使ったことがある</li>
+      <li><strong>clone / fetch / fork</strong> の違いは今回初めて確認する</li>
+      <li><span class="gterm" data-term="detached-head">detached HEAD</span> や <code>behind</code> に毎回ドキッとする</li>
+    </ul>
+  </div>
+  <div class="goal-arrow" aria-hidden="true">→</div>
+  <div class="goal-side is-finish">
+    <div class="goal-side__label"><Ico name="target"/> 出口：次の一手を説明できる</div>
+    <ul>
+      <li>変更が<strong>4つのエリアのどこにあるか</strong>言える</li>
+      <li>履歴を<strong>写真と付箋</strong>で読める</li>
+      <li>共有済みかを見て <strong>merge / rebase</strong> を選べる</li>
+    </ul>
+  </div>
 </div>
 
+<div class="route-strip">
+  <b>地図</b><span>→</span><b>写真と付箋</b><span>→</span><b>同期</b><span>→</span><b>合流</b><span>→</span><b>復旧</b>
 </div>
 
-<div class="tk concl">内部実装には踏み込みません。<strong>たとえ話と図</strong>で、ゆっくり進みます。</div>
+<div class="tk concl">暗記ではなく、<strong>状態を見て安全な選択肢を説明する</strong>ことがゴール。</div>
 
 <!--
-対象は add・commit・push を使ったことはあるものの、表示の意味に不安がある人です。今日のゴールは暗記ではなく、状態を見て安全な選択肢を説明できることです。
+左から右へ読みます。入口は「操作経験はあるが、何がどこへ動くかは曖昧」という状態です。出口では、コマンドを全部覚える必要はありません。4つのエリア、写真と付箋、共有済みかどうかという3つの判断材料から、確認・統合・復旧の候補を言えることを目指します。detached HEAD も後半へ放置せず、HEAD のページで「どう戻るか」まで回収すると予告します。
+-->
+
+---
+
+# 目次｜地図から復旧まで7章 <Ico name="map" class="h1ico"/>
+
+<div class="agenda-grid">
+  <div class="agenda-item"><span class="agenda-item__no">01</span><div><div class="agenda-item__title">4つのエリア</div><div class="agenda-item__desc">変更が置かれる場所を先に知る</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">02</span><div><div class="agenda-item__title">写真と付箋</div><div class="agenda-item__desc">commit / branch / HEAD の核</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">03</span><div><div class="agenda-item__title">サーバーとの同期</div><div class="agenda-item__desc">clone / fetch / pull / fork</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">04</span><div><div class="agenda-item__title">履歴の合流</div><div class="agenda-item__desc">FF / merge / rebase の判断</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">05</span><div><div class="agenda-item__title">実務シナリオ</div><div class="agenda-item__desc">確認 → 整列 → 共有をつなぐ</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">06</span><div><div class="agenda-item__title">復旧</div><div class="agenda-item__desc">退避・取り消し・救出・競合</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">07</span><div><div class="agenda-item__title">判断軸と次の一歩</div><div class="agenda-item__desc">明日試す一周と公式資料</div></div></div>
+  <div class="agenda-thesis"><Ico name="compass"/><div>主役はコマンドではなく、<strong>「いま、どこ？」を確かめる順序</strong></div></div>
+</div>
+
+<!--
+全体を先に見せ、途中で知らない用語が出ても現在地を失わないようにします。前半は Git の内部を「置き場所」「写真」「付箋」で読む土台、後半はサーバー同期、合流、復旧という実務判断です。第5章は一つの状況を図からコマンドへ分けて追い、第7章のあとに公式資料と用語集を置きます。時間が短い場合でも、01・02・03・06を優先すれば安全な最低限の地図が残ります。
 -->
 
 ---
@@ -169,7 +179,7 @@ chapter: "01 · 地図"
 <p class="section__lead">コマンドの前に「ファイルが、いま、どこにいるか」を押さえる。</p>
 
 <!--
-最初の章では、Git を四つの置き場所として捉えます。ここで現在地の地図を持つと、以降のコマンドがすべて「どこからどこへ動かすか」に見えてきます。
+最初の章では、Git を四つの置き場所として捉えます。Working Tree、Staging、Local Repo、Remote Repo を、専門用語の定義ではなく「変更がいま置かれている場所」として見ます。ここで現在地の地図を持つと、add・commit・push・fetch がすべて「何を、どこからどこへ動かすか」に見えてきます。章の最後に写真と付箋を予告し、次のメンタルモデルへつなげます。
 -->
 
 ---
@@ -186,21 +196,16 @@ chapter: "01 · 地図"
   <div class="flow-step"><span class="k">Remote</span><span class="d">origin ／ 共有履歴</span></div>
 </div>
 
-<div class="mt-5">
-
-| エリア | 意味 | 代表コマンド |
-|---|---|---|
-| Working Tree | いま編集しているファイル | （エディタで編集） |
-| Staging (index) | 次のコミットに含める変更の「予約」 | `git add` |
-| Local Repo | 自分の PC の履歴 | `git commit` |
-| Remote Repo | ネットワーク上の共有リポジトリ | `git push` / `git fetch` |
-
+<div class="area-return">
+  <Ico name="download"/>
+  <code>git fetch</code>
+  <span>Remote の履歴を<strong>取得</strong>し、Local Repo の追跡参照を更新。作業中のファイルは変えない</span>
 </div>
 
-<div class="tk concl">コマンドは、この <strong>“引っ越し”</strong> を指示しているだけ。</div>
+<div class="tk concl">コマンドは、<strong>どの状態をどこへ動かすか</strong>を指示している。</div>
 
 <!--
-Working Tree、Staging、Local、Remote の順に指しながら、add・commit・push が境界を越える操作だと説明します。fetch は Remote の情報を Local 側へ取り込む操作で、作業ファイルを直接書き換えません。
+左から右へ、いま編集しているファイル、次に記録する変更の予約、自分の履歴、共有先の履歴です。add・commit・push は右へ進みますが、fetch は Remote の履歴を Working Tree へ上書きする操作ではありません。Local Repo 内の remote-tracking branch を更新し、比較材料だけを新しくします。この非対称性が pull との違いなので、下の戻り矢印を必ず指して説明します。
 -->
 
 ---
@@ -229,15 +234,28 @@ Working Tree、Staging、Local、Remote の順に指しながら、add・commit�
 
 </div>
 
-<div class="cols cols-2 mt-6">
-  <div class="card accent text-center"><Ico name="camera" size="30" /><div class="grad" style="font-weight:800;margin-top:.3rem">コミット ＝ スナップショット</div></div>
-  <div class="card accent text-center"><Ico name="bookmark" size="30" /><div class="grad" style="font-weight:800;margin-top:.3rem">ブランチ ＝ 付箋</div></div>
+<div class="metaphor-preview">
+  <div class="metaphor-preview__item">
+    <div class="metaphor-preview__icon"><Ico name="camera"/></div>
+    <div>
+      <div class="metaphor-preview__title">コミット ＝ 写真</div>
+      <div class="metaphor-preview__desc">その時点の全体像を残す。あとから比較し、戻る手掛かりになる。</div>
+    </div>
+  </div>
+  <div class="metaphor-preview__divider" aria-hidden="true"></div>
+  <div class="metaphor-preview__item">
+    <div class="metaphor-preview__icon"><Ico name="bookmark"/></div>
+    <div>
+      <div class="metaphor-preview__title">ブランチ ＝ 付箋</div>
+      <div class="metaphor-preview__desc">写真を指す軽い目印。新しい写真を撮ると前へ動く。</div>
+    </div>
+  </div>
 </div>
 
-<div class="tk concl">この <strong>2つ</strong> を、次の章で先に固めます。</div>
+<div class="tk concl">次の章では、この比喩を<strong>実際の参照の動き</strong>で確かめる。</div>
 
 <!--
-Git が難しく見える主因は、操作よりも用語の多さです。コミットを写真、ブランチを付箋として捉えれば、残りの用語はこの二つの関係として整理できます。
+Git が難しく見える主因は、操作より用語が先に増えることです。ここでは二つの比喩だけを予告し、まだ細部は説明しません。写真は「差分だけ」ではなく、その時点の追跡対象の全体像を復元できる記録です。付箋はフォルダのコピーではなく、どの写真を指すかという軽い参照です。次の2枚で、比喩と実際の仕組みがどこまで対応するかを図で証明します。
 -->
 
 ---
@@ -255,12 +273,12 @@ chapter: "02 · メンタルモデル"
 <p class="section__lead">ここだけ先に腹落ちさせる。あとは全部、この応用。</p>
 
 <!--
-この章はデッキの中心です。コミットとブランチの違いを先に腹落ちさせ、HEAD や merge はその応用として扱います。
+この章はデッキの中心です。以降の clone、fetch、merge、rebase は、すべてコミットと参照の関係として読めます。まずコミットを「履歴に積まれた写真」、ブランチを「写真を指して動く付箋」として分けます。比喩だけで終わらせず、HEAD → branch → commit という実際の指し方まで確認します。時間が短い発表でも、この章は省略しません。
 -->
 
 ---
 
-# コミットは履歴のスナップショット <Ico name="camera" class="h1ico"/>
+# <span class="gterm" data-term="commit">コミット</span>は履歴のスナップショット <Ico name="camera" class="h1ico"/>
 
 <div class="cols cols-2 mt-5">
 
@@ -300,12 +318,12 @@ chapter: "02 · メンタルモデル"
 <div class="tk concl">作業中の変更より、<strong>コミットした状態は戻しやすい</strong>。</div>
 
 <!--
-Git は各コミットに、その時点の追跡対象ファイルの状態を記録します。履歴を書き換える操作は参照先を作り直しますが、通常の作業では修正を新しいコミットとして積み上げます。
+左の説明から右の3枚の写真へ読み進めます。Git は内部で効率よく差分を利用しますが、学習上は各コミットからその時点の追跡対象ファイル一式を復元できる「スナップショット」と捉えると安全です。作成済みコミットを直接上書きするのではなく、通常の修正は新しい写真として積みます。だから作業中だけの変更より、意味のある単位で commit した状態のほうが比較・復旧しやすくなります。
 -->
 
 ---
 
-# ブランチはコミットを指す付箋 <Ico name="bookmark" class="h1ico"/>
+# <span class="gterm" data-term="branch">ブランチ</span>はコミットを指す付箋 <Ico name="bookmark" class="h1ico"/>
 
 <div class="cols cols-2 mt-5">
 
@@ -341,6 +359,8 @@ Git は各コミットに、その時点の追跡対象ファイルの状態を�
 
 <div class="figcap"><span class="chip k-head">HEAD</span> は正確には <strong>main を通して</strong> C を指す（HEAD→main→C）。新しく <strong>D</strong> を作ると <strong>main</strong>（と HEAD）が <strong>D</strong> へ動く＝<span class="nw">動くのは付箋だけ</span>で、A・B・C はそのまま。</div>
 
+<div class="note mt-2"><span class="gterm" data-term="detached-head"><strong>detached HEAD</strong></span> は <code>HEAD → C</code> と直接指す状態。新しい commit を作ったなら、先に <code>git switch -c rescue</code> で付箋を付ける。</div>
+
 </div>
 
 </div>
@@ -350,7 +370,7 @@ Git は各コミットに、その時点の追跡対象ファイルの状態を�
 <div class="tk concl">ブランチ作成は <strong>一瞬</strong>。付箋を1枚足すだけだから。</div>
 
 <!--
-ブランチはファイル一式のコピーではなく、コミットを指す軽い参照です。HEAD は通常そのブランチを指し、コミットするとブランチの付箋が新しいコミットへ進みます。
+右図は A → B → C の順に読みます。main という付箋が C を指し、HEAD は通常 main を通して C を指します。新しく D を commit すると、過去の写真は動かず main の付箋だけが D へ進みます。detached HEAD は HEAD がコミットを直接指す状態です。新しい commit を作った場合は、main へ戻る前に `git switch -c rescue` でブランチを作り、見失わないようにします。
 -->
 
 ---
@@ -361,11 +381,11 @@ Git は各コミットに、その時点の追跡対象ファイルの状態を�
 
 | 用語 | ひとことで | 補足 |
 |---|---|---|
-| **commit** | 変更のスナップショット | 固有ハッシュ ID が付く |
-| **branch** | コミットを指す付箋 | 実体は「どのコミットを指すか」だけ |
-| **HEAD** | いまの現在地 | 通常は現在のブランチを指す |
-| **origin / origin/main** | 共有先の別名 / その追跡情報 | `fetch` が手元の `origin/main` を更新 |
-| **merge-base** | 2 ブランチの共通祖先 | 「どこで枝分かれしたか」 |
+| <span class="gterm" data-term="commit">**commit**</span> | 変更のスナップショット | 固有ハッシュ ID が付く |
+| <span class="gterm" data-term="branch">**branch**</span> | コミットを指す付箋 | 実体は「どのコミットを指すか」 |
+| <span class="gterm" data-term="head">**HEAD**</span> | いまの現在地 | 通常は現在のブランチを指す |
+| <span class="gterm" data-term="origin">**origin**</span> | 共有先へ付けた別名 | clone 元に付く慣例名 |
+| <span class="gterm" data-term="origin-main">**origin/main**</span> | 取得済みの共有側 main | 手元にある remote-tracking branch |
 
 </div>
 
@@ -374,7 +394,7 @@ Git は各コミットに、その時点の追跡対象ファイルの状態を�
 <div class="nextcue">ここまでは <strong>自分の PC の中</strong> の話。次は <span class="go">サーバー（origin）との関係</span> ── fetch / push と「遅れ・先行」へ。</div>
 
 <!--
-origin は共有先リポジトリにつける慣例的な名前です。origin/main はサーバーそのものではなく、最後に取得した main の状態を手元で覚えている remote-tracking branch だと区別します。
+この表は暗記テストではなく、次章の地図記号です。特に origin と origin/main を分けます。origin は接続先リポジトリに付けた名前、origin/main は最後に fetch した共有側 main の状態を手元で覚える remote-tracking branch です。サーバー上の main そのものではありません。分からなくなった用語は下線付きの語をクリックすると用語集へ移動でき、戻るボタンでこのページへ帰れます。
 -->
 
 ---
@@ -392,12 +412,12 @@ chapter: "03 · 同期"
 <p class="section__lead">自分の PC（local）と サーバー（origin）の関係を整理する。</p>
 
 <!--
-ここからはローカルと共有先の同期を扱います。先に fetch と push の方向を整理してから、ahead・behind の表示を読めるようにします。
+ここからは、サーバー側のリポジトリと手元のリポジトリを分けます。初回に複製を作る clone、複製済みの観測を更新する fetch、取得と統合を続けて行う pull、サーバー側へ別コピーを作る fork を順に整理します。用語ではなく「どこにコピーがあり、どの参照が動くか」を見ます。章末では fetch 後の ahead・behind・diverged を3枚の履歴図で読み分けます。
 -->
 
 ---
 
-# cloneは「最初の複製」、shallowは「浅い複製」 <Ico name="download" class="h1ico"/>
+# <span class="gterm" data-term="clone">clone</span>は「最初の複製」、shallowは「浅い複製」 <Ico name="download" class="h1ico"/>
 
 <div class="lead mt-3">まだ手元にリポジトリがないとき、サーバーから<strong>最初のローカル複製</strong>を作るのが <code>clone</code>。</div>
 
@@ -405,13 +425,13 @@ chapter: "03 · 同期"
 
 <div class="card accent">
 
-### 通常の clone
+### 通常の <span class="gterm" data-term="clone">clone</span>
 
 <div class="cmd"><span class="cmd__lbl">初回</span><code>git clone &lt;URL&gt;</code></div>
 
 - 通常の履歴を取得
 - 共有先を <code>origin</code> として設定
-- デフォルトブランチを作業ツリーへ展開
+- デフォルトブランチを <strong>checkout</strong>（作業ツリーへ展開）
 
 </div>
 
@@ -433,7 +453,7 @@ chapter: "03 · 同期"
 <div class="tk concl">履歴を調べるなら<strong>通常 clone</strong>。一時的な確認や CI で軽く始めるなら <strong>shallow clone</strong>。</div>
 
 <!--
-clone は新しいディレクトリとローカルリポジトリを作り、通常は履歴を取得し、共有先を origin として登録し、デフォルトブランチを作業ツリーへ checkout します。depth 1 は先端のファイルを得る代わりに過去履歴を限定します。後から履歴調査が必要になれば、完全な共有元に対して unshallow で通常の履歴へ戻せます。
+通常 clone は単なるファイルダウンロードではありません。新しいディレクトリとローカルリポジトリを作り、通常は履歴を取得し、共有先を origin として登録し、デフォルトブランチを作業ツリーへ checkout します。depth 1 は最新ファイル一式を早く得る代わりに過去履歴を限定します。履歴比較や blame が必要になったら、共有元が完全な履歴を持つことを確認して fetch --unshallow で完全化します。
 -->
 
 ---
@@ -445,12 +465,12 @@ clone は新しいディレクトリとローカルリポジトリを作り、�
 <div class="stack gap-sm mt-3">
 
 <div class="row accent rowline">
-<div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title">git fetch</span></div>
+<div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title"><span class="gterm" data-term="fetch">git fetch</span></span></div>
 <div class="row__body">共有先の履歴と remote-tracking branch を<strong>取得するだけ</strong>。作業ツリーへ統合しない</div>
 </div>
 
 <div class="row accent rowline">
-<div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">git pull</span></div>
+<div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title"><span class="gterm" data-term="pull">git pull</span></span></div>
 <div class="row__body">概ね <code>git fetch</code> ＋ <strong>merge / rebase で統合</strong>。設定により挙動が変わる</div>
 </div>
 
@@ -464,12 +484,12 @@ clone は新しいディレクトリとローカルリポジトリを作り、�
 <div class="tk concl"><Ico name="bulb"/> 迷ったら <code>fetch</code> で<strong>観測だけ更新</strong>し、差を見てから統合する。</div>
 
 <!--
-fetch は共有先の履歴と remote-tracking branch を更新しますが、現在のブランチや作業ファイルへは統合しません。pull は fetch 後に設定された方針で merge または rebase まで進めます。乖離時に方針が未設定だと選択を求めることもあるため、学習中は fetch 後に状況を分けて見る流れを勧めます。
+3段を上から読みます。fetch は共有先の履歴を取得し、origin/main などの remote-tracking branch を更新しますが、現在のブランチや作業ファイルへは統合しません。pull は fetch 後に、設定された方針で merge または rebase まで進めます。乖離時に方針が未設定なら選択を求められることもあります。学習中は fetch → status / log と分け、観測と統合を同時にしない流れを勧めます。
 -->
 
 ---
 
-# forkはサーバー上の「自分用コピー」 <Ico name="cloud" class="h1ico"/>
+# <span class="gterm" data-term="fork">fork</span>はサーバー上の「自分用コピー」 <Ico name="cloud" class="h1ico"/>
 
 <div class="lead mt-3">fork は Git コマンドではなく、GitHub や Azure DevOps で<strong>元リポジトリとは別のコピー</strong>を作る機能。</div>
 
@@ -499,40 +519,52 @@ fetch は共有先の履歴と remote-tracking branch を更新しますが、�
 <div class="tk concl">fork は<strong>サーバー側の自分用コピー</strong>。作業するには、その fork をさらに手元へ <code>clone</code> する。</div>
 
 <!--
-fork は GitHub や Azure DevOps などのホスティングサービスが作るサーバー側の別リポジトリです。自分の fork を clone すると origin は自分側を指します。元リポジトリは慣例的に upstream という名前で追加し、変更は自分側へ push してから元へ Pull Request を送ります。単に元リポジトリを手元へ置くだけなら fork は不要です。
+上の図を左から読みます。fork は Git コマンドではなく、GitHub や Azure DevOps などのホスティングサービスが作るサーバー側の別リポジトリです。自分の fork を clone すると origin は自分側を指します。元リポジトリは慣例的に upstream という名前で追加し、自分側へ push してから元へ Pull Request を送ります。単に元を手元で読むだけなら clone、更新を見るだけなら fetch で十分です。
 -->
 
 ---
 
-# ahead / behindは同期の差分 <Ico name="warning" class="h1ico"/>
+# ahead / behindは「付箋の位置」で読める <Ico name="warning" class="h1ico"/>
 
-<div class="lead mt-3"><code>git fetch</code> 後の <code>git status</code> で、手元と追跡ブランチ（通常 <code>origin/main</code>）の差を読みます。</div>
+<div class="lead mt-2"><code>git fetch</code> 後に、手元の <code>main</code> と追跡参照 <code>origin/main</code> が<strong>どこを指すか</strong>を比べます。</div>
 
-<div class="fig">
-
-```mermaid
-%%{init:{'gitGraph':{'mainBranchName':'origin/main'}}}%%
-gitGraph
-  commit id:"a05"
-  branch local
-  checkout origin/main
-  commit id:"92b"
-  commit id:"5c2"
-  commit id:"c18"
-```
-
+<div class="sync-grid">
+  <div class="sync-state">
+    <div class="sync-state__head"><strong>behind</strong><span>共有側が先</span></div>
+    <svg viewBox="0 0 260 92" aria-hidden="true">
+      <path class="track" d="M28 48H224"/>
+      <circle class="node" cx="42" cy="48" r="9"/><circle class="node" cx="92" cy="48" r="9"/>
+      <circle class="node is-remote" cx="142" cy="48" r="9"/><circle class="node is-remote" cx="192" cy="48" r="9"/>
+      <text x="66" y="20">main ↑</text><text x="145" y="84">origin/main ↑</text>
+    </svg>
+    <div class="sync-state__action">差を確認してから <strong>統合</strong></div>
+  </div>
+  <div class="sync-state is-ahead">
+    <div class="sync-state__head"><strong>ahead</strong><span>手元が先</span></div>
+    <svg viewBox="0 0 260 92" aria-hidden="true">
+      <path class="track is-local" d="M28 48H224"/>
+      <circle class="node" cx="42" cy="48" r="9"/><circle class="node" cx="92" cy="48" r="9"/>
+      <circle class="node is-local" cx="142" cy="48" r="9"/><circle class="node is-local" cx="192" cy="48" r="9"/>
+      <text x="42" y="84">origin/main ↑</text><text x="166" y="20">main ↑</text>
+    </svg>
+    <div class="sync-state__action">内容を確認して <strong>push</strong></div>
+  </div>
+  <div class="sync-state is-diverged">
+    <div class="sync-state__head"><strong>diverged</strong><span>双方に差</span></div>
+    <svg viewBox="0 0 260 92" aria-hidden="true">
+      <path class="track" d="M28 46H104M104 46L174 24M104 46L174 70"/>
+      <circle class="node" cx="42" cy="46" r="9"/><circle class="node" cx="92" cy="46" r="9"/>
+      <circle class="node is-remote" cx="178" cy="23" r="9"/><circle class="node is-local" cx="178" cy="69" r="9"/>
+      <text x="188" y="26">origin/main</text><text x="188" y="73">main</text>
+    </svg>
+    <div class="sync-state__action"><strong>merge / rebase</strong> を判断</div>
+  </div>
 </div>
 
-<div class="cols cols-3 mt-4">
-  <div class="card accent"><span class="k">behind（遅れ）</span><p>共有側に差 → <strong>確認して統合</strong></p></div>
-  <div class="card accent"><span class="k">ahead（先行）</span><p>手元に差 → <strong>確認して push</strong></p></div>
-  <div class="card accent"><span class="k">diverged（乖離）</span><p>双方に差 → <strong>merge / rebase</strong></p></div>
-</div>
-
-<div class="tk concl"><code>fetch</code> → <code>status</code> / <code>log</code> で、<strong>差を見てから</strong>選ぶ。</div>
+<div class="tk concl"><code>fetch</code> → <code>status</code> / <code>log</code> で、<strong>付箋の差を見てから</strong>選ぶ。</div>
 
 <!--
-ahead と behind は良し悪しではなく、二つの参照間にあるコミット数の差です。fetch で比較対象を新しくしてから status や log で中身を確認し、統合・送信のどちらかを選びます。
+3枚を左から読みます。behind は origin/main の付箋だけが先、ahead は main の付箋だけが先、diverged は共通の写真から双方が別方向へ進んだ状態です。数字は良し悪しではなく、二つの参照間にあるコミット数の差です。必ず fetch で比較対象を新しくし、status と log で中身を見ます。behind だから即 pull、ahead だから即 push と決めず、誰のどの変更かを確認してから統合方法を選びます。
 -->
 
 ---
@@ -550,12 +582,12 @@ chapter: "04 · 合流"
 <p class="section__lead">behind / diverged を解消する 2 つの道 —— merge と rebase。</p>
 
 <!--
-分岐した履歴を再び一つにする方法を扱います。fast-forward、merge、rebase の順で、履歴に何が起きるかを図で比べます。
+分岐した履歴を再び一つにする方法を扱います。最初に分岐がない fast-forward を確認し、その後に merge と rebase を比べます。判断軸は「履歴をきれいに見せたいか」ではなく、他の人がそのコミットをすでに参照しているかです。共有済み履歴を書き換えない安全性を優先し、各ページで「こんなとき」「こうなる」「代表コマンド」を同じ位置で読みます。
 -->
 
 ---
 
-# 分岐がなければfast-forward <Ico name="branch" class="h1ico"/>
+# 分岐がなければ<span class="gterm" data-term="fast-forward">fast-forward</span> <Ico name="branch" class="h1ico"/>
 
 <div class="cols cols-2 mt-4">
 
@@ -596,12 +628,12 @@ gitGraph
 <div class="tk concl">分岐していなければ、合流は <strong>付箋移動</strong> で済む。</div>
 
 <!--
-現在の main が fix の祖先なら、main の参照を fix まで進めるだけで合流できます。--ff-only は分岐していた場合に勝手なマージコミットを作らず停止する、意図確認のオプションです。
+図は A → B → C の一直線です。main が B、fix が C を指し、main 側に独自コミットがなければ、main の付箋を C へ進めるだけで合流できます。新しいマージコミットは作りません。`--ff-only` は、実は分岐していた場合に自動で別の合流へ進まず停止する安全弁です。失敗したら無理に続けず、fetch と log へ戻って履歴の形を確認します。
 -->
 
 ---
 
-# mergeは合流の記録を残す <Ico name="merge" class="h1ico"/>
+# <span class="gterm" data-term="merge-rebase">merge</span>は合流の記録を残す <Ico name="merge" class="h1ico"/>
 
 <div class="cols cols-2 mt-4">
 
@@ -642,12 +674,12 @@ gitGraph
 <div class="tk concl">共有済みの履歴は、<strong>mergeなら書き換えずに合流</strong>できる。</div>
 
 <!--
-双方に独自コミットがある場合、merge は二つの親を持つコミットを作ります。共有済みコミットの ID を変えず、いつ合流したかを履歴に残せるのが利点です。
+図では B から main と feature が分かれ、最後に M で合流します。M は二つの親を持つマージコミットで、どちらの枝をいつ合わせたかを履歴へ残します。既存の C と E のコミット ID は変わりません。そのため、すでに他の人が取得した共有履歴を合流するときの基本です。履歴が枝分かれして見えることは欠点だけではなく、作業の境界を残すという意味があります。
 -->
 
 ---
 
-# rebaseは土台を置き直す <Ico name="rebase" class="h1ico"/>
+# <span class="gterm" data-term="merge-rebase">rebase</span>は土台を置き直す <Ico name="rebase" class="h1ico"/>
 
 <div class="cols cols-2 mt-4">
 
@@ -668,17 +700,14 @@ gitGraph
 
 <div>
 
-<div class="fig">
-
-```mermaid
-%%{init:{'gitGraph':{'mainBranchName':'main'}}}%%
-gitGraph
-  commit id:"土台"
-  commit id:"最新"
-  branch fix
-  commit id:"7680301"
-```
-
+<div class="scenario-panel">
+  <div class="scenario-panel__title">BEFORE｜古い土台から分岐</div>
+  <div class="scenario-lane"><span class="scenario-lane__label">main</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span></div></div>
+  <div class="scenario-lane"><span class="scenario-lane__label">fix</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node is-local">X</span></div></div>
+</div>
+<div class="scenario-panel is-goal mt-3">
+  <div class="scenario-panel__title">AFTER｜最新の上で作り直す</div>
+  <div class="scenario-lane"><span class="scenario-lane__label">fix</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span><span class="scenario-edge"></span><span class="scenario-node is-local">X′</span></div></div>
 </div>
 
 </div>
@@ -688,7 +717,7 @@ gitGraph
 <div class="tk concl">＝ 変更を <strong>別の土台へ再適用</strong>する。新しいスナップショットと ID になる。</div>
 
 <!--
-rebase は自分のコミットを新しい土台の上で作り直し、一直線の履歴にします。コミット ID が変わるため、他の人が参照している共有済み履歴には原則使わないと強調します。
+右図の BEFORE では fix の X が古い A を土台にしています。rebase 後は C の上で同じ変更を再適用し、新しい X′ を作ります。内容が似ていても別コミットなので ID は変わります。一直線になる見た目だけを理由に選びません。自分だけが持つ未共有コミットを最新へ追従させる場面に限定し、他の人が参照済みの共有履歴には原則使わないと強調します。
 -->
 
 ---
@@ -709,56 +738,60 @@ rebase は自分のコミットを新しい土台の上で作り直し、一直�
 <div class="tk concl"><Ico name="bulb"/> <span class="mk">自分だけの未共有コミット</span>は rebase、共有済みなら merge。</div>
 
 <!--
-判断軸はブランチ名ではなく、そのコミットを他の人がすでに参照しているかです。未共有の自分の履歴なら rebase、共有済みなら merge を基本ルールにします。
+表を上から読み、最後に共有済みかどうかへ戻ります。merge は分岐と合流を残し、既存コミット ID を変えません。rebase は自分の変更を新しい土台で作り直し、一直線にします。重要なのは main や feature というブランチ名ではなく、そのコミットを他の人がすでに取得・参照しているかです。未共有の自分用なら rebase、共有済みなら merge を基本ルールにします。
 -->
 
 ---
-layout: section
-class: section
 chapter: "05 · 実例"
 ---
 
-<div class="section__chno">05</div>
+# 実例は「前提の図」から始める <Ico name="map" class="h1ico"/>
 
-<div class="section__eyebrow eyebrow">CHAPTER 05</div>
+<div class="lead mt-2">状況：<code>fix</code> に<strong>未共有の修正 X</strong> が1個。手元の <code>main</code> は共有側より3コミット遅れ。</div>
 
-# 実例で<span class="grad">総復習</span>
+<div class="scenario-compare">
+  <div class="scenario-panel">
+    <div class="scenario-panel__title">BEFORE｜いまの付箋</div>
+    <div class="scenario-lane"><span class="scenario-lane__label">origin/main</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span><span class="scenario-edge"></span><span class="scenario-node">D</span></div></div>
+    <div class="scenario-lane"><span class="scenario-lane__label">main</span><div class="scenario-history"><span class="scenario-node">A</span></div></div>
+    <div class="scenario-lane"><span class="scenario-lane__label">fix</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node is-local">X</span></div></div>
+    <div class="scenario-summary">X は<strong>自分だけの未共有コミット</strong>。作業ツリーは clean とする。</div>
+  </div>
+  <div class="scenario-arrow" aria-hidden="true">→</div>
+  <div class="scenario-panel is-goal">
+    <div class="scenario-panel__title">GOAL｜最新の上へ整列して共有</div>
+    <div class="scenario-lane"><span class="scenario-lane__label">3つの付箋</span><div class="scenario-history"><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span><span class="scenario-edge"></span><span class="scenario-node">D</span><span class="scenario-edge"></span><span class="scenario-node is-local">X′</span></div></div>
+    <div class="scenario-summary"><code>fix</code> を D の上へ rebase。<code>main</code> を FF し、最後に push。</div>
+  </div>
+</div>
 
-<p class="section__lead">behind by 3 を rebase → FF → push で解消した実話。</p>
+<div class="tk concl">この手順が使えるのは、<strong>X が未共有</strong>で、作業ツリーが<strong> clean</strong>なとき。</div>
 
 <!--
-ここまでの概念を、一つの具体的な操作列へつなげます。各コマンドを暗記するのでなく、確認・整列・共有という目的ごとに追います。
+コマンドを出す前に、三つの付箋を指して前提をそろえます。origin/main は D、local main は A、fix は A から分かれた未共有の X です。ゴールは X の内容を D の上で X′ として作り直し、main と fix をそこへ進め、共有側へ送ることです。この前提が違えば同じ6コマンドは使えません。X が共有済みなら merge を検討し、作業ツリーが dirty なら先に commit または stash で退避します。
 -->
 
 ---
 
-# 確認から反映まで6コマンド <Ico name="terminal" class="h1ico"/>
+# 確認 → 整列 → 共有を6手でつなぐ <Ico name="terminal" class="h1ico"/>
 
-<div class="mt-3">状況：<code>fix</code> 上に自分の修正 1 個。local <code>main</code> は共有側より 3 コミット遅れ。</div>
+<div class="lead mt-2">前ページの状態だけを対象に、各コマンドを<strong>何のために実行するか</strong>で読みます。</div>
 
-<div class="flow mt-4">
-  <div class="flow-step"><span class="k">① 確認</span><span class="d">status → fetch</span></div>
-  <div class="flow-arrow"><b>→</b><small>差を見る</small></div>
-  <div class="flow-step"><span class="k">② 整列</span><span class="d">rebase → FF</span></div>
-  <div class="flow-arrow"><b>→</b><small>一直線</small></div>
-  <div class="flow-step"><span class="k">③ 共有</span><span class="d">push</span></div>
-</div>
+<ol class="command-sequence">
+  <li><span class="command-sequence__no">1</span><div><code>git status</code><div class="command-sequence__why">fix 上か、未保存変更がないか確認</div></div></li>
+  <li><span class="command-sequence__no">2</span><div><code>git fetch origin</code><div class="command-sequence__why">手元の origin/main を最新化</div></div></li>
+  <li><span class="command-sequence__no">3</span><div><code>git rebase origin/main</code><div class="command-sequence__why">未共有 X を D の上で X′ に作り直す</div></div></li>
+  <li><span class="command-sequence__no">4</span><div><code>git switch main</code><div class="command-sequence__why">main の付箋へ戻る</div></div></li>
+  <li><span class="command-sequence__no">5</span><div><code>git merge --ff-only fix</code><div class="command-sequence__why">main を X′ まで安全に進める</div></div></li>
+  <li><span class="command-sequence__no">6</span><div><code>git push origin main</code><div class="command-sequence__why">確認した一直線の履歴を共有する</div></div></li>
+</ol>
 
-```bash
-git status                 # ① fix 上・作業ツリーが clean か確認
-git fetch origin           # ② 手元の origin/main を更新
-git rebase origin/main     # ③ fix のコミットを最新の上へ
-git switch main            # ④ main に戻る
-git merge --ff-only fix    # ⑤ main の付箋を fix まで進める
-git push origin main       # ⑥ 一直線の履歴を共有
-```
+<div class="note mt-3"><strong>1で dirty なら停止：</strong>まとまった変更は commit、未完なら <code>git stash push -u</code> で退避し、clean にしてから2へ。</div>
 
-<div class="mt-2"><strong>①で dirty なら続行しない：</strong> commit するか <code>git stash push -u</code> で退避し、clean にしてから②へ。</div>
-
-<div class="tk concl">マージコミットなしの <strong>きれいな一直線</strong> で反映完了。</div>
+<div class="tk concl">暗記するのは6行ではなく、<strong>確認 → 比較 → 整列 → 共有</strong>の順序。</div>
 
 <!--
-最初に status でブランチと未保存変更を確認し、fetch で比較対象を更新します。dirty のままなら rebase は開始せず、作業がまとまっていれば commit、未完なら stash へ退避します。fix を origin/main 上へ積み直した後、main を fast-forward して push する流れです。
+1から6を一度に実行せず、各段階で結果を読みます。status で前提が違えば停止、fetch 後は log で origin/main の内容を確認します。rebase で conflict が出たら次章の手順へ進み、解消できなければ abort で開始前へ戻れます。`--ff-only` が停止した場合も強引に merge せず、履歴が本当に一直線か見直します。最後の push は、main が意図した X′ を指していることを status と log で確認してからです。
 -->
 
 ---
@@ -776,12 +809,12 @@ chapter: "06 · 復旧"
 <p class="section__lead">「あ、やばい」を「あ、これね」に変える。</p>
 
 <!--
-トラブル時は、すぐに消す操作をせず現在地を確認します。退避、取り消し、救出、コンフリクト解消の順で、安全側の選択肢を増やします。
+トラブル時に最初から「消す」操作へ行かない順序を扱います。status と log で現在地を記録し、作業中なら stash、共有済みの変更を打ち消すなら revert、見失った参照を探すなら reflog と目的を分けます。コンフリクトは故障ではなく、Git が自動で選べない差分です。続行と中止の両方を見せ、受講者が戻れる出口を持ったまま操作できるようにします。
 -->
 
 ---
 
-# 消す前に、退避・取り消し・救出 <Ico name="conflict" class="h1ico"/>
+# 消す前に、退避・取り消し・救出 <Ico name="layers" class="h1ico"/>
 
 <div class="stack gap-sm mt-4">
 
@@ -797,12 +830,12 @@ chapter: "06 · 復旧"
 
 <div class="row accent rowline">
 <div class="row__head"><span class="row__ico"><Ico name="rebase"/></span><span class="row__title">共有後を取り消す</span></div>
-<div class="row__body"><code>git revert &lt;commit&gt;</code> <span class="muted">（逆向きの新コミットを作る）</span></div>
+<div class="row__body"><code>git revert COMMIT</code> <span class="muted">（逆向きの新コミットを作る）</span></div>
 </div>
 
 <div class="row accent-b rowline">
 <div class="row__head"><span class="row__ico"><Ico name="branch"/></span><span class="row__title">履歴から救出</span></div>
-<div class="row__body"><code>git reflog</code> → <code>git switch -c rescue &lt;commit&gt;</code></div>
+<div class="row__body"><code>git reflog</code> → <code>git switch -c rescue COMMIT</code></div>
 </div>
 
 </div>
@@ -810,7 +843,7 @@ chapter: "06 · 復旧"
 <div class="tk concl"><code>reset --hard</code> は最後の手段。<strong>先に状態を記録・退避</strong>する。</div>
 
 <!--
-復旧では、破壊的な reset より先に status・log・stash・revert・reflog を使います。特に共有済み履歴は revert で打ち消し、失ったように見えるコミットは reflog から救出できる可能性があります。
+上から「確認」「退避」「共有済み変更の取り消し」「参照履歴からの救出」です。stash は作業を隠すだけなので、戻す場所と目的をメモします。revert は元のコミットを消さず、逆向きの新しいコミットを作るため共有後に向きます。reflog は手元の参照移動履歴で、永久保証ではありません。見つけた COMMIT を直接いじらず、まず rescue ブランチを作って到達可能にしてから内容を確認します。
 -->
 
 ---
@@ -835,7 +868,7 @@ chapter: "06 · 復旧"
 <div class="tk concl">コンフリクトは故障ではない。<strong>自動で決められない差分</strong>を人が選ぶ。</div>
 
 <!--
-コンフリクトは Git が壊れた状態ではなく、どちらの変更を残すか自動判断できない状態です。status で対象を確認し、編集・add・continue の順で進め、迷ったら abort で開始前へ戻ります。
+コンフリクトは Git が壊れた状態ではなく、同じ箇所の変更をどちらにするか自動判断できない状態です。最初に status で対象ファイルと、merge 中か rebase 中かを確認します。マーカーを機械的に消すのではなく、両方の意図を読み、完成形へ編集して add します。continue の前にテストと差分を確認し、判断できなければ abort で操作開始前へ戻ります。中止できること自体が安全策です。
 -->
 
 ---
@@ -850,7 +883,7 @@ chapter: "06 · 復旧"
 |---|---|
 | `git status` | いまの状態・ahead/behind |
 | `git fetch origin` | 共有先の追跡情報を更新 |
-| `git log --oneline --graph --all` | 全体の履歴を見る |
+| `git log --graph --oneline` | 現在地周辺の履歴を見る |
 | `git diff A..B` | 2地点の差を見る |
 | `git switch -c 新` | ブランチを作って移動 |
 
@@ -863,8 +896,8 @@ chapter: "06 · 復旧"
 | `git merge --ff-only` | FF だけ許可 |
 | `git rebase origin/main` | 未共有コミットを積み直す |
 | `git push origin main` | 共有先へ送る |
-| `git revert &lt;commit&gt;` | 共有済み変更を打ち消す |
-| `git reflog` | HEAD の移動履歴を探す |
+| `git revert COMMIT` | 共有済み変更を打ち消す |
+| <span class="gterm" data-term="reflog">`git reflog`</span> | HEAD の移動履歴を探す |
 
 </div>
 
@@ -873,7 +906,7 @@ chapter: "06 · 復旧"
 <div class="tk concl">困ったら <code>git status</code>。<strong>「いま、どこ?」</strong>に戻る。</div>
 
 <!--
-この早見表は、状態確認と安全な復旧を優先した十個です。コマンド名よりも、確認・比較・移動・統合・共有・復旧のどの目的で使うかを結びつけます。
+この表は便利コマンドの人気順ではなく、安全な判断順で選んだ10個です。まず status・fetch・log・diff で観測し、switch で作業場所を分けます。merge --ff-only と rebase は前提が合うときだけ使い、push 前に履歴を再確認します。共有済みの取り消しは revert、見失った参照は reflog です。`--all` まで見たい場合は log に追加できますが、最初は現在地周辺を読み切れる短い表示から始めます。
 -->
 
 ---
@@ -891,59 +924,74 @@ chapter: "07 · まとめ"
 <p class="section__lead">核をおさらいして、明日から動ける形に。</p>
 
 <!--
-最後に、デッキ全体を七つの判断材料へ圧縮します。全部を覚えるのでなく、この七つから必要なコマンドを調べられる状態がゴールです。
+最後に、デッキ全体を七つの判断軸へ圧縮します。コマンド名の一覧ではなく、コピーを作る、状態を置く、写真を残す、現在地を指す、観測する、合流する、復旧するという目的の順です。全部を記憶する必要はありません。迷ったらこの一覧から目的を選び、status と公式資料へ戻れることがゴールです。次のページでは、小さな練習と一次情報への導線を同じ画面に置きます。
 -->
 
 ---
 
-# 持ち帰る核は7つ <Ico name="check" class="h1ico"/>
+# 持ち帰る判断軸は7つ <Ico name="check" class="h1ico"/>
 
 <div class="pillars mt-4">
-  <div class="pillar"><span class="pillar__k">4 areas</span><span class="pillar__d">いま変更が<strong>どこにあるか</strong></span></div>
-  <div class="pillar"><span class="pillar__k">commit</span><span class="pillar__d">戻れる<strong>スナップショット</strong></span></div>
-  <div class="pillar"><span class="pillar__k">branch / HEAD</span><span class="pillar__d">付箋と<strong>現在地</strong></span></div>
-  <div class="pillar"><span class="pillar__k">fetch</span><span class="pillar__d">作業を変えず<strong>比較対象を更新</strong></span></div>
-  <div class="pillar"><span class="pillar__k">fast-forward</span><span class="pillar__d">分岐なしなら<strong>付箋移動</strong></span></div>
-  <div class="pillar"><span class="pillar__k">merge</span><span class="pillar__d">共有履歴を<strong>書き換えず合流</strong></span></div>
-  <div class="pillar"><span class="pillar__k">rebase</span><span class="pillar__d">未共有の自分用を<strong>積み直す</strong></span></div>
+  <div class="pillar"><span class="pillar__k">clone / fork</span><span class="pillar__d">手元の初回複製か、<strong>サーバー側の別コピー</strong>か</span></div>
+  <div class="pillar"><span class="pillar__k">4 areas</span><span class="pillar__d">変更が<strong>どこに置かれているか</strong></span></div>
+  <div class="pillar"><span class="pillar__k">commit</span><span class="pillar__d">比較と復旧の手掛かりになる<strong>スナップショット</strong></span></div>
+  <div class="pillar"><span class="pillar__k">branch / HEAD</span><span class="pillar__d">履歴を指す付箋と<strong>現在地</strong></span></div>
+  <div class="pillar"><span class="pillar__k">fetch / status</span><span class="pillar__d">作業を変えず<strong>比較対象と差を観測</strong></span></div>
+  <div class="pillar"><span class="pillar__k">FF / merge / rebase</span><span class="pillar__d">分岐と<strong>共有済みか</strong>で合流方法を選ぶ</span></div>
+  <div class="pillar"><span class="pillar__k">stash / revert / reflog</span><span class="pillar__d">消す前に<strong>退避・取り消し・救出</strong></span></div>
 </div>
 
-<div class="tk concl">この核で <code>behind</code>・<code>FF</code>・<code>rebase</code> の会話は、ほぼ読める。</div>
+<div class="tk concl">最初の一手はいつも同じ。<code>git status</code> で<strong>「いま、どこ？」</strong>を確かめる。</div>
 
 <!--
-四つの置き場所、コミット、ブランチと HEAD、fetch、fast-forward、merge、rebase を順に読み上げます。迷ったときは現在地と共有済みかどうかへ戻れば、次の調査や操作を選べます。
+七つを上から読みます。clone と fork はコピーを作る場所、4 areas は変更の置き場所、commit は写真、branch と HEAD は付箋と現在地です。fetch と status で観測し、FF・merge・rebase は分岐と共有状況で選びます。最後は消す前の復旧手段です。受講者には、自分が一番曖昧だった項目を一つ選んでもらい、隣の人へ30秒で説明できるか試してもらいます。
 -->
 
 ---
 
-# 明日は安全な1周を試す <Ico name="rocket" class="h1ico"/>
+# 明日は安全な1周＋一次情報 <Ico name="rocket" class="h1ico"/>
 
-<div class="cols cols-2 mt-4">
+<div class="cols cols-2 mt-3">
 
-<div class="card accent">
+<div class="scenario-panel is-goal">
 
-### <Ico name="rocket"/> 小さな練習リポジトリで
-- `switch -c` → 編集 → `add` → `commit`
-- `fetch` → `status` → `log --graph`
-- 未共有ブランチで `rebase` を **1回体験**
-
-</div>
-
-<div class="card accent">
-
-### <Ico name="book"/> キャッチアップ
-- 一次情報：<a class="doc" href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a>（公式 Book）
-- 迷ったら「**いま、どこ?**」（`status`/`HEAD`）
-- 危険な操作の前に **バックアップ**
+### <Ico name="rocket"/> 小さな練習リポジトリで1周
+1. <code>git switch -c practice</code>
+2. 編集 → <code>add</code> → <code>commit</code>
+3. <code>fetch</code> → <code>status</code> → <code>log --graph</code>
+4. 未共有の practice だけで <code>rebase</code>
 
 </div>
 
+<div>
+  <div class="source-list">
+    <div class="source-item"><Ico name="book"/><div><a href="https://git-scm.com/book/ja/v2" target="_blank" rel="noopener">Pro Git 日本語版</a><small>概念を章ごとに読み直す公式 Book</small></div></div>
+    <div class="source-item"><Ico name="terminal"/><div><a href="https://git-scm.com/docs" target="_blank" rel="noopener">Git Reference</a><small>clone / fetch / pull / merge / rebase の仕様</small></div></div>
+    <div class="source-item"><Ico name="branch"/><div><a href="https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks" target="_blank" rel="noopener">GitHub Docs: forks</a><small>fork の権限と可視性</small></div></div>
+    <div class="source-item"><Ico name="cloud"/><div><a href="https://learn.microsoft.com/ja-jp/azure/devops/repos/git/forks?view=azure-devops" target="_blank" rel="noopener">Azure Repos: forks</a><small>Azure DevOps での fork 運用</small></div></div>
+  </div>
 </div>
 
-<div class="tk concl">全部覚えなくていい。<strong>地図</strong>さえあれば迷子にならない ── それが「情報弱者にならない」。</div>
+</div>
+
+<div class="tk concl">練習は小さく、判断は一次情報で。<strong>地図があれば調べ直せる</strong>。</div>
 
 <!--
-明日は本番リポジトリではなく、小さな練習用リポジトリで一周してください。status と log で前後を観察すると、今日の地図と実際の履歴が結びつきます。
+明日は本番リポジトリではなく、失敗しても作り直せる練習用リポジトリで一周します。各コマンドの前後で status と log を取り、付箋がどこからどこへ動いたかを声に出して確認します。rebase は未共有の practice ブランチだけで試します。右側はすべて新規タブで開く公式資料です。疑問が出たら資料へ戻り、チーム固有のルールは対象リポジトリの CONTRIBUTING や運用文書を優先します。
+-->
+
+---
+routeAlias: glossary
+chapter: "付録 · 用語集"
+foot: false
+---
+
+# 用語集｜迷った語から元のページへ戻れる <Ico name="book" class="h1ico"/>
+
+<Glossary />
+
+<!--
+この用語集は試験用の暗記表ではなく、本文を読み直すための索引です。本文の点線付き用語をクリックして来た場合は該当項目が強調され、右上の「元のスライドに戻る」で読みかけのページへ帰れます。origin と origin/main、clone と fork、fetch と pull を隣り合わせで比較してください。発表時は全項目を読み上げず、質問が出た語だけを開きます。PDF では1ページの参照表として利用します。
 -->
 
 ---
@@ -975,5 +1023,5 @@ class: section
 </div>
 
 <!--
-最初に投げかけた「いま、どこ？」へ、4つのエリアと参照の動きで答えられるようになったことを確認します。丸暗記ではなく、状態を観察して次の一手を選ぶ地図を持ち帰ってください。ありがとうございました。
+最初に投げかけた「いま、どこ？」へ戻ります。受講者には、いまの変更が4つのエリアのどこにあり、HEAD と branch がどの commit を指し、共有側との差をどう確かめるかを一文で説明してもらいます。答えが曖昧でも、status、fetch、log、用語集、公式資料へ戻る順序が分かれば十分です。コマンドの丸暗記ではなく、観測してから選ぶ地図を持ち帰ってください。ありがとうございました。
 -->

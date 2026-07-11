@@ -10,18 +10,20 @@
 
 ### Visual strategy
 
-- **色戦略:** 濃紺の面を主体に、Git オレンジを判断や現在地の強調へ限定して使う。
+- **色戦略:** 濃紺の面を主体に、Git オレンジを判断や現在地の強調へ限定して使う。微細なグリッド、grain、天面光で投影面に奥行きを出す。
 - **比喩:** 付箋、写真、地図、同期の差分を、装飾ではなく概念図として使う。
 - **密度:** 1枚1メッセージ。見出し、図解、結論が同じ主張へ収束する。
 - **人格:** 親しみやすいが軽薄ではなく、構造的だが威圧しない。
 
 ### Rule hierarchy
 
-1. **シリーズ共通:** 3rem の安全域、結論型見出し、1枚1メッセージ、章表示、ページ番号、全ページの登壇者ノート。
-2. **JoJo-Git 固有:** Git オレンジ、付箋・地図・スナップショットの比喩、安全な操作順、30枚の学習導線。
-3. **Slidev 実装詳細:** クラス名、Vue コンポーネント、frontmatter、Pages の base path 処理。
+| Layer | Portability | Contract |
+| --- | --- | --- |
+| **A · Universal** | 題材を越えて維持 | 3rem安全域、結論型見出し、1枚1メッセージ、CRAP、150〜350字ノート、目次→本文→資料→用語→closing |
+| **B · Brand** | 構造を維持し値を差し替え | JoJoロゴ、暗色面、章表示、ページ番号。Gitではオレンジ、付箋、写真、履歴グラフ |
+| **C · Implementation** | 必要性を確認して移植 | Vueコンポーネント、glossary往復、frontmatter、Pages base補正、Playwright QA |
 
-上位の原則ほど他プロジェクトへ持ち出しやすい。AIAgent 固有の配色、マスコット、RevealTabs、用語集はシリーズ共通規約にしない。
+AIAgent 固有の題材、cyan/purple、マスコット、31枚/5章、RevealTabsの存在自体は移植しない。用語集のように初学者の認知負荷を下げる機能は、Git語彙へ差し替え、アクセシビリティを修正してC層として採用する。
 
 ### Non-goals
 
@@ -62,6 +64,8 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。した�
 | `--brand-b` | `#f0502f` | Git オレンジ、操作・図形 |
 | `--accent-warm` | `#fde047` | 現在地、重要な結論 |
 | `--accent-warn` | `#fb7185` | 注意、リスク |
+| `--surface` | top-lit dark gradient | カードや図の面材 |
+| `--surface-shadow` | inner highlight + soft shadow | 背景との階層差 |
 
 ### Usage
 
@@ -129,6 +133,11 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。した�
 | `.tk` | 1枚の結論 |
 | `.chip` | 短いコード語句 |
 | `.ico`, `Ico.vue` | 補助アイコン |
+| `.goal-bridge`, `.agenda-grid` | 対象者→成果、全体の目次 |
+| `.sync-grid` | ahead / behind / diverged の3状態比較 |
+| `.scenario-compare`, `.command-sequence` | 実例の前提図と安全な操作順 |
+| `.source-list` | 公式資料への出口 |
+| `Glossary.vue`, `.gterm` | 用語集への往復と元ページ復帰 |
 
 ### Cards
 
@@ -151,16 +160,17 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。した�
 
 ## 7. Deck structure
 
-全30枚、次の学習順序を維持する。
+全32枚、次の学習順序を維持する。
 
-1. **導入:** 免責と学習ゴール
+1. **導入:** 免責、学習ゴール、目次
 2. **地図:** 4つのエリア
 3. **メンタルモデル:** commit、branch、HEAD
 4. **同期:** clone、shallow clone、fetch、pull、push、fork、ahead / behind
 5. **合流:** fast-forward、merge、rebase
 6. **実例:** 状態確認から push まで
 7. **復旧:** stash、revert、reflog、conflict
-8. **まとめ:** 判断軸、翌日の練習、参考リンク
+8. **まとめ:** 判断軸、翌日の練習、公式資料
+9. **付録:** クリック可能な用語集とclosing
 
 章区切りには `layout: section` と `chapter` metadata を使う。ページ番号と章表示は `global-bottom.vue` が参照する。構成を変える場合、章表示、README、登壇者ノートも同じ変更で更新する。
 
@@ -178,7 +188,7 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。した�
 
 ## 9. Speaker notes
 
-全スライドに、本文の読み上げではない登壇者ノートを付ける。最低限、次のいずれかを含める。
+全スライドに、本文の読み上げではない150〜350字の読者向け登壇者ノートを付ける。最低限、次のいずれかを含める。
 
 - 受講者への問いかけ
 - 図の読み順
@@ -197,6 +207,7 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。した�
 - レイアウトプロパティをアニメーションしない。
 - すべてのアニメーションと transition は `prefers-reduced-motion` で即時または最小化する。
 - 外部リンクには `target="_blank"` と `rel="noopener"` を付け、フォーカスを可視化する。
+- `.gterm` はクリックだけでなく `Enter` / `Space` で用語集へ移動できる。移動先の定義へフォーカスし、戻ると呼び出し語へフォーカスを復元する。ブラウザの Back で用語集が再表示される履歴は残さない。
 
 ## 11. Accessibility
 
@@ -233,14 +244,17 @@ npm run export:png
 - 表紙
 - 学習ゴール
 - 4つのエリア
+- 目次
 - コミットとブランチ
-- ahead / behind / diverged
+- clone / shallow clone / fork
+- ahead / behind / diverged の3状態
 - merge / rebase 比較
-- 6コマンドの実例
+- 実例の前提図と6コマンド
 - 復旧
 - conflict
 - 7項目のまとめ
-- 参考リンク
+- 公式資料
+- 用語集の往復
 
 各ページで、主張が3秒で分かるか、読み順が自然か、投影時に文字が読めるか、余白が偏っていないかを確認する。
 
@@ -250,6 +264,8 @@ npm run export:png
 - [ ] 1枚1メッセージになっている
 - [ ] Git の説明が正確で前提を省略していない
 - [ ] 全ページに実用的な登壇者ノートがある
+- [ ] READMEはviewer-firstで、シリーズbanner→cover→公開CTA→操作→章→開発detailsの順になっている
+- [ ] 目次、公式資料、用語集が本文と同期している
 - [ ] 新しい見た目が既存 token / pattern で説明できる
 - [ ] 色だけに意味を依存していない
 - [ ] overflow、見切れ、不自然な改行がない

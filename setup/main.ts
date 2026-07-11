@@ -28,9 +28,10 @@ export default defineAppSetup(({ router }) => {
     if (to.path.startsWith(base)) {
       const rest = to.path.slice(base.length)
       // Only the play/presenter/export slide paths get double-prefixed; they
-      // never contain a further leading slash here, so a single redirect is safe.
+      // never contain a further leading slash here. Keep the original push
+      // semantics so browser Back still follows slide and glossary history.
       if (rest && !rest.startsWith('/'))
-        return { path: `/${rest}`, query: to.query, hash: to.hash, replace: true }
+        return { path: `/${rest}`, query: to.query, hash: to.hash }
     }
     return true
   })

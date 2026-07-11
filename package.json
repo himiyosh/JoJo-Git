@@ -17,6 +17,7 @@
     "prepare:exports": "node -e \"require('node:fs').mkdirSync('_qa/slides', { recursive: true })\"",
     "preexport:pdf": "npm run prepare:exports",
     "export:pdf": "slidev export --format pdf --per-slide --dark --output _qa/jojo-git-guide.pdf",
+    "export:handout": "npm run export:pdf",
     "preexport:png": "npm run prepare:exports",
     "export:png": "slidev export --format png --per-slide --dark --output _qa/slides",
     "qa": "npm run qa:content && npm run qa:layout",

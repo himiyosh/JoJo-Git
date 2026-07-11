@@ -14,7 +14,7 @@ const label = (slide) => {
   return `slide ${slide.index + 1} (${title})`
 }
 
-const expectedSlideCount = 30
+const expectedSlideCount = 32
 if (deck.slides.length !== expectedSlideCount)
   fail(`deck has ${deck.slides.length} slides, expected ${expectedSlideCount}`)
 
@@ -23,13 +23,21 @@ if (deck.slides[0]?.frontmatter?.htmlAttrs?.lang !== 'ja')
 
 for (const slide of deck.slides) {
   const note = slide.note?.trim() || ''
-  if (note.length < 24)
-    fail(`${label(slide)} needs a presenter note of at least 24 characters`)
+  if (note.length < 150 || note.length > 350)
+    fail(`${label(slide)} needs a reader-oriented presenter note of 150–350 characters (found ${note.length})`)
 
   const externalLinks = slide.contentRaw.matchAll(/<a\b([^>]*\btarget=["']_blank["'][^>]*)>/gi)
   for (const match of externalLinks) {
     if (!/\brel=["'][^"']*\bnoopener\b[^"']*["']/i.test(match[1]))
       fail(`${label(slide)} has target="_blank" without rel="noopener"`)
+  }
+}
+
+for (const file of ['slides.md', 'README.md']) {
+  const content = fs.readFileSync(path.resolve(file), 'utf8')
+  for (const match of content.matchAll(/<img\b([^>]*)>/gi)) {
+    if (!/\balt=["'][^"']*["']/i.test(match[1]))
+      fail(`${file} has an <img> without alt text`)
   }
 }
 
@@ -40,11 +48,58 @@ for (const match of source.matchAll(/<Ico\s+name=["']([^"']+)["']/g)) {
     fail(`unknown icon name "${match[1]}" in slides.md`)
 }
 
+const glossarySource = fs.readFileSync(path.resolve('composables/glossary.ts'), 'utf8')
+const glossaryIds = new Set([...glossarySource.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(match => match[1]))
+const glossaryTags = [...source.matchAll(/<[a-z][\w-]*\b([^>]*)>/gi)]
+  .filter(match => /\bclass=["'][^"']*\bgterm\b[^"']*["']/i.test(match[1]))
+if (!glossaryTags.length)
+  fail('slides.md must contain inline glossary terms')
+for (const match of glossaryTags) {
+  const term = match[1].match(/\bdata-term=["']([^"']+)["']/i)?.[1]
+  if (!term)
+    fail(`inline glossary term is missing data-term: ${match[0]}`)
+  else if (!glossaryIds.has(term))
+    fail(`unknown glossary term id "${term}" in slides.md`)
+}
+
+const stylesheet = fs.readFileSync(path.resolve('style.css'), 'utf8')
+const colorToken = (name) => {
+  const value = stylesheet.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))?.[1]
+  if (!value)
+    fail(`style.css must define --${name} as a six-digit hex color for contrast QA`)
+  return value
+}
+const luminance = (hex) => {
+  const channels = [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16) / 255)
+  const [r, g, b] = channels.map(value => (
+    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  ))
+  return (0.2126 * r) + (0.7152 * g) + (0.0722 * b)
+}
+const contrast = (foreground, background) => {
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a)
+  return (values[0] + 0.05) / (values[1] + 0.05)
+}
+const backgrounds = ['bg-0', 'bg-1']
+const textColors = ['ink', 'ink-soft', 'muted', 'brand-a', 'brand-b', 'accent-warm', 'accent-warn']
+for (const backgroundName of backgrounds) {
+  const background = colorToken(backgroundName)
+  for (const foregroundName of textColors) {
+    const foreground = colorToken(foregroundName)
+    const ratio = contrast(foreground, background)
+    if (ratio < 4.5)
+      fail(`--${foregroundName} contrast on --${backgroundName} is ${ratio.toFixed(2)}:1, expected at least 4.5:1`)
+  }
+}
+
 const discouragedCopy = [
   ['origin/main ＝ サーバーの main', 'origin/main is a local remote-tracking ref, not the server branch itself'],
   ['git checkout -b', 'use git switch -c in this beginner-oriented deck'],
   ['やり直し（安全）', 'do not label reset as unconditionally safe'],
   ['コミットは消えない', 'avoid absolute claims about commit reachability'],
+  ['&lt;commit&gt;', 'HTML entities must not leak into inline code shown to learners'],
+  ['追跡情報だけ', 'fetch also downloads Git objects and history'],
+  ['作業ブランチへ戻るなら <code>git switch main</code>', 'preserve detached-HEAD commits before switching away'],
 ]
 for (const [needle, reason] of discouragedCopy) {
   if (source.includes(needle))
@@ -53,6 +108,7 @@ for (const [needle, reason] of discouragedCopy) {
 
 const requiredBeginnerCopy = [
   ['git clone &lt;URL&gt;', 'normal clone needs a representative command'],
+  ['デフォルトブランチを <strong>checkout</strong>', 'normal clone must explain the initial checkout'],
   ['git clone --depth 1', 'shallow clone needs a representative command'],
   ['git fetch --unshallow', 'shallow clone needs a path back to full history'],
   ['remote-tracking branch', 'fetch must name what remote state it updates'],
@@ -60,11 +116,22 @@ const requiredBeginnerCopy = [
   ['merge / rebase', 'pull must allow for configured merge or rebase behavior'],
   ['サーバー側の自分用コピー', 'fork must be distinguished from a local clone'],
   ['git remote add upstream', 'fork workflow needs an upstream remote example'],
+  ['detached HEAD', 'the audience promise must be resolved in the deck'],
+  ['新しい commit を作ったなら、先に <code>git switch -c rescue</code>', 'detached-HEAD commits need a preserving branch before switching away'],
+  ['目次｜地図から復旧まで7章', 'the deck must give learners the map before chapter one'],
+  ['routeAlias: glossary', 'the glossary needs a stable route for navigation and deep links'],
+  ['Pro Git 日本語版', 'the deck needs a visible path to primary documentation'],
 ]
 for (const [needle, reason] of requiredBeginnerCopy) {
   if (!source.includes(needle))
     fail(`required beginner copy "${needle}" is missing: ${reason}`)
 }
+
+const glossarySlides = deck.slides.filter(slide => slide.frontmatter?.routeAlias === 'glossary')
+if (glossarySlides.length !== 1)
+  fail(`deck needs exactly one routeAlias: glossary slide (found ${glossarySlides.length})`)
+if (!source.includes('<Glossary />'))
+  fail('glossary route must render the Glossary component')
 
 for (const file of ['README.md', 'AGENTS.md', 'DESIGN.md']) {
   const content = fs.readFileSync(path.resolve(file), 'utf8')
@@ -80,8 +147,21 @@ for (const file of ['README.md', 'AGENTS.md', 'DESIGN.md']) {
   }
 }
 
+for (const file of ['AGENTS.md', 'DESIGN.md']) {
+  const content = fs.readFileSync(path.resolve(file), 'utf8')
+  for (const marker of ['A · Universal', 'B · Brand', 'C · Implementation']) {
+    if (!content.includes(marker))
+      fail(`${file} must document the ${marker} portability layer`)
+  }
+}
+
 const readme = fs.readFileSync(path.resolve('README.md'), 'utf8')
-const structure = readme.match(/## スライド構成\n([\s\S]*?)(?=\n## )/)?.[1] || ''
+for (const marker of ['series-banner.jpg', '▶ ブラウザで見る', '<details>', '全32枚']) {
+  if (!readme.includes(marker))
+    fail(`README.md is missing viewer-first marker "${marker}"`)
+}
+
+const structure = readme.match(/## (?:🧭 この回で話すこと|スライド構成)\n([\s\S]*?)(?=\n---|\n## )/)?.[1] || ''
 const coveredSlides = []
 for (const match of structure.matchAll(/^\|\s*(\d+)(?:[–-](\d+))?\s*\|/gm)) {
   const start = Number(match[1])
@@ -100,5 +180,5 @@ if (errors.length) {
   process.exitCode = 1
 }
 else {
-  console.log(`Content QA passed: ${deck.slides.length} slides, notes, links, and icons checked.`)
+  console.log(`Content QA passed: ${deck.slides.length} slides, notes, links, icons, glossary terms, and contrast tokens checked.`)
 }
