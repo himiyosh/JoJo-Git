@@ -182,6 +182,126 @@ try {
           text: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '',
         }))
 
+      const intersects = (a, b, gap = 0) => a.left < b.right + gap
+        && a.right > b.left - gap
+        && a.top < b.bottom + gap
+        && a.bottom > b.top - gap
+      const chapterNumber = layout.querySelector('.section__chno')
+      const chapterOverlaps = chapterNumber
+        ? [h1, layout.querySelector('.section__lead'), layout.querySelector('.section__eyebrow')]
+            .filter(Boolean)
+            .filter(element => intersects(chapterNumber.getBoundingClientRect(), element.getBoundingClientRect(), 6))
+            .map(element => element.className || element.tagName.toLowerCase())
+        : []
+      const wrappedInlineCode = [...layout.querySelectorAll(':not(pre) > code')]
+        .filter(element => element.getClientRects().length > 1)
+        .map(element => element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '')
+
+      const proseSelectors = [
+        'h1',
+        'h2',
+        'h3',
+        'p',
+        'li',
+        'dd',
+        '.lead',
+        '.note',
+        '.takeaway',
+        '.nextcue',
+        '[class*="__body"]',
+        '[class*="__lead"]',
+        '[class*="__desc"]',
+        '[class*="__caption"]',
+      ].join(',')
+      const badBreaks = []
+      const explicitProse = new Set(layout.querySelectorAll(proseSelectors))
+      const leafProse = [...layout.querySelectorAll('*')]
+        .filter((element) => {
+          const hasBlockTextChild = [...element.children].some((child) => {
+            const display = getComputedStyle(child).display
+            return child.textContent?.trim()
+              && ['block', 'flex', 'grid', 'list-item', 'table', 'table-row', 'table-cell'].includes(display)
+          })
+          return !hasBlockTextChild
+        })
+      const proseElements = [...new Set([...explicitProse, ...leafProse])]
+        .filter(element => !element.matches('pre, code, kbd, button, svg, path, [aria-hidden="true"]'))
+        .filter(element => !element.closest('.deck-chrome, .section__chno, .cover__art, .gb, [aria-hidden="true"]'))
+        .filter(element => !explicitProse.has(element) || !element.querySelector(proseSelectors))
+        .filter((element) => {
+          const style = getComputedStyle(element)
+          return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0
+        })
+
+      for (const element of proseElements) {
+        const fontSize = Number.parseFloat(getComputedStyle(element).fontSize) || 16
+        const lineThreshold = Math.max(5, fontSize * .55)
+        const chars = []
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        let contiguousGroup = 0
+        let node
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement
+          if (!parent || parent.closest('pre, code, kbd, svg, [aria-hidden="true"]')) {
+            contiguousGroup++
+            continue
+          }
+          for (let offset = 0; offset < node.data.length; offset++) {
+            const char = node.data[offset]
+            if (/\s/u.test(char)) {
+              contiguousGroup++
+              continue
+            }
+            const range = document.createRange()
+            range.setStart(node, offset)
+            range.setEnd(node, offset + 1)
+            const rect = [...range.getClientRects()].find(candidate => candidate.width && candidate.height)
+            if (rect)
+              chars.push({ char, centerY: rect.top + rect.height / 2, contiguousGroup })
+          }
+        }
+        const lines = []
+        for (const char of chars) {
+          let lineIndex = lines.findIndex(line => Math.abs(line.centerY - char.centerY) <= lineThreshold)
+          if (lineIndex === -1) {
+            lines.push({ centerY: char.centerY, chars: [] })
+            lineIndex = lines.length - 1
+          }
+          lines[lineIndex].chars.push(char.char)
+          char.lineIndex = lineIndex
+        }
+        lines.sort((a, b) => a.centerY - b.centerY)
+        if (lines.length < 2)
+          continue
+
+        const lineTexts = lines.map(line => line.chars.join(''))
+        const badLeading = lineTexts.slice(1).find(text => /^(?:を|が|へ|と|の|し[、。]|しない|する|した|して|できる|ではない|になる)/u.test(text))
+        if (badLeading)
+          badBreaks.push({ type: 'forbidden line start', text: badLeading.slice(0, 18), context: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '' })
+
+        const badTrailing = lineTexts.slice(0, -1).find(text => /[をがはへとにでのもや]$/u.test(text))
+        if (badTrailing)
+          badBreaks.push({ type: 'orphaned trailing particle', text: badTrailing.slice(-8), context: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '' })
+
+        const lastLine = lineTexts.at(-1)
+        if (lastLine.length <= 2)
+          badBreaks.push({ type: 'orphaned final line', text: lastLine, context: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '' })
+
+        for (let index = 1; index < chars.length; index++) {
+          const previous = chars[index - 1]
+          const currentChar = chars[index]
+          if (previous.contiguousGroup !== currentChar.contiguousGroup || previous.lineIndex === currentChar.lineIndex)
+            continue
+          if (/[ァ-ヶー]/u.test(previous.char) && /[ァ-ヶー]/u.test(currentChar.char))
+            badBreaks.push({ type: 'katakana word split', text: `${previous.char}/${currentChar.char}`, context: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '' })
+          else if (/\p{Script=Han}/u.test(previous.char) && /\p{Script=Han}/u.test(currentChar.char))
+            badBreaks.push({ type: 'kanji compound split', text: `${previous.char}/${currentChar.char}`, context: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70) || '' })
+          else
+            continue
+          break
+        }
+      }
+
       return {
         missing: false,
         h1Top,
@@ -191,6 +311,9 @@ try {
         isSection: layout.classList.contains('section'),
         chromePresent,
         chromeOutside,
+        chapterOverlaps,
+        wrappedInlineCode,
+        badBreaks,
         chromeChapter: chrome?.querySelector('.deck-chrome__chapter')?.textContent?.trim() || '',
         chromePage: chrome?.querySelector('.deck-chrome__page')?.textContent?.trim().replace(/\s+/g, ' ') || '',
       }
@@ -206,6 +329,12 @@ try {
       issues.push(`slide ${number}: heading top margin is only ${result.h1Top.toFixed(1)}px`)
     for (const item of result.outside)
       issues.push(`slide ${number}: ${item.tag}.${item.className} leaves the canvas (${item.text})`)
+    for (const target of result.chapterOverlaps)
+      issues.push(`slide ${number}: chapter number overlaps ${target}`)
+    for (const text of result.wrappedInlineCode)
+      issues.push(`slide ${number}: inline code wraps across rendered lines (${text})`)
+    for (const item of result.badBreaks)
+      issues.push(`slide ${number}: ${item.type} "${item.text}" (${item.context})`)
     const shouldShowChrome = expectedChrome[number - 1]
     if (shouldShowChrome && !result.chromePresent)
       issues.push(`slide ${number}: deck chrome is missing`)

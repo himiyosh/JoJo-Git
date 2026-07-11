@@ -26,6 +26,19 @@ for (const slide of deck.slides) {
   if (note.length < 150 || note.length > 350)
     fail(`${label(slide)} needs a reader-oriented presenter note of 150–350 characters (found ${note.length})`)
 
+  const chapterNumberTag = [...slide.contentRaw.matchAll(/<[a-z][\w-]*\b([^>]*)>/gi)]
+    .find((match) => {
+      const classes = match[1].match(/\bclass\s*=\s*["']([^"']+)["']/i)?.[1].split(/\s+/) || []
+      return classes.includes('section__chno')
+    })
+  if (chapterNumberTag) {
+    const classes = String(slide.frontmatter?.class || '').split(/\s+/)
+    if (!classes.includes('chapter-slide'))
+      fail(`${label(slide)} has a chapter number without the dedicated chapter-slide layout`)
+    if (!/\baria-hidden\s*=\s*["']true["']/i.test(chapterNumberTag[1]))
+      fail(`${label(slide)} must hide its decorative chapter number from assistive technology`)
+  }
+
   const externalLinks = slide.contentRaw.matchAll(/<a\b([^>]*\btarget=["']_blank["'][^>]*)>/gi)
   for (const match of externalLinks) {
     if (!/\brel=["'][^"']*\bnoopener\b[^"']*["']/i.test(match[1]))
@@ -50,6 +63,9 @@ for (const match of source.matchAll(/<Ico\s+name=["']([^"']+)["']/g)) {
 
 const glossarySource = fs.readFileSync(path.resolve('composables/glossary.ts'), 'utf8')
 const glossaryIds = new Set([...glossarySource.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(match => match[1]))
+const glossaryLineArrays = [...glossarySource.matchAll(/\bshort:\s*\[/g)]
+if (glossaryLineArrays.length !== glossaryIds.size)
+  fail('every glossary definition must use explicit semantic line arrays')
 const glossaryTags = [...source.matchAll(/<[a-z][\w-]*\b([^>]*)>/gi)]
   .filter(match => /\bclass=["'][^"']*\bgterm\b[^"']*["']/i.test(match[1]))
 if (!glossaryTags.length)
@@ -112,12 +128,12 @@ const requiredBeginnerCopy = [
   ['git clone --depth 1', 'shallow clone needs a representative command'],
   ['git fetch --unshallow', 'shallow clone needs a path back to full history'],
   ['remote-tracking branch', 'fetch must name what remote state it updates'],
-  ['作業ツリーへ統合しない', 'fetch must be distinguished from integration'],
+  ['作業ツリーへは統合しない', 'fetch must be distinguished from integration'],
   ['merge / rebase', 'pull must allow for configured merge or rebase behavior'],
   ['サーバー側の自分用コピー', 'fork must be distinguished from a local clone'],
   ['git remote add upstream', 'fork workflow needs an upstream remote example'],
   ['detached HEAD', 'the audience promise must be resolved in the deck'],
-  ['新しい commit を作ったなら、先に <code>git switch -c rescue</code>', 'detached-HEAD commits need a preserving branch before switching away'],
+  ['付箋で救出：</span><code>git switch -c rescue</code>', 'detached-HEAD commits need a preserving branch before switching away'],
   ['目次｜地図から復旧まで7章', 'the deck must give learners the map before chapter one'],
   ['routeAlias: glossary', 'the glossary needs a stable route for navigation and deep links'],
   ['Pro Git 日本語版', 'the deck needs a visible path to primary documentation'],

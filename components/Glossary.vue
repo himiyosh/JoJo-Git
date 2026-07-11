@@ -95,7 +95,11 @@ function back() {
           <span v-if="entry.en" class="gl__en">{{ entry.en }}</span>
         </dt>
         <dd class="gl__def">
-          {{ entry.short }}
+          <span
+            v-for="line in entry.short"
+            :key="line"
+            class="gl__def-line"
+          >{{ line }}</span>
         </dd>
       </div>
     </dl>
@@ -165,6 +169,7 @@ function back() {
   font-size: .63rem;
   line-height: 1.4;
 }
+.gl__def-line { display: block; white-space: nowrap; }
 
 .gl__item.is-hit {
   border-color: var(--brand-a);

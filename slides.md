@@ -119,9 +119,9 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
   <div class="goal-side is-start">
     <div class="goal-side__label"><Ico name="help"/> 入口：表示の意味が不安</div>
     <ul>
-      <li><code>add</code> / <code>commit</code> / <code>push</code> は使ったことがある</li>
-      <li><strong>clone / fetch / fork</strong> の違いは今回初めて確認する</li>
-      <li><span class="gterm" data-term="detached-head">detached HEAD</span> や <code>behind</code> に毎回ドキッとする</li>
+      <li>経験済み：<code>add</code> / <code>commit</code> / <code>push</code></li>
+      <li>初めて区別：<strong>clone / fetch / fork</strong></li>
+      <li>不安な表示：<span class="gterm" data-term="detached-head">detached HEAD</span> / <code>behind</code></li>
     </ul>
   </div>
   <div class="goal-arrow" aria-hidden="true">→</div>
@@ -130,7 +130,7 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
     <ul>
       <li>変更が<strong>4つのエリアのどこにあるか</strong>言える</li>
       <li>履歴を<strong>写真と付箋</strong>で読める</li>
-      <li>共有済みかを見て <strong>merge / rebase</strong> を選べる</li>
+      <li>共有済みかを見て <span class="nw"><strong>merge / rebase</strong> を選べる</span></li>
     </ul>
   </div>
 </div>
@@ -157,7 +157,7 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
   <div class="agenda-item"><span class="agenda-item__no">05</span><div><div class="agenda-item__title">実務シナリオ</div><div class="agenda-item__desc">確認 → 整列 → 共有をつなぐ</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">06</span><div><div class="agenda-item__title">復旧</div><div class="agenda-item__desc">退避・取り消し・救出・競合</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">07</span><div><div class="agenda-item__title">判断軸と次の一歩</div><div class="agenda-item__desc">明日試す一周と公式資料</div></div></div>
-  <div class="agenda-thesis"><Ico name="compass"/><div>主役はコマンドではなく、<strong>「いま、どこ？」を確かめる順序</strong></div></div>
+  <div class="agenda-thesis"><Ico name="compass"/><div>主役はコマンドではなく、<span class="nw"><strong>「いま、どこ？」を確かめる順序</strong></span></div></div>
 </div>
 
 <!--
@@ -166,17 +166,17 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "01 · 地図"
 ---
 
-<div class="section__chno">01</div>
+<div class="section__chno" aria-hidden="true">01</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 01</div>
 
 # まず<span class="grad">“地図”</span>を持つ
 
-<p class="section__lead">コマンドの前に「ファイルが、いま、どこにいるか」を押さえる。</p>
+<p class="section__lead">コマンドの前に、ファイルの「いまいる場所」を押さえる。</p>
 
 <!--
 最初の章では、Git を四つの置き場所として捉えます。Working Tree、Staging、Local Repo、Remote Repo を、専門用語の定義ではなく「変更がいま置かれている場所」として見ます。ここで現在地の地図を持つと、add・commit・push・fetch がすべて「何を、どこからどこへ動かすか」に見えてきます。章の最後に写真と付箋を予告し、次のメンタルモデルへつなげます。
@@ -239,7 +239,7 @@ chapter: "01 · 地図"
     <div class="metaphor-preview__icon"><Ico name="camera"/></div>
     <div>
       <div class="metaphor-preview__title">コミット ＝ 写真</div>
-      <div class="metaphor-preview__desc">その時点の全体像を残す。あとから比較し、戻る手掛かりになる。</div>
+      <div class="metaphor-preview__desc">その時点の全体像を残す。<span class="nw">あとで比べ、戻る手掛かりにする。</span></div>
     </div>
   </div>
   <div class="metaphor-preview__divider" aria-hidden="true"></div>
@@ -247,7 +247,7 @@ chapter: "01 · 地図"
     <div class="metaphor-preview__icon"><Ico name="bookmark"/></div>
     <div>
       <div class="metaphor-preview__title">ブランチ ＝ 付箋</div>
-      <div class="metaphor-preview__desc">写真を指す軽い目印。新しい写真を撮ると前へ動く。</div>
+      <div class="metaphor-preview__desc">写真を指す軽い目印。<span class="nw">新しい写真で前へ動く。</span></div>
     </div>
   </div>
 </div>
@@ -260,11 +260,11 @@ Git が難しく見える主因は、操作より用語が先に増えること�
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "02 · メンタルモデル"
 ---
 
-<div class="section__chno">02</div>
+<div class="section__chno" aria-hidden="true">02</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 02</div>
 
@@ -284,10 +284,10 @@ chapter: "02 · メンタルモデル"
 
 <div>
 
-変更の <span class="nw">**「写真」**</span>。各コミットに <strong>固有 ID</strong>（`7680301` のようなハッシュ）が付きます。
+変更の <span class="nw">**「写真」**</span>。<span class="nw">各写真には **固有 ID**（例：`7680301`）が付きます。</span>
 
 - 差分でなく「その時点の **全体像**」を記録
-- 作成済みコミットの内容は **変わらない**（修正は新しいコミットとして積む）
+- 作成済みコミットは **不変**。<span class="nw">修正は **新しいコミット**へ</span>
 
 <div class="note mt-4"><Ico name="bulb"/> たとえ ＝ ゲームの <strong>セーブポイント</strong></div>
 
@@ -359,7 +359,7 @@ chapter: "02 · メンタルモデル"
 
 <div class="figcap"><span class="chip k-head">HEAD</span> は正確には <strong>main を通して</strong> C を指す（HEAD→main→C）。新しく <strong>D</strong> を作ると <strong>main</strong>（と HEAD）が <strong>D</strong> へ動く＝<span class="nw">動くのは付箋だけ</span>で、A・B・C はそのまま。</div>
 
-<div class="note mt-2"><span class="gterm" data-term="detached-head"><strong>detached HEAD</strong></span> は <code>HEAD → C</code> と直接指す状態。新しい commit を作ったなら、先に <code>git switch -c rescue</code> で付箋を付ける。</div>
+<div class="note mt-2"><span class="gterm" data-term="detached-head"><strong>detached HEAD</strong></span> で commit したら、<span class="nw">付箋で救出：</span><code>git switch -c rescue</code></div>
 
 </div>
 
@@ -399,17 +399,17 @@ chapter: "02 · メンタルモデル"
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "03 · 同期"
 ---
 
-<div class="section__chno">03</div>
+<div class="section__chno" aria-hidden="true">03</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 03</div>
 
 # サーバーとの<span class="grad">やりとり</span>
 
-<p class="section__lead">自分の PC（local）と サーバー（origin）の関係を整理する。</p>
+<p class="section__lead">自分の PC（local）とサーバー（origin）の関係を整理する。</p>
 
 <!--
 ここからは、サーバー側のリポジトリと手元のリポジトリを分けます。初回に複製を作る clone、複製済みの観測を更新する fetch、取得と統合を続けて行う pull、サーバー側へ別コピーを作る fork を順に整理します。用語ではなく「どこにコピーがあり、どの参照が動くか」を見ます。章末では fetch 後の ahead・behind・diverged を3枚の履歴図で読み分けます。
@@ -466,7 +466,7 @@ chapter: "03 · 同期"
 
 <div class="row accent rowline">
 <div class="row__head"><span class="row__ico"><Ico name="download"/></span><span class="row__title"><span class="gterm" data-term="fetch">git fetch</span></span></div>
-<div class="row__body">共有先の履歴と remote-tracking branch を<strong>取得するだけ</strong>。作業ツリーへ統合しない</div>
+<div class="row__body">共有先の履歴と追跡参照を取得。<span class="nw">作業ツリーへは統合しない</span></div>
 </div>
 
 <div class="row accent rowline">
@@ -569,11 +569,11 @@ chapter: "03 · 同期"
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "04 · 合流"
 ---
 
-<div class="section__chno">04</div>
+<div class="section__chno" aria-hidden="true">04</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 04</div>
 
@@ -639,7 +639,7 @@ gitGraph
 
 <div>
 
-**両方が分岐**しているときの合流。合流点に、2つの親を持つ <span class="nw">**マージコミット M**</span> が生まれます（図の右端）。
+**両方が分岐**したときの合流。<span class="nw">**M ＝ 2つの親を持つマージコミット**</span>（図の右端）。
 
 - <Ico name="check"/> いつ・何を合流したか **履歴に残る**
 - <Ico name="warning"/> <span class="nw">**マージコミット**が増えて</span> **複雑**になりがち
@@ -685,7 +685,7 @@ gitGraph
 
 <div>
 
-コミットを <span class="nw">**別の土台に置き直す**</span>操作。歴史を一直線に保ちます。
+コミットを <span class="nw">**別の土台に置き直す**</span>操作。<span class="nw">結果の履歴は一直線。</span>
 
 <div class="uses mt-3">
   <div class="use is-when"><span class="use__k">こんなとき</span><span class="use__b"><strong>自分専用</strong>ブランチを最新に追従させたい</span></div>
@@ -694,7 +694,7 @@ gitGraph
 
 <div class="cmd mt-3"><span class="cmd__lbl">例</span><code>git rebase main</code></div>
 
-<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（<code>8abd985</code>→<code>7680301</code>）。<br>新しい土台で変更を再適用した、別のスナップショット。</div>
+<div class="note mt-3"><Ico name="warning"/> <strong>ID が変わる</strong>（<code>8abd985</code>→<code>7680301</code>）。<span class="nw">元の変更を、新しい土台へ適用し直す。</span> <span class="nw">結果は別 commit。</span></div>
 
 </div>
 
@@ -796,11 +796,11 @@ chapter: "05 · 実例"
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "06 · 復旧"
 ---
 
-<div class="section__chno">06</div>
+<div class="section__chno" aria-hidden="true">06</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 06</div>
 
@@ -861,8 +861,14 @@ chapter: "06 · 復旧"
 </div>
 
 <div class="cols cols-2 mt-5">
-  <div class="note"><Ico name="check"/> 続ける：<code>git merge --continue</code> / <code>git rebase --continue</code></div>
-  <div class="note"><Ico name="warning"/> 戻る：<code>git merge --abort</code> / <code>git rebase --abort</code></div>
+  <div class="note conflict-command">
+    <span class="conflict-command__label"><Ico name="check"/><strong>続ける</strong></span>
+    <span class="conflict-command__options"><code>git merge --continue</code><code>git rebase --continue</code></span>
+  </div>
+  <div class="note conflict-command">
+    <span class="conflict-command__label"><Ico name="warning"/><strong>戻る</strong></span>
+    <span class="conflict-command__options"><code>git merge --abort</code><code>git rebase --abort</code></span>
+  </div>
 </div>
 
 <div class="tk concl">コンフリクトは故障ではない。<strong>自動で決められない差分</strong>を人が選ぶ。</div>
@@ -911,11 +917,11 @@ chapter: "06 · 復旧"
 
 ---
 layout: section
-class: section
+class: section chapter-slide
 chapter: "07 · まとめ"
 ---
 
-<div class="section__chno">07</div>
+<div class="section__chno" aria-hidden="true">07</div>
 
 <div class="section__eyebrow eyebrow">CHAPTER 07</div>
 
@@ -966,7 +972,7 @@ chapter: "07 · まとめ"
 <div>
   <div class="source-list">
     <div class="source-item"><Ico name="book"/><div><a href="https://git-scm.com/book/ja/v2" target="_blank" rel="noopener">Pro Git 日本語版</a><small>概念を章ごとに読み直す公式 Book</small></div></div>
-    <div class="source-item"><Ico name="terminal"/><div><a href="https://git-scm.com/docs" target="_blank" rel="noopener">Git Reference</a><small>clone / fetch / pull / merge / rebase の仕様</small></div></div>
+    <div class="source-item"><Ico name="terminal"/><div><a href="https://git-scm.com/docs" target="_blank" rel="noopener">Git Reference</a><small>clone から rebase までの仕様</small></div></div>
     <div class="source-item"><Ico name="branch"/><div><a href="https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks" target="_blank" rel="noopener">GitHub Docs: forks</a><small>fork の権限と可視性</small></div></div>
     <div class="source-item"><Ico name="cloud"/><div><a href="https://learn.microsoft.com/ja-jp/azure/devops/repos/git/forks?view=azure-devops" target="_blank" rel="noopener">Azure Repos: forks</a><small>Azure DevOps での fork 運用</small></div></div>
   </div>
