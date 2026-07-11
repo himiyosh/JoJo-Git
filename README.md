@@ -1,97 +1,143 @@
-# 🌿 Git、こわくない —『付箋とスナップショット』で考える
+# Git の「いま、どこ？」がわかるようになる話
 
-**JoJo「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02**
+Git をコマンド集ではなく、**4つのエリア**、**コミットはスナップショット**、**ブランチは付箋**という一貫した地図で学ぶ、日本語の Slidev プレゼンテーションです。
 
-Git の基礎を「コマンドの丸暗記」ではなく **仕組み（メンタルモデル）** から
-キャッチアップするための HTML プレゼンテーションです。
-[Slidev](https://sli.dev/) で作られ、GitHub Pages で公開できます。
+`add`、`commit`、`push` は使ったことがあっても、clone / shallow clone / fetch / pull / fork の違いは初めて確認する人を想定しています。ブランチ、HEAD、ahead / behind、merge、rebase に不安がある人が、現在地を確認し、安全な次の操作を説明できる状態を目指します。
 
-> 元ネタは [`himiyosh/git-notes` の Wiki](https://github.com/himiyosh/git-notes/wiki)。
-> 「わかりづらい」状態だったものを、スライドとして作り直しました。
+<img src="./public/cover.jpg" alt="濃紺の背景に Git の分岐図と「Git の『いま、どこ？』がわかるようになる話」という表紙タイトル" width="100%">
 
-- 言語: 日本語（技術用語は英語併記）
-- テーマ: ダーク・テック系（アクセント＝ **Git オレンジ** `#f05033` 〜 amber のグラデーション）
-- 軸となるストーリー: **メンタルモデル先行** — 先に「ブランチ＝付箋 / コミット＝写真」を固め、その上に操作（fetch/push → ahead/behind → FF/merge/rebase）を積む
+<p align="center">
+  <strong>公開URL: 公開準備中</strong><br>
+  <code>https://himiyosh.github.io/JoJo-Git/</code>
+</p>
 
----
+## シリーズ
 
-## 🚀 ローカルで動かす
+「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズの第2弾です。
 
-必要環境: **Node.js 20 以上** / npm
+| # | 資料 | ソース |
+| --- | --- | --- |
+| 01 | [AI Agent時代の「情報弱者にならないための」超入門](https://himiyosh.github.io/JoJo-AIAgent/) | [JoJo-AIAgent](https://github.com/himiyosh/JoJo-AIAgent) |
+| 02 | Git の「いま、どこ？」がわかるようになる話（本資料・公開準備中） | [JoJo-Git](https://github.com/himiyosh/JoJo-Git) |
+
+## スライド構成
+
+全30枚、7章構成です。
+
+| 範囲 | 章 | 持ち帰ること |
+| --- | --- | --- |
+| 1–3 | 導入 | 対象者、免責、学習ゴール |
+| 4–6 | 01 · 地図 | 作業ツリー、ステージ、ローカル、リモート |
+| 7–10 | 02 · メンタルモデル | commit、branch、HEAD、remote-tracking branch |
+| 11–15 | 03 · 同期 | clone、shallow clone、fetch、pull、push、fork、ahead / behind |
+| 16–20 | 04 · 合流 | fast-forward、merge、rebase の判断 |
+| 21–22 | 05 · 実例 | 確認から反映までの安全な6コマンド |
+| 23–26 | 06 · 復旧 | stash、revert、reflog、conflict、早見表 |
+| 27–30 | 07 · まとめ | 7つの核、翌日の練習、参考リンク |
+
+## クイックスタート
+
+Node.js 20.19 以上の 20 系、または Node.js 22.12 以上と npm が必要です。
 
 ```bash
-# 依存関係をインストール
-npm install
-
-# 開発サーバー起動（http://localhost:3030 が開きます）
+npm ci
 npm run dev
 ```
 
-スライドの中身は **`slides.md`** を編集するだけ。保存すると即座に反映されます（ホットリロード）。
+表示された `http://localhost:3030/` をブラウザで開きます。自動でブラウザも開く場合は `npm run dev:open` を使います。
 
-### その他のコマンド
+## コマンド
+
+| コマンド | 用途 |
+| --- | --- |
+| `npm run dev` | ローカルの Slidev サーバーを起動 |
+| `npm run dev:open` | サーバーを起動してブラウザを開く |
+| `npm run qa` | 内容 QA と全スライドのレイアウト QA |
+| `npm run qa:content` | 言語、登壇者ノート、リンク、重要表現を検査 |
+| `npm run qa:layout` | 1960×1104 で全30枚をレンダリング検査 |
+| `npm run qa:pages` | Pages build 後にサブパス遷移、deep reload、狭幅表示を検査 |
+| `npm run build` | 通常の静的ビルド |
+| `npm run build:pages` | GitHub Pages のサブパスを含むビルド |
+| `npm run export:pdf` | `_qa/jojo-git-guide.pdf` を生成 |
+| `npm run export:png` | `_qa/slides/` に全ページの PNG を生成 |
+
+全ページの QA スクリーンショットが必要な場合:
 
 ```bash
-npm run build     # 静的サイトを dist/ に生成
-npm run export    # PDF などにエクスポート（要 playwright-chromium）
+QA_SCREENSHOTS=1 npm run qa:layout
 ```
 
+画像は `_qa/screenshots/` に保存されます。`dist/`、`_qa/`、`.slidev/`、`node_modules/` は Git 管理対象外です。
+
+## 発表する
+
+スライド表示中の主な操作:
+
+| 操作 | 方法 |
+| --- | --- |
+| 前後のスライドへ移動 | `←` / `→`、`Space` |
+| オーバービュー | `O` |
+| ページ番号で移動 | `G` を押して番号を入力 |
+| 発表者ビュー | 公開URLの末尾に `presenter/` を付ける（例: `/JoJo-Git/presenter/`）、または操作バーの **Presenter Mode** |
+
+発表者ビューでは `slides.md` の登壇者ノートを確認できます。実際の登壇前に、投影先の解像度で全ページ、コードの可読性、リンク、発表者ビュー、PDF の改ページを確認してください。
+
+## 編集する
+
+- 本文、frontmatter、登壇者ノート: `slides.md`
+- デザインとレイアウト: `style.css`
+- Git 図解と表紙図解: `slides.md` 内の HTML / SVG
+- アイコン: `components/Ico.vue`
+- JoJo ロゴ: `components/BrandLogo.vue`
+- 著者情報: `components/AuthorBadge.vue`
+- ページ番号と章表示: `global-bottom.vue`
+- 製品判断: `PRODUCT.md`
+- デザイン規約: `DESIGN.md`
+- エージェント向け変更規約: `AGENTS.md`
+
+各スライドは frontmatter の `---` で区切られ、その末尾に HTML コメント形式の登壇者ノートがあります。
+
+```md
+---
+chapter: 03 · 同期
 ---
 
-## 🌐 GitHub Pages で公開する
+# fetch は確認、pull は統合、push は送信
 
-このリポジトリには `.github/workflows/deploy.yml`（自動デプロイ）が含まれています。
+<!--
+ここには、本文を読み上げるだけではない補足、問いかけ、注意点を書く。
+-->
+```
 
-### 初回だけ必要な設定（リポジトリ管理者）
+変更後は最低限 `npm run qa` と `npm run build:pages` を実行してください。構成、色、文字サイズ、共通 CSS を変えた場合は、PNG または QA スクリーンショットで全30枚を目視確認します。
 
-1. GitHub の **Settings → Pages** を開く
-2. **Build and deployment → Source** を **「GitHub Actions」** に設定
+## 品質チェック
 
-### 公開の流れ
+`scripts/qa-content.mjs` は Slidev parser を使い、次を検査します。
 
-- `main` ブランチに push すると、Actions が自動でビルド＆デプロイします
-- 手動実行も可能（**Actions** タブ → *Deploy Slidev to GitHub Pages* → **Run workflow**）
-- 公開 URL: `https://<owner>.github.io/<repo>/`
+- 日本語の文書言語
+- 全スライドの登壇者ノート
+- 外部リンクの安全属性
+- 使用アイコン名
+- 危険または不正確になりやすい定型表現
 
-> base パス（サブディレクトリ）はワークフロー内で **リポジトリ名を自動注入** しているため、
-> リポジトリ名をコードに書く必要はありません。
+`scripts/qa-layout.mjs` は Playwright Chromium で全ページを開き、次を検査します。
 
----
+- スライド内の overflow
+- キャンバス外へ出た要素
+- 見出しの上余白
+- ブラウザの console error / page error
 
-## ✏️ カスタマイズ
+`scripts/qa-pages.mjs` は Pages build を配信し、サブパス上の矢印移動、deep reload、asset failure、390px 幅での横 overflow を検査します。先に `npm run build:pages` を実行してください。
 
-| やりたいこと | 編集する場所 |
-|---|---|
-| スライドの内容 | `slides.md` |
-| 配色・全体の見た目 | `style.css`（CSS 変数 `--brand-a` / `--brand-b` など） |
-| ロゴ（JoJo＋ダイヤ印） | `components/BrandLogo.vue` |
-| 執筆者の表示・アバター | `components/AuthorBadge.vue` ／ `public/author-avatar.jpg` を差し替え |
-| ページ番号フッター | `global-bottom.vue` |
+Pull Request と main 以外への push では `.github/workflows/ci.yml` が同じ QA、Pages build、production route 検査を実行します。
 
-### 図表
+## 公開
 
-- 図は [Mermaid](https://mermaid.js.org/)（` ```mermaid ` の `gitGraph` など）と、テキスト罫線図（` ```text `）で記述
-- 4 エリアのパイプラインや手順は `style.css` のユーティリティクラス（`.flow` / `.card` / `.tl` / `.chip` など）で表現
+`main` への push または手動実行で `.github/workflows/deploy.yml` が GitHub Pages 用にビルドし、公開します。リポジトリ設定の **Settings → Pages → Source** は **GitHub Actions** を選択してください。
 
----
+サブパスはリポジトリ名から自動決定されるため、プロジェクト名を CSS やルーターへハードコードしません。
 
-## 📑 構成（章立て）
+## ライセンス
 
-0. イントロ（ゴール・対象）
-1. まず“地図”を持つ — Git の4つのエリア（Working Tree → Staging → Local → Remote）
-2. 核となるメンタルモデル — コミット＝写真 / ブランチ＝付箋 / HEAD＝現在地
-3. サーバーとのやりとり — fetch / pull / push ・ ahead / behind
-4. ブランチを合流する — fast-forward / merge(3-way) / rebase / 使い分け
-5. 実例で総復習 — behind by 3 → rebase → FF → push
-6. 困ったとき＆早見表 — 用語集 / コマンド早見表
-7. まとめ ＆ 次の一歩 — 7 つのメンタルモデル
-
----
-
-## 🛠️ 技術スタック
-
-[Slidev](https://sli.dev/) (`@slidev/cli`) · Vue 3 · UnoCSS · Mermaid · GitHub Actions
-
----
-
-<sub>© JoJo シリーズ / himiyosh</sub>
+本リポジトリは現在 `UNLICENSED` です。明示的な許諾なしに再配布・再利用できることを意味しません。外部リンク先の資料、フォント、Git ロゴには、それぞれの権利と利用条件が適用されます。

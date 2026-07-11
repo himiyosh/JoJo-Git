@@ -3,11 +3,26 @@
   "type": "module",
   "private": true,
   "version": "1.0.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "license": "UNLICENSED",
   "description": "JoJo「情報強者までいかずとも、情報弱者にならないためのコンテンツ」シリーズ #02 — Git 基礎入門 (Slidev)",
   "scripts": {
-    "dev": "slidev --open",
+    "dev": "slidev",
+    "dev:open": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export"
+    "build:pages": "slidev build --base /JoJo-Git/",
+    "export": "slidev export",
+    "prepare:exports": "node -e \"require('node:fs').mkdirSync('_qa/slides', { recursive: true })\"",
+    "preexport:pdf": "npm run prepare:exports",
+    "export:pdf": "slidev export --format pdf --per-slide --dark --output _qa/jojo-git-guide.pdf",
+    "preexport:png": "npm run prepare:exports",
+    "export:png": "slidev export --format png --per-slide --dark --output _qa/slides",
+    "qa": "npm run qa:content && npm run qa:layout",
+    "qa:content": "node scripts/qa-content.mjs",
+    "qa:layout": "node scripts/qa-layout.mjs",
+    "qa:pages": "node scripts/qa-pages.mjs"
   },
   "dependencies": {
     "@slidev/cli": "^52.16.0",
@@ -15,6 +30,7 @@
     "vue": "^3.5.39"
   },
   "devDependencies": {
+    "@slidev/parser": "52.16.0",
     "playwright-chromium": "^1.61.1"
   }
 }

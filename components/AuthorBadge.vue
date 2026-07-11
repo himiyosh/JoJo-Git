@@ -5,7 +5,7 @@ const avatar = import.meta.env.BASE_URL + 'author-avatar.jpg'
 
 <template>
   <div class="author">
-    <img class="author__avatar" :src="avatar" alt="himiyosh" />
+    <img class="author__avatar" :src="avatar" alt="" />
     <span class="author__meta">
       <small>AUTHOR</small>
       <b>himiyosh</b>
