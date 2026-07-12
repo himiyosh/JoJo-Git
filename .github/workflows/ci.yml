@@ -37,8 +37,8 @@ jobs:
       - name: Check content and rendered layout
         run: npm run qa
 
-      - name: Build GitHub Pages bundle
+      - name: Build deck and Reader for GitHub Pages
         run: npm run build -- --base /${{ github.event.repository.name }}/ --out dist
 
-      - name: Check production Pages routes
+      - name: Check production deck and Reader
         run: npm run qa:pages

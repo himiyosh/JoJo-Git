@@ -2,9 +2,7 @@
 theme: default
 title: Git、こわくない
 titleTemplate: '%s — JoJo'
-info: |
-  ## 情報強者までいかずとも、情報弱者にならないためのコンテンツ シリーズ #02
-  Git 基礎入門 —『付箋とスナップショット』で考える — by himiyosh
+info: Gitを「4つのエリア」「コミットは写真」「ブランチは付箋」で学び、安全な次の一手を選べるようになる日本語入門。
 colorSchema: dark
 htmlAttrs:
   lang: ja

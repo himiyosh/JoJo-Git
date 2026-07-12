@@ -1,9 +1,8 @@
 import fs from 'node:fs/promises'
-import http from 'node:http'
-import net from 'node:net'
 import path from 'node:path'
 import process from 'node:process'
 import { chromium } from 'playwright-chromium'
+import { startStaticServer } from './lib/static-server.mjs'
 
 const host = '127.0.0.1'
 const repositoryName = process.env.GITHUB_REPOSITORY?.split('/').filter(Boolean).at(-1) || 'JoJo-Git'
@@ -17,92 +16,14 @@ const issues = []
 
 await Promise.all([fs.access(indexFile), fs.access(notFoundFile)])
 
-const findFreePort = () => new Promise((resolve, reject) => {
-  const probe = net.createServer()
-  probe.unref()
-  probe.once('error', reject)
-  probe.listen(0, host, () => {
-    const address = probe.address()
-    if (!address || typeof address === 'string') {
-      probe.close()
-      reject(new Error('Could not reserve a Pages QA port'))
-      return
-    }
-    probe.close(() => resolve(address.port))
-  })
+const staticServer = await startStaticServer({
+  root: dist,
+  base,
+  host,
+  spaFallback: true,
+  spaFallbackStatus: 404,
 })
-
-const contentTypes = new Map([
-  ['.css', 'text/css; charset=utf-8'],
-  ['.html', 'text/html; charset=utf-8'],
-  ['.ico', 'image/x-icon'],
-  ['.jpeg', 'image/jpeg'],
-  ['.jpg', 'image/jpeg'],
-  ['.js', 'text/javascript; charset=utf-8'],
-  ['.json', 'application/json; charset=utf-8'],
-  ['.png', 'image/png'],
-  ['.svg', 'image/svg+xml'],
-  ['.woff', 'font/woff'],
-  ['.woff2', 'font/woff2'],
-])
-
-const server = http.createServer(async (request, response) => {
-  try {
-    const pathname = decodeURIComponent(new URL(request.url || '/', `http://${host}`).pathname)
-    if (base !== '/' && pathname === base.slice(0, -1)) {
-      response.writeHead(302, { location: base })
-      response.end()
-      return
-    }
-    if (!pathname.startsWith(base)) {
-      response.writeHead(404)
-      response.end('Not found')
-      return
-    }
-
-    const relative = pathname.slice(base.length).replace(/^\/+/, '')
-    let file = path.resolve(dist, relative || 'index.html')
-    let status = 200
-    if (file !== dist && !file.startsWith(`${dist}${path.sep}`)) {
-      response.writeHead(403)
-      response.end('Forbidden')
-      return
-    }
-
-    try {
-      const stats = await fs.stat(file)
-      if (stats.isDirectory())
-        file = path.join(file, 'index.html')
-    }
-    catch {
-      if (path.extname(relative)) {
-        response.writeHead(404)
-        response.end('Not found')
-        return
-      }
-      file = notFoundFile
-      status = 404
-    }
-
-    const body = await fs.readFile(file)
-    response.writeHead(status, {
-      'cache-control': 'no-store',
-      'content-type': contentTypes.get(path.extname(file)) || 'application/octet-stream',
-    })
-    response.end(body)
-  }
-  catch (error) {
-    response.writeHead(500)
-    response.end(error instanceof Error ? error.message : String(error))
-  }
-})
-
-const port = await findFreePort()
-const origin = `http://${host}:${port}`
-await new Promise((resolve, reject) => {
-  server.once('error', reject)
-  server.listen(port, host, resolve)
-})
+const origin = staticServer.origin
 
 let browser
 try {
@@ -158,6 +79,9 @@ try {
   await page.waitForSelector('.slidev-page-1 .slidev-layout', { timeout: 15_000 })
   if (await page.evaluate(() => document.documentElement.lang) !== 'ja')
     issues.push('document language is not ja')
+  const description = await page.locator('meta[name="description"]').getAttribute('content')
+  if (!description || description.includes('##') || description.includes('\\n') || /^".*"$/.test(description))
+    issues.push(`deck metadata description is not plain text: ${description}`)
 
   await page.keyboard.press('ArrowRight')
   await page.waitForURL(url => url.pathname === `${base}2`, { timeout: 10_000 })
@@ -205,13 +129,18 @@ try {
   )
   if (hasViewportOverflow)
     issues.push('390px viewport has horizontal document overflow')
+
+  const readerResponse = await page.goto(`${origin}${base}reader/`, { waitUntil: 'networkidle' })
+  if (readerResponse?.status() !== 200)
+    issues.push(`Reader entry returned HTTP ${readerResponse?.status() ?? 'unknown'}, expected 200`)
+  await page.waitForSelector('#reader-main', { timeout: 15_000 })
 }
 catch (error) {
   issues.push(error instanceof Error ? error.message : String(error))
 }
 finally {
   await browser?.close()
-  await new Promise(resolve => server.close(resolve))
+  await staticServer.close()
 }
 
 if (issues.length) {
@@ -221,5 +150,5 @@ if (issues.length) {
   process.exitCode = 1
 }
 else {
-  console.log(`Pages QA passed: navigation history, deep reload, glossary focus/back, assets, and narrow viewport checked at ${base}.`)
+  console.log(`Pages QA passed: navigation history, deep reload, glossary focus/back, metadata, narrow viewport, and physical Reader entry checked at ${base}.`)
 }

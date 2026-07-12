@@ -45,10 +45,10 @@ jobs:
 
       # base パスはリポジトリ名を自動注入（ハードコードしない）
       # 例: リポジトリが owner/my-repo なら base = /my-repo/
-      - name: Build
+      - name: Build deck and Reader
         run: npm run build -- --base /${{ github.event.repository.name }}/ --out dist
 
-      - name: Check production Pages routes
+      - name: Check production deck and Reader
         run: npm run qa:pages
 
       - name: Setup Pages

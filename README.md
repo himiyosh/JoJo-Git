@@ -12,22 +12,30 @@
 </a>
 
 <p align="center">
-  <a href="https://himiyosh.github.io/JoJo-Git/"><b>▶ ブラウザで見る（GitHub Pages）</b></a>
+  <a href="https://himiyosh.github.io/JoJo-Git/"><b>▶ スライドで見る</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://himiyosh.github.io/JoJo-Git/reader/"><b>📖 スマホで読む（Reader）</b></a>
 </p>
 
 ---
 
 ## ▶︎ プレゼンを見る
 
-### 🔗 公開 URL 👉 **<https://himiyosh.github.io/JoJo-Git/>**
+### 🔗 公開 URL
+
+- **投影スライド:** <https://himiyosh.github.io/JoJo-Git/>
+- **Reader:** <https://himiyosh.github.io/JoJo-Git/reader/>
 
 インストール不要。ブラウザで開くだけで見られます。
 
+- **プロジェクター / PC:** 16:9 のスライドで、図と短い結論を同時に確認
+- **スマートフォン / 検索 / 印刷:** Reader で、補足を通常の文字サイズで読み進める
 - **← →** キー、`Space`、または画面クリックでスライドを送る
 - **`f`** で全画面 / **`o`** でスライド一覧
 - 点線付きの Git 用語は、クリックまたは `Enter` / `Space` で用語集へ移動
 - 発表者ビューは URL 末尾の `/presenter/`
-- 16:9 の投影資料です。スマートフォンでは再配置せず縮小表示されるため、配布用 PDF も利用してください
+- Reader は `slides.md`、投影時の実レンダリング、公開登壇者ノートからbuild時に生成され、本文を別ファイルへ二重入力しません
+- **登壇者ノートは公開**されます。Reader の「補足」と検索対象に含まれます
 
 ---
 
@@ -90,12 +98,13 @@ npm run dev
 | --- | --- |
 | `npm run dev` | ローカルの Slidev サーバーを起動 |
 | `npm run dev:open` | サーバーを起動してブラウザを開く |
-| `npm run qa` | 内容 QA と全32枚のレイアウト QA |
+| `npm run qa` | 内容、build wrapper、全32枚のレイアウト QA |
 | `npm run qa:content` | 構成、150〜350字ノート、リンク、用語、重要表現を検査 |
 | `npm run qa:layout` | 1960×1104 で全32枚をレンダリング検査 |
-| `npm run build` | 通常の静的ビルド |
-| `npm run build:pages` | GitHub Pages のサブパスを含むビルド |
-| `npm run qa:pages` | サブパス遷移、deep reload、用語集往復、狭幅表示を検査 |
+| `npm run build` | 通常のデッキと正式Readerを同時生成 |
+| `npm run build:pages` | GitHub Pages のサブパスを含むデッキとReaderを生成 |
+| `npm run qa:reader` | Readerの物理200、内容同期、検索、モバイル、印刷、no-JSを検査 |
+| `npm run qa:pages` | サブパス遷移、deep reload、用語集往復、Readerを成果物上で検査 |
 | `npm run export:handout` | 検索可能な32ページ PDF を生成 |
 | `npm run export:png` | `_qa/slides/` に全ページの PNG を生成 |
 
@@ -103,19 +112,21 @@ npm run dev
 
 ```bash
 QA_SCREENSHOTS=1 npm run qa:layout
+QA_SCREENSHOTS=1 npm run qa:reader
 ```
 
-画像は `_qa/screenshots/` に保存されます。`dist/`、`_qa/`、`.slidev/`、`node_modules/` は Git 管理対象外です。
+画像は `_qa/screenshots/` と `_qa/reader/` に保存されます。`dist/`、`_qa/`、`.slidev/`、`node_modules/` は Git 管理対象外です。
 
 ### 発表前チェック
 
 1. `npm run qa`
 2. `npm run build:pages`
 3. `npm run qa:pages`
-4. `npm run export:handout`
-5. `npm run export:png`
-6. 投影先で表紙、目次、4エリア、同期3状態、merge/rebase、実例、復旧、用語集、closing を目視
-7. `/presenter/` で全ページの登壇者ノートとページ送りを確認
+4. `/reader/` をdesktopとスマートフォン幅で開き、検索、章移動、印刷プレビューを確認
+5. `npm run export:handout`
+6. `npm run export:png`
+7. 投影先で表紙、目次、4エリア、同期3状態、merge/rebase、実例、復旧、用語集、closing を目視
+8. `/presenter/` で全ページの登壇者ノートとページ送りを確認
 
 ### さわる場所
 
@@ -125,6 +136,8 @@ QA_SCREENSHOTS=1 npm run qa:layout
 | 配色・レイアウト・図のスタイル | `style.css` / `DESIGN.md` |
 | Git 用語の定義 | `composables/glossary.ts` |
 | 用語集 UI | `components/Glossary.vue` |
+| ReaderのHTML / CSS / 検索 | `reader/template.mjs` / `reader/reader.css` / `reader/reader.js` |
+| Reader生成・QA | `scripts/build-reader.mjs` / `scripts/qa-reader.mjs` |
 | アイコン | `components/Ico.vue` |
 | ロゴ・著者情報 | `components/BrandLogo.vue` / `components/AuthorBadge.vue` |
 | 章表示、進捗、用語集往復 | `global-bottom.vue` |
@@ -139,7 +152,7 @@ QA_SCREENSHOTS=1 npm run qa:layout
 2. `main` に push
 3. `https://<owner>.github.io/<repo>/` を確認
 
-ワークフローはリポジトリ名から base path を動的に設定し、公開前に content/layout/Pages QA を実行します。
+ワークフローはリポジトリ名から base path を動的に設定します。content/layout QA の後にデッキとReaderを同じ成果物へ生成し、Pages/Reader QA を通してから公開します。
 
 </details>
 

@@ -11,8 +11,8 @@
   "scripts": {
     "dev": "slidev",
     "dev:open": "slidev --open",
-    "build": "slidev build",
-    "build:pages": "slidev build --base /JoJo-Git/",
+    "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build.mjs --base /JoJo-Git/",
     "export": "slidev export",
     "prepare:exports": "node -e \"require('node:fs').mkdirSync('_qa/slides', { recursive: true })\"",
     "preexport:pdf": "npm run prepare:exports",
@@ -20,10 +20,12 @@
     "export:handout": "npm run export:pdf",
     "preexport:png": "npm run prepare:exports",
     "export:png": "slidev export --format png --per-slide --dark --output _qa/slides",
-    "qa": "npm run qa:content && npm run qa:layout",
+    "qa": "npm run qa:content && npm run qa:build-wrapper && npm run qa:layout",
     "qa:content": "node scripts/qa-content.mjs",
+    "qa:build-wrapper": "node scripts/qa-build-wrapper.mjs",
     "qa:layout": "node scripts/qa-layout.mjs",
-    "qa:pages": "node scripts/qa-pages.mjs"
+    "qa:reader": "node scripts/qa-reader.mjs",
+    "qa:pages": "node scripts/qa-pages.mjs && node scripts/qa-reader.mjs"
   },
   "dependencies": {
     "@slidev/cli": "^52.16.0",

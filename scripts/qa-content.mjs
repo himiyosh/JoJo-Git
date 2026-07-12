@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { parseSync } from '@slidev/parser'
+import { noteIsPrivate } from './lib/reader-policy.mjs'
 
 const entry = path.resolve(process.argv[2] || 'slides.md')
 const source = fs.readFileSync(entry, 'utf8')
@@ -25,6 +26,8 @@ for (const slide of deck.slides) {
   const note = slide.note?.trim() || ''
   if (note.length < 150 || note.length > 350)
     fail(`${label(slide)} needs a reader-oriented presenter note of 150–350 characters (found ${note.length})`)
+  if (noteIsPrivate(note))
+    fail(`${label(slide)} contains a private-note marker but presenter notes are published in Reader`)
 
   const chapterNumberTag = [...slide.contentRaw.matchAll(/<[a-z][\w-]*\b([^>]*)>/gi)]
     .find((match) => {
@@ -172,7 +175,7 @@ for (const file of ['AGENTS.md', 'DESIGN.md']) {
 }
 
 const readme = fs.readFileSync(path.resolve('README.md'), 'utf8')
-for (const marker of ['series-banner.jpg', '▶ ブラウザで見る', '<details>', '全32枚']) {
+for (const marker of ['series-banner.jpg', '▶ スライドで見る', 'スマホで読む（Reader）', '<details>', '全32枚']) {
   if (!readme.includes(marker))
     fail(`README.md is missing viewer-first marker "${marker}"`)
 }
@@ -188,6 +191,38 @@ for (const match of structure.matchAll(/^\|\s*(\d+)(?:[–-](\d+))?\s*\|/gm)) {
 const expectedSlides = Array.from({ length: expectedSlideCount }, (_, index) => index + 1)
 if (JSON.stringify(coveredSlides) !== JSON.stringify(expectedSlides))
   fail(`README.md slide ranges must cover 1–${expectedSlideCount} exactly once`)
+
+const packageJson = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'))
+if (packageJson.scripts?.build !== 'node scripts/build.mjs')
+  fail('package.json build must use the Reader-aware build wrapper')
+if (!packageJson.scripts?.['qa:reader']?.includes('scripts/qa-reader.mjs'))
+  fail('package.json must expose Reader production QA')
+
+for (const file of [
+  'reader/template.mjs',
+  'reader/reader.css',
+  'reader/reader.js',
+  'scripts/build.mjs',
+  'scripts/build-reader.mjs',
+  'scripts/qa-reader.mjs',
+]) {
+  if (!fs.existsSync(path.resolve(file)))
+    fail(`Reader source file is missing: ${file}`)
+}
+
+const readerDocumentation = {
+  'PRODUCT.md': ['Reader', 'スマートフォン'],
+  'AGENTS.md': ['/reader/', '登壇者ノート'],
+  'DESIGN.md': ['Reader experience', 'JavaScript'],
+  'README.md': ['/reader/', '登壇者ノートは公開'],
+}
+for (const [file, markers] of Object.entries(readerDocumentation)) {
+  const content = fs.readFileSync(path.resolve(file), 'utf8')
+  for (const marker of markers) {
+    if (!content.includes(marker))
+      fail(`${file} must document Reader marker "${marker}"`)
+  }
+}
 
 if (errors.length) {
   console.error(`Content QA failed with ${errors.length} issue(s):`)
