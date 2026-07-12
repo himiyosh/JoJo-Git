@@ -15,6 +15,8 @@
   <a href="https://himiyosh.github.io/JoJo-Git/"><b>▶ スライドで見る</b></a>
   &nbsp;·&nbsp;
   <a href="https://himiyosh.github.io/JoJo-Git/reader/"><b>📖 スマホで読む（Reader）</b></a>
+  &nbsp;·&nbsp;
+  <a href="./CHANGELOG.md"><b>📝 変更履歴</b></a>
 </p>
 
 ---
@@ -163,6 +165,7 @@ QA_SCREENSHOTS=1 npm run qa:reader
 - 対象者と成果: [`PRODUCT.md`](./PRODUCT.md)
 - デザインと教材構成: [`DESIGN.md`](./DESIGN.md)
 - 変更・検証プロトコル: [`AGENTS.md`](./AGENTS.md)
+- 利用者向け変更履歴: [`CHANGELOG.md`](./CHANGELOG.md)
 
 ## ライセンス
 

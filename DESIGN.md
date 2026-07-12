@@ -291,6 +291,15 @@ QA_SCREENSHOTS=1 npm run qa:layout
 npm run export:png
 ```
 
+### Changelog
+
+- ルートの `CHANGELOG.md` は、commit一覧ではなく、閲覧・学習・発表で利用者が認識できる効果を1項目1メッセージで記録する。
+- 先頭に `[Unreleased]` を置き、必要な `Highlights`、`Added`、`Changed`、`Fixed` だけを使う。空の分類は作らない。
+- リリース見出しは `[vX.Y.Z] - YYYY-MM-DD`、日付はISO形式、versionは `package.json` と同期させる。
+- リリース時は `[Unreleased]` の項目を新versionへ移し、compare linkの起点を新しいtagまたはcommitへ更新する。
+- READMEの主要導線では変更履歴を示す絵文字を1つだけ許容する。CHANGELOG本文ではversion、分類、各項目へ絵文字を反復せず、平文見出しと簡潔な文章で走査性を作る。
+- 利用者影響のない内部refactorやCI保守は記録せず、機能、教材内容、操作、公開導線、互換性の変更を同じ変更の `[Unreleased]` へ追記する。
+
 ### Visual review
 
 最低限、次の代表ページを確認する。
@@ -332,3 +341,4 @@ npm run export:png
 - [ ] `npm run qa:pages` が成功する
 - [ ] Readerの物理200、動的件数、no-JS本文、検索、モバイル、印刷が成功する
 - [ ] 構成変更を README と章表示へ反映した
+- [ ] 利用者影響のある変更を CHANGELOG の `[Unreleased]` へ記録した

@@ -17,6 +17,8 @@
 - 知見は「シリーズ共通」「JoJo-Git 固有」「Slidev 実装詳細」に分け、別プロジェクトへ持ち出せない実装都合を一般ルールにしません。
 - 意図的な例外は、理由と適用範囲を規約側へ残します。
 - 実装だけ、または文書だけを更新して完了としません。規約、スライド、QA、README の整合までを変更単位とします。
+- 利用者に影響する機能、教材内容、操作、公開導線、互換性を変えたら、同じ変更で `CHANGELOG.md` の `[Unreleased]` へ効果単位で追記します。利用者影響のない内部refactorやCI保守だけなら追記は不要です。
+- リリース時は `[Unreleased]` の項目を新versionへ移し、ISO日付を付け、compare linkの起点を新しいtagまたはcommitへ更新し、`package.json` のversionと一致させます。
 
 | Layer | Meaning | このリポジトリでの例 |
 | --- | --- | --- |
@@ -80,7 +82,7 @@
 
 1. `PRODUCT.md`、`DESIGN.md`、対象スライドと関連コンポーネントを読む。
 2. `npm run qa` と `npm run build` で変更前の状態を把握する。
-3. 本文、登壇者ノート、スタイル、文書を必要な範囲でまとめて更新する。
+3. 本文、登壇者ノート、スタイル、README、利用者影響がある場合の `CHANGELOG.md` を必要な範囲でまとめて更新する。
 4. `npm run qa`、`npm run build:pages`、`npm run qa:pages` を実行する。`build` は正式Readerも同時生成し、`qa:pages` はデッキとReaderの両方を検査する。
 5. 視覚変更では `QA_SCREENSHOTS=1 npm run qa:layout`、`QA_SCREENSHOTS=1 npm run qa:reader`、または `npm run export:png` で全32枚とReaderを確認する。章扉変更時は全章扉を、文章変更時は実レンダリング行を確認する。
 6. 発表者ビュー、キーボード操作、外部リンク、PDF / PNG 出力に影響がないことを確認する。
@@ -97,6 +99,7 @@
 - カタカナ語、述語、inline code のコマンドが行をまたいで割れず、行頭・行末の助詞または1〜2文字だけの行が孤立していない。
 - 全スライドに登壇者ノートがある。
 - 目次、公式資料、用語集、元ページへ戻る操作が機能し、用語集往復後もキーボードフォーカスとブラウザ履歴が自然に戻る。
+- 利用者影響のある変更が `CHANGELOG.md` の `[Unreleased]` に記録され、version・日付・参照リンクの形式がQAを通る。
 - `README.md`、`DESIGN.md`、実装が一致している。
 
 `dist/`、`_qa/`、`.slidev/`、`node_modules/` は生成物であり、コミットしません。

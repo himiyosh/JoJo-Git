@@ -198,6 +198,76 @@ if (packageJson.scripts?.build !== 'node scripts/build.mjs')
 if (!packageJson.scripts?.['qa:reader']?.includes('scripts/qa-reader.mjs'))
   fail('package.json must expose Reader production QA')
 
+const changelogPath = path.resolve('CHANGELOG.md')
+if (!fs.existsSync(changelogPath)) {
+  fail('CHANGELOG.md is required at the repository root')
+}
+else {
+  const changelog = fs.readFileSync(changelogPath, 'utf8')
+  if (!changelog.startsWith('# 変更履歴\n'))
+    fail('CHANGELOG.md must start with the Japanese change-history title')
+  if (!changelog.includes('[Semantic Versioning](https://semver.org/lang/ja/)'))
+    fail('CHANGELOG.md must explain its Semantic Versioning basis')
+  if (!/^## \[Unreleased\]$/m.test(changelog))
+    fail('CHANGELOG.md must contain an [Unreleased] section')
+  if (/\p{Extended_Pictographic}/u.test(changelog))
+    fail('CHANGELOG.md body must not use repeated emoji decoration')
+
+  const allowedCategories = new Set(['Highlights', 'Added', 'Changed', 'Fixed'])
+  for (const category of changelog.matchAll(/^### (.+)$/gm)) {
+    if (!allowedCategories.has(category[1]))
+      fail(`CHANGELOG.md has unsupported category "${category[1]}"`)
+  }
+
+  const releaseHeadings = [...changelog.matchAll(/^## \[v(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$/gm)]
+  const versionHeadings = [...changelog.matchAll(/^## \[(?!Unreleased\])([^\]]+)\].*$/gm)]
+  if (releaseHeadings.length && changelog.indexOf('## [Unreleased]') > releaseHeadings[0].index)
+    fail('CHANGELOG.md must place [Unreleased] before released versions')
+  if (releaseHeadings.length !== versionHeadings.length)
+    fail('CHANGELOG.md release headings must use [vX.Y.Z] - YYYY-MM-DD')
+  if (!releaseHeadings.length)
+    fail('CHANGELOG.md must record at least the initial release')
+  else if (releaseHeadings[0][1] !== packageJson.version)
+    fail(`CHANGELOG.md latest release v${releaseHeadings[0][1]} does not match package.json ${packageJson.version}`)
+
+  for (const [, version, date] of releaseHeadings) {
+    const parsedDate = new Date(`${date}T00:00:00Z`)
+    if (Number.isNaN(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== date)
+      fail(`CHANGELOG.md release v${version} has invalid ISO date ${date}`)
+    if (!new RegExp(`^\\[v${version.replaceAll('.', '\\.')}\\]: https://`, 'm').test(changelog))
+      fail(`CHANGELOG.md release v${version} is missing its reference link`)
+  }
+  if (!/^\[Unreleased\]: https:\/\/github\.com\/himiyosh\/JoJo-Git\/compare\/\S+\.\.\.HEAD$/m.test(changelog))
+    fail('CHANGELOG.md [Unreleased] reference must compare the release baseline with HEAD')
+
+  const categoryHeadings = [...changelog.matchAll(/^### (Highlights|Added|Changed|Fixed)$/gm)]
+  for (const section of categoryHeadings) {
+    const bodyStart = section.index + section[0].length
+    const remainder = changelog.slice(bodyStart)
+    const boundary = remainder.search(/^#{2,3} |^\[[^\]]+\]:/m)
+    const body = boundary === -1 ? remainder : remainder.slice(0, boundary)
+    if (!/^- \S/m.test(body))
+      fail(`CHANGELOG.md category "${section[1]}" must not be empty`)
+  }
+}
+
+const changelogCta = '<a href="./CHANGELOG.md"><b>📝 変更履歴</b></a>'
+const changelogCtaIndex = readme.indexOf(changelogCta)
+if (changelogCtaIndex === -1 || changelogCtaIndex > readme.indexOf('\n---\n'))
+  fail('README.md must link to CHANGELOG.md from the viewer-first entry')
+if ((readme.match(/📝/gu) || []).length !== 1)
+  fail('README.md must use the changelog emoji exactly once')
+for (const [file, markers] of Object.entries({
+  'AGENTS.md': ['CHANGELOG.md', '[Unreleased]', '利用者影響のない内部refactor', '`package.json` のversion'],
+  'DESIGN.md': ['### Changelog', '[vX.Y.Z] - YYYY-MM-DD', 'CHANGELOG本文では'],
+})) {
+  const content = fs.readFileSync(path.resolve(file), 'utf8')
+  for (const marker of markers) {
+    if (!content.includes(marker))
+      fail(`${file} must document changelog marker "${marker}"`)
+  }
+}
+
 for (const file of [
   'reader/template.mjs',
   'reader/reader.css',
@@ -231,5 +301,5 @@ if (errors.length) {
   process.exitCode = 1
 }
 else {
-  console.log(`Content QA passed: ${deck.slides.length} slides, notes, links, icons, glossary terms, and contrast tokens checked.`)
+  console.log(`Content QA passed: ${deck.slides.length} slides, notes, links, icons, glossary terms, changelog, and contrast tokens checked.`)
 }
