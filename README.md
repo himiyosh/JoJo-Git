@@ -119,6 +119,17 @@ QA_SCREENSHOTS=1 npm run qa:reader
 
 画像は `_qa/screenshots/` と `_qa/reader/` に保存されます。`dist/`、`_qa/`、`.slidev/`、`node_modules/` は Git 管理対象外です。
 
+### Copilotでスライドを作る
+
+Copilotのカスタムエージェント選択で
+[`JoJoSlideAgent`](./.github/agents/JoJoSlideAgent.agent.md) を選ぶと、
+日本語でスライドの新規作成、読み取り専用の `audit`、構造から見直す
+`redesign`、スクリーンショットやURLのdesign DNAを調べる `study` を
+依頼できます。エージェントはproject-scoped
+[`Hallmark`](./.github/skills/hallmark/SKILL.md) のanti-AI-slop規律を
+スライド向けに翻訳し、既存のReader、PDF/export、アクセシビリティ、
+QA契約を保ったまま実装まで進めます。
+
 ### 発表前チェック
 
 1. `npm run qa`
@@ -140,6 +151,7 @@ QA_SCREENSHOTS=1 npm run qa:reader
 | 用語集 UI | `components/Glossary.vue` |
 | ReaderのHTML / CSS / 検索 | `reader/template.mjs` / `reader/reader.css` / `reader/reader.js` |
 | Reader生成・QA | `scripts/build-reader.mjs` / `scripts/qa-reader.mjs` |
+| Copilotのスライド作成・監査 | `.github/agents/JoJoSlideAgent.agent.md` / `.github/skills/hallmark/` |
 | アイコン | `components/Ico.vue` |
 | ロゴ・著者情報 | `components/BrandLogo.vue` / `components/AuthorBadge.vue` |
 | 章表示、進捗、用語集往復 | `global-bottom.vue` |

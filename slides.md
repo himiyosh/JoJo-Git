@@ -439,7 +439,7 @@ chapter: "03 · 同期"
 
 <div class="cmd"><span class="cmd__lbl">軽量</span><code>git clone --depth 1 &lt;URL&gt;</code></div>
 
-- デフォルトブランチの最新ファイル一式を得る
+- <span class="nw">デフォルトブランチの最新ファイル一式を得る</span>
 - 過去履歴は「深さ 1」に限定
 
 <div class="cmd mt-3"><span class="cmd__lbl">完全化</span><code>git fetch --unshallow</code></div>
@@ -577,7 +577,7 @@ chapter: "04 · 合流"
 
 # ブランチを<span class="grad">合流</span>する
 
-<p class="section__lead">behind / diverged を解消する 2 つの道 —— merge と rebase。</p>
+<p class="section__lead">behind / diverged を解消する 2 つの道 —— <span class="nw">merge と rebase。</span></p>
 
 <!--
 分岐した履歴を再び一つにする方法を扱います。最初に分岐がない fast-forward を確認し、その後に merge と rebase を比べます。判断軸は「履歴をきれいに見せたいか」ではなく、他の人がそのコミットをすでに参照しているかです。共有済み履歴を書き換えない安全性を優先し、各ページで「こんなとき」「こうなる」「代表コマンド」を同じ位置で読みます。
