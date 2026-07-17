@@ -11,6 +11,22 @@
 
 規約と実装が食い違う場合は、意図を確認して両方を同じ変更で同期します。
 
+## JoJoSlideAgent
+
+Copilotのカスタムエージェント選択から
+[`JoJoSlideAgent`](./.github/agents/JoJoSlideAgent.agent.md) を選ぶと、
+このリポジトリのSlidevデッキを日本語で作成、監査、再設計、参照研究
+できます。例: 「第3章をaudit」「このスクリーンショットをstudyして
+表紙を再設計」「新しい章を作成してQAまで実行」。
+
+JoJoSlideAgentはプロジェクト配下の
+[`Hallmark`](./.github/skills/hallmark/SKILL.md) を設計規律として使います。
+Hallmarkは主にWeb向けのため、固定16:9スライドでは物語、構図、階層、
+タイポグラフィ、色、画像、copy restraint、anti-slop自己批評だけを翻訳し、
+DOM、navigation、responsiveなどのWeb規則はReaderへ必要な場合に限って
+適用します。エージェントは助言だけで止まらず、この文書の変更手順と
+完了条件に従って実装とrepository-native validationまで進めます。
+
 ## 改善知見の規律化
 
 - ユーザーの指摘を直したら、同じ失敗を防げる汎用原則を `DESIGN.md` または `AGENTS.md` に同じ変更で反映します。
