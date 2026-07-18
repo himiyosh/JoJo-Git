@@ -23,6 +23,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'fork', term: 'fork', en: 'Server-side copy', short: ['GitHub などで作る、', 'サーバー側の自分用コピー。'] },
   { id: 'fast-forward', term: 'fast-forward', en: 'FF', short: ['分岐がなければ、', '付箋だけを前へ進める合流。'] },
   { id: 'merge-rebase', term: 'merge / rebase', en: 'Integration choices', short: ['履歴を残す合流と、', '未共有履歴を積み直す方法。'] },
+  { id: 'squash-merge', term: 'squash merge', en: 'Squash and merge', short: ['複数commitの合計差分を、', 'target上の新しい1commitへ畳む。'] },
   { id: 'reflog', term: 'reflog', en: 'Reference log', short: ['HEAD などの移動を、', '手元で探すための記録。'] },
 ]
 

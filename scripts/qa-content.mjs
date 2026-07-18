@@ -15,7 +15,7 @@ const label = (slide) => {
   return `slide ${slide.index + 1} (${title})`
 }
 
-const expectedSlideCount = 32
+const expectedSlideCount = 36
 if (deck.slides.length !== expectedSlideCount)
   fail(`deck has ${deck.slides.length} slides, expected ${expectedSlideCount}`)
 
@@ -119,6 +119,8 @@ const discouragedCopy = [
   ['&lt;commit&gt;', 'HTML entities must not leak into inline code shown to learners'],
   ['追跡情報だけ', 'fetch also downloads Git objects and history'],
   ['作業ブランチへ戻るなら <code>git switch main</code>', 'preserve detached-HEAD commits before switching away'],
+  ['元commitは完全に消える', 'squashed source commits can remain on source branches, clones, or reflogs'],
+  ['squashを常に選ぶ', 'merge strategy must follow audit, history, and collaboration requirements'],
 ]
 for (const [needle, reason] of discouragedCopy) {
   if (source.includes(needle))
@@ -137,6 +139,18 @@ const requiredBeginnerCopy = [
   ['git remote add upstream', 'fork workflow needs an upstream remote example'],
   ['detached HEAD', 'the audience promise must be resolved in the deck'],
   ['付箋で救出：</span><code>git switch -c rescue</code>', 'detached-HEAD commits need a preserving branch before switching away'],
+  ['gh pr merge &lt;番号&gt; --squash', 'squash merge needs a representative PR command'],
+  ['mainへの直接pushではない', 'the GitHub example must remain a pull-request operation'],
+  ['mainに入るのはA/B/Cではなく、新しいS', 'the target must receive a new squash commit rather than the source commits'],
+  ['git branch --merged main', 'squash cleanup must explain the ancestry-based merged listing'],
+  ['git branch -d feature', 'squash cleanup must explain the ancestry-based safe delete refusal'],
+  ['HEADまたは設定済みの追跡先', 'branch deletion must describe the upstream-or-HEAD reachability check'],
+  ['git worktree list', 'cleanup must inspect linked worktrees'],
+  ['git diff --quiet main feature', 'cleanup must compare final trees'],
+  ['git cherry main feature', 'cleanup must include patch-equivalence evidence'],
+  ['squash後は<code>+</code>も残り得る', 'git cherry output must not be overstated after a multi-commit squash'],
+  ['git diff $(git merge-base main feature)..feature | git patch-id --stable', 'cleanup notes need a combined source-branch patch ID'],
+  ['git show S | git patch-id --stable', 'cleanup needs the squash-commit patch ID for comparison'],
   ['目次｜地図から復旧まで7章', 'the deck must give learners the map before chapter one'],
   ['routeAlias: glossary', 'the glossary needs a stable route for navigation and deep links'],
   ['Pro Git 日本語版', 'the deck needs a visible path to primary documentation'],
@@ -175,7 +189,7 @@ for (const file of ['AGENTS.md', 'DESIGN.md']) {
 }
 
 const readme = fs.readFileSync(path.resolve('README.md'), 'utf8')
-for (const marker of ['series-banner.jpg', '▶ スライドで見る', 'スマホで読む（Reader）', '<details>', '全32枚']) {
+for (const marker of ['series-banner.jpg', '▶ スライドで見る', 'スマホで読む（Reader）', '<details>', '全36枚']) {
   if (!readme.includes(marker))
     fail(`README.md is missing viewer-first marker "${marker}"`)
 }

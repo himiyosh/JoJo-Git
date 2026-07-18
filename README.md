@@ -54,9 +54,9 @@
 
 ## 🧭 この回で話すこと
 
-`add`、`commit`、`push` は使ったことがあっても、clone / shallow clone / fetch / pull / fork の違いは初めて確認する人を想定しています。ブランチ、HEAD、ahead / behind、merge、rebase に不安がある人が、現在地を確認し、安全な次の操作を説明できる状態を目指します。
+`add`、`commit`、`push` は使ったことがあっても、clone / shallow clone / fetch / pull / fork の違いは初めて確認する人を想定しています。ブランチ、HEAD、ahead / behind、通常 merge、squash merge、rebase に不安がある人が、現在地を確認し、安全な次の操作を説明できる状態を目指します。
 
-全32枚、7章＋付録です。
+全36枚、7章＋付録です。
 
 | 範囲 | 章 | 持ち帰ること |
 | --- | --- | --- |
@@ -64,11 +64,11 @@
 | 5–7 | 01 · 地図 | Working Tree、Staging、Local、Remote |
 | 8–11 | 02 · メンタルモデル | commit、branch、HEAD、detached HEAD |
 | 12–16 | 03 · 同期 | clone、shallow clone、fetch、pull、push、fork、ahead / behind |
-| 17–21 | 04 · 合流 | fast-forward、merge、rebase の判断 |
-| 22–23 | 05 · 実例 | 前提図から確認・整列・共有まで |
-| 24–27 | 06 · 復旧 | stash、revert、reflog、conflict、早見表 |
-| 28–30 | 07 · まとめ | 7つの判断軸、翌日の練習、公式資料 |
-| 31–32 | 付録・締め | 用語集、クロージング |
+| 17–25 | 04 · 合流 | fast-forward、通常 merge、squash merge、rebase、安全なbranch整理 |
+| 26–27 | 05 · 実例 | 前提図から確認・整列・共有まで |
+| 28–31 | 06 · 復旧 | stash、revert、reflog、conflict、早見表 |
+| 32–34 | 07 · まとめ | 7つの判断軸、翌日の練習、公式資料 |
+| 35–36 | 付録・締め | 用語集、クロージング |
 
 - 言語: **日本語**（技術用語は英語併記）
 - 基準日: **2026年7月**
@@ -100,14 +100,14 @@ npm run dev
 | --- | --- |
 | `npm run dev` | ローカルの Slidev サーバーを起動 |
 | `npm run dev:open` | サーバーを起動してブラウザを開く |
-| `npm run qa` | 内容、build wrapper、全32枚のレイアウト QA |
+| `npm run qa` | 内容、build wrapper、全36枚のレイアウト QA |
 | `npm run qa:content` | 構成、150〜350字ノート、リンク、用語、重要表現を検査 |
-| `npm run qa:layout` | 1960×1104 で全32枚をレンダリング検査 |
+| `npm run qa:layout` | 1960×1104 で全36枚をレンダリング検査 |
 | `npm run build` | 通常のデッキと正式Readerを同時生成 |
 | `npm run build:pages` | GitHub Pages のサブパスを含むデッキとReaderを生成 |
 | `npm run qa:reader` | Readerの物理200、内容同期、検索、モバイル、印刷、no-JSを検査 |
 | `npm run qa:pages` | サブパス遷移、deep reload、用語集往復、Readerを成果物上で検査 |
-| `npm run export:handout` | 検索可能な32ページ PDF を生成 |
+| `npm run export:handout` | 検索可能な36ページ PDF を生成 |
 | `npm run export:png` | `_qa/slides/` に全ページの PNG を生成 |
 
 全ページの QA スクリーンショットが必要な場合:

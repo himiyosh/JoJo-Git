@@ -421,7 +421,7 @@ a.doc:focus-visible {
 
 /* ── コンセプト図: 比喩を“実際に”描く（抽象 gitGraph チェーンの置換）── */
 .figwrap { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; min-height: 240px; }
-.figcap { margin-top: .95rem; text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.7; max-width: 23em; word-break: auto-phrase; }
+.figcap { margin-top: .95rem; text-align: center; font-size: .84rem; color: var(--muted); line-height: 1.65; max-width: 28em; word-break: auto-phrase; }
 .figcap strong { color: var(--ink); }
 .figcap code { font-size: .78rem; }
 
@@ -454,19 +454,19 @@ a.doc:focus-visible {
 .snaparrow { align-self: flex-start; margin-top: 22px; color: color-mix(in srgb, var(--brand-a) 72%, transparent); font-weight: 800; font-size: 1.15rem; }
 
 /* p9 — ブランチ＝付箋（ポインタ）：commit 列 + tip に付箋 main + HEAD + 前進する ghost */
-.brfig { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding-top: 34px; }
+.brfig { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding-top: 40px; }
 .brlane { display: flex; align-items: center; }
 .cdot {
-  position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .84rem; color: #fff;
+  font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .9rem; color: #fff;
   background: var(--brand-b); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-b) 20%, transparent);
 }
-.cedge { width: 30px; height: 4px; background: var(--brand-b); }
+.cedge { width: 38px; height: 4px; background: var(--brand-b); }
 .cdot.is-ghost { color: var(--muted); background: transparent; border: 2px dashed color-mix(in srgb, var(--muted) 55%, transparent); box-shadow: none; }
 .cedge.is-ghost { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--muted) 50%, transparent) 0 6px, transparent 6px 13px); }
 /* p9 branch-figure の付箋タグ（.cdot 内に限定＝汎用 .tag が .cover__series の SERIES バッジへ漏れるのを防ぐ） */
-.cdot .tag { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); white-space: nowrap; }
+.cdot .tag { position: absolute; left: 50%; top: -36px; transform: translateX(-50%); white-space: nowrap; }
 .cdot .tag__k {
   display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .74rem;
   color: #1a1205; background: var(--brand-a); padding: .16rem .5rem; border-radius: .32rem;
@@ -478,7 +478,7 @@ a.doc:focus-visible {
 }
 .cdot .tag.is-ghost .tag__k { color: var(--muted); background: transparent; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); box-shadow: none; }
 .cdot .tag.is-ghost::after { border-top-color: color-mix(in srgb, var(--muted) 55%, transparent); }
-.brhead { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .4rem; font-size: .82rem; color: var(--ink-soft); text-align: center; }
+.brhead { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem .45rem; font-size: .88rem; color: var(--ink-soft); text-align: center; }
 .chip {
   display: inline-flex; align-items: center;
   font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .76rem;
@@ -602,6 +602,49 @@ a.doc:focus-visible {
 .agenda-thesis .ico { color: var(--brand-a); font-size: 1.35rem; }
 .agenda-thesis strong { color: var(--brand-a); }
 
+/* ---- Canonical map and branch model: projector-first hierarchy ---- */
+.area-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: .45rem;
+  align-items: stretch;
+}
+.area-map .flow-step {
+  min-width: 0;
+  justify-content: center;
+  gap: .35rem;
+  padding: .9rem .65rem;
+}
+.area-map .flow-step .k { font-size: 1.02rem; }
+.area-map .flow-step .d { color: var(--ink-soft); font-size: .82rem; line-height: 1.4; }
+.area-map .flow-arrow { min-width: 2.6rem; }
+.area-map .flow-arrow b { font-size: 1.25rem; }
+.area-map .flow-arrow small { color: var(--ink-soft); font-size: .74rem; }
+.area-return--map {
+  display: grid;
+  width: min(100%, 47rem);
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: .7rem 1rem;
+  border-radius: .75rem;
+  font-size: .83rem;
+  line-height: 1.45;
+}
+.area-return__command {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--brand-a);
+  white-space: nowrap;
+}
+.branch-model {
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: 1.45rem;
+  align-items: center;
+}
+.branch-model .figwrap { min-height: 270px; }
+.branch-model .figcap { max-width: 31em; }
+
 /* ---- Metaphor preview ---- */
 .metaphor-preview {
   display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center;
@@ -633,7 +676,7 @@ a.doc:focus-visible {
 
 /* ---- Ahead / behind / diverged visual states ---- */
 .sync-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: .9rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem;
 }
 .sync-state {
   position: relative;
@@ -641,7 +684,7 @@ a.doc:focus-visible {
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: var(--surface); box-shadow: var(--surface-shadow);
-  padding: .7rem .8rem .65rem;
+  padding: .82rem .9rem .8rem;
 }
 .sync-state::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c, var(--brand-a));
@@ -655,8 +698,8 @@ a.doc:focus-visible {
 .sync-state__head strong {
   color: var(--c); font-family: 'JetBrains Mono', monospace; font-size: .88rem;
 }
-.sync-state__head span { color: var(--muted); font-size: .64rem; }
-.sync-state svg { display: block; width: 100%; height: 6.4rem; overflow: visible; }
+.sync-state__head span { color: var(--ink-soft); font-size: .72rem; }
+.sync-state svg { display: block; width: 100%; height: 7.35rem; overflow: visible; }
 .sync-state .track { stroke: color-mix(in srgb, var(--ink-soft) 42%, transparent); stroke-width: 3; fill: none; }
 .sync-state .track.is-local { stroke: color-mix(in srgb, var(--brand-a) 74%, transparent); }
 .sync-state .node { fill: var(--bg-1); stroke: var(--ink-soft); stroke-width: 2.2; }
@@ -664,8 +707,8 @@ a.doc:focus-visible {
 .sync-state .node.is-local { fill: var(--brand-a); stroke: var(--brand-a); }
 .sync-state .node.is-new { fill: var(--c); stroke: var(--c); }
 .sync-state .tagbox { fill: color-mix(in srgb, var(--bg-1) 86%, transparent); stroke: var(--line); }
-.sync-state text { fill: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 700; }
-.sync-state__action { color: var(--ink-soft); font-size: .72rem; line-height: 1.35; text-align: center; }
+.sync-state text { fill: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; }
+.sync-state__action { color: var(--ink-soft); font-size: .8rem; line-height: 1.4; text-align: center; }
 .sync-state__action strong { color: #fff; }
 
 /* ---- Scenario before / after ---- */
@@ -710,6 +753,11 @@ a.doc:focus-visible {
 }
 .command-sequence code { font-size: .78rem; }
 .command-sequence__why { margin-top: .15rem; color: var(--muted); font-size: .67rem; line-height: 1.35; }
+.command-sequence--stages .command-sequence__wide { grid-column: 1 / -1; }
+.command-evidence-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .8rem; margin-top: .35rem;
+}
+.command-evidence-grid__wide { grid-column: 1 / -1; }
 
 /* ---- Sources / next action ---- */
 .source-list { display: grid; grid-template-columns: 1fr 1fr; gap: .42rem .8rem; margin-top: .8rem; }

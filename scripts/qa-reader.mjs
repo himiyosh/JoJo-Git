@@ -53,6 +53,34 @@ const server = await startStaticServer({
   spaFallback: true,
   spaFallbackStatus: 404,
 })
+const waitForReaderThumbnails = async (page) => {
+  const loadedThumbnails = await page.locator('.reader-slide__figure img').evaluateAll(async (images) => {
+    for (const image of images)
+      image.loading = 'eager'
+
+    await Promise.all(images.map((image) => {
+      if (image.complete) {
+        if (image.naturalWidth > 0)
+          return Promise.resolve()
+        return Promise.reject(new Error(`thumbnail failed to load: ${image.currentSrc || image.src}`))
+      }
+
+      return new Promise((resolve, reject) => {
+        image.addEventListener('load', resolve, { once: true })
+        image.addEventListener(
+          'error',
+          () => reject(new Error(`thumbnail failed to load: ${image.currentSrc || image.src}`)),
+          { once: true },
+        )
+      })
+    }))
+
+    return images.length
+  })
+
+  if (loadedThumbnails !== expectedSlides)
+    fail(`Reader loaded ${loadedThumbnails}/${expectedSlides} thumbnails for screenshot QA`)
+}
 let browser
 
 try {
@@ -226,9 +254,11 @@ try {
   if (process.env.QA_SCREENSHOTS === '1') {
     const screenshotDir = path.resolve('_qa/reader')
     await fs.mkdir(screenshotDir, { recursive: true })
+    await waitForReaderThumbnails(page)
     await page.screenshot({ path: path.join(screenshotDir, 'mobile.png'), fullPage: true })
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto(`${server.baseUrl}reader/`, { waitUntil: 'networkidle' })
+    await waitForReaderThumbnails(page)
     await page.screenshot({ path: path.join(screenshotDir, 'desktop.png'), fullPage: true })
   }
 

@@ -128,7 +128,7 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
     <ul>
       <li>変更が<strong>4つのエリアのどこにあるか</strong>言える</li>
       <li>履歴を<strong>写真と付箋</strong>で読める</li>
-      <li>共有済みかを見て <span class="nw"><strong>merge / rebase</strong> を選べる</span></li>
+      <li>履歴に残す単位を見て <span class="nw"><strong>merge / squash / rebase</strong> を選べる</span></li>
     </ul>
   </div>
 </div>
@@ -151,7 +151,7 @@ JoJo シリーズ第2弾です。最初に「Git はコマンド暗記の道具�
   <div class="agenda-item"><span class="agenda-item__no">01</span><div><div class="agenda-item__title">4つのエリア</div><div class="agenda-item__desc">変更が置かれる場所を先に知る</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">02</span><div><div class="agenda-item__title">写真と付箋</div><div class="agenda-item__desc">commit / branch / HEAD の核</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">03</span><div><div class="agenda-item__title">サーバーとの同期</div><div class="agenda-item__desc">clone / fetch / pull / fork</div></div></div>
-  <div class="agenda-item"><span class="agenda-item__no">04</span><div><div class="agenda-item__title">履歴の合流</div><div class="agenda-item__desc">FF / merge / rebase の判断</div></div></div>
+  <div class="agenda-item"><span class="agenda-item__no">04</span><div><div class="agenda-item__title">履歴の合流</div><div class="agenda-item__desc">FF / merge / squash / rebase</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">05</span><div><div class="agenda-item__title">実務シナリオ</div><div class="agenda-item__desc">確認 → 整列 → 共有をつなぐ</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">06</span><div><div class="agenda-item__title">復旧</div><div class="agenda-item__desc">退避・取り消し・救出・競合</div></div></div>
   <div class="agenda-item"><span class="agenda-item__no">07</span><div><div class="agenda-item__title">判断軸と次の一歩</div><div class="agenda-item__desc">明日試す一周と公式資料</div></div></div>
@@ -184,7 +184,7 @@ chapter: "01 · 地図"
 
 # 4つのエリアで現在地が分かる <Ico name="map" class="h1ico"/>
 
-<div class="flow mt-5">
+<div class="flow area-map mt-5">
   <div class="flow-step"><span class="k">Working Tree</span><span class="d">作業中のファイル</span></div>
   <div class="flow-arrow"><b>→</b><small>git add</small></div>
   <div class="flow-step"><span class="k">Staging</span><span class="d">次のコミットの予約</span></div>
@@ -194,10 +194,9 @@ chapter: "01 · 地図"
   <div class="flow-step"><span class="k">Remote</span><span class="d">origin ／ 共有履歴</span></div>
 </div>
 
-<div class="area-return">
-  <Ico name="download"/>
-  <code>git fetch</code>
-  <span>Remote の履歴を<strong>取得</strong>し、Local Repo の追跡参照を更新。作業中のファイルは変えない</span>
+<div class="area-return area-return--map">
+  <span class="area-return__command"><Ico name="download"/><code>git fetch</code></span>
+  <span><strong>Remote の履歴</strong>を取得し、<strong>Local Repo 内の追跡参照</strong>を更新。作業中のファイルは変えない</span>
 </div>
 
 <div class="tk concl">コマンドは、<strong>どの状態をどこへ動かすか</strong>を指示している。</div>
@@ -323,7 +322,7 @@ chapter: "02 · メンタルモデル"
 
 # <span class="gterm" data-term="branch">ブランチ</span>はコミットを指す付箋 <Ico name="bookmark" class="h1ico"/>
 
-<div class="cols cols-2 mt-5">
+<div class="cols cols-2 branch-model mt-5">
 
 <div>
 
@@ -352,10 +351,10 @@ chapter: "02 · メンタルモデル"
     <div class="cedge is-ghost"></div>
     <div class="cdot is-ghost">D<div class="tag is-ghost"><span class="tag__k">main</span></div></div>
   </div>
-  <div class="brhead">いま <span class="chip">main</span> の <strong>C</strong> にいる。だから <span class="chip k-head">HEAD</span> ＝ <strong>C</strong></div>
+  <div class="brhead"><span class="chip k-head">HEAD</span><span class="ar">→</span><span class="chip">main</span><span class="ar">→</span><strong>C</strong><span class="muted">（現在地）</span></div>
 </div>
 
-<div class="figcap"><span class="chip k-head">HEAD</span> は正確には <strong>main を通して</strong> C を指す（HEAD→main→C）。新しく <strong>D</strong> を作ると <strong>main</strong>（と HEAD）が <strong>D</strong> へ動く＝<span class="nw">動くのは付箋だけ</span>で、A・B・C はそのまま。</div>
+<div class="figcap">新しく <strong>D</strong> を作ると <strong>main と HEAD</strong> が D へ進む。<span class="nw">A・B・C は動かず</span>、<span class="nw">動くのは付箋だけ</span>。</div>
 
 <div class="note mt-2"><span class="gterm" data-term="detached-head"><strong>detached HEAD</strong></span> で commit したら、<span class="nw">付箋で救出：</span><code>git switch -c rescue</code></div>
 
@@ -577,10 +576,10 @@ chapter: "04 · 合流"
 
 # ブランチを<span class="grad">合流</span>する
 
-<p class="section__lead">behind / diverged を解消する 2 つの道 —— <span class="nw">merge と rebase。</span></p>
+<p class="section__lead">分岐と共有状況、履歴に残す単位から、合流方法を選ぶ。</p>
 
 <!--
-分岐した履歴を再び一つにする方法を扱います。最初に分岐がない fast-forward を確認し、その後に merge と rebase を比べます。判断軸は「履歴をきれいに見せたいか」ではなく、他の人がそのコミットをすでに参照しているかです。共有済み履歴を書き換えない安全性を優先し、各ページで「こんなとき」「こうなる」「代表コマンド」を同じ位置で読みます。
+分岐した履歴を再び一つにする方法を扱います。最初に分岐がない fast-forward、次に通常 merge、squash merge、rebase を順に比べます。判断軸は見た目の好みではなく、個別コミットを追跡するか、PR単位へ畳むか、未共有履歴を積み直すかです。squash後のbranch整理では、祖先判定だけに頼らず内容を確かめる安全手順まで扱います。
 -->
 
 ---
@@ -677,6 +676,124 @@ gitGraph
 
 ---
 
+# <span class="gterm" data-term="squash-merge">squash merge</span>はPRを新しい1コミットへ畳む <Ico name="layers" class="h1ico"/>
+
+<div class="lead mt-2"><code>feature</code> の A–B–C が持つ<strong>合計差分</strong>を、target の <code>main</code> 上へ新しい <strong>S</strong> として取り込む。</div>
+
+<div class="scenario-compare">
+  <div class="scenario-panel">
+    <div class="scenario-panel__title">BEFORE｜source branch</div>
+    <div class="scenario-lane"><span class="scenario-lane__label">main</span><div class="scenario-history"><span class="scenario-node">O</span></div></div>
+    <div class="scenario-lane"><span class="scenario-lane__label">feature</span><div class="scenario-history"><span class="scenario-node">O</span><span class="scenario-edge"></span><span class="scenario-node is-local">A</span><span class="scenario-edge"></span><span class="scenario-node is-local">B</span><span class="scenario-edge"></span><span class="scenario-node is-local">C</span></div></div>
+    <div class="scenario-summary">試行錯誤を含む複数commit</div>
+  </div>
+  <div class="scenario-arrow" aria-hidden="true">→</div>
+  <div class="scenario-panel is-goal">
+    <div class="scenario-panel__title">AFTER｜target branch</div>
+    <div class="scenario-lane"><span class="scenario-lane__label">main</span><div class="scenario-history"><span class="scenario-node">O</span><span class="scenario-edge"></span><span class="scenario-node is-local">S</span></div></div>
+    <div class="scenario-lane"><span class="scenario-lane__label">feature</span><div class="scenario-history"><span class="scenario-node">O</span><span class="scenario-edge"></span><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span></div></div>
+    <div class="scenario-summary">mainに入るのはA/B/Cではなく、新しいS</div>
+  </div>
+</div>
+
+<div class="cmd mt-3"><span class="cmd__lbl">GitHub PR</span><code>gh pr merge &lt;番号&gt; --squash</code><span class="cmd__cap">mainへの直接pushではない</span></div>
+
+<div class="tk concl">A/B/CのSHAと <strong>SのSHAは別物</strong>。<a class="doc" href="https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges" target="_blank" rel="noopener">GitHub Docs</a></div>
+
+<!--
+図は左から右へ読みます。feature の A・B・C をそのまま main の祖先へ接続するのではなく、三つの合計差分から新しい S を作り、target branch の main へ追加します。GitHub CLI の例は既存PRをsquash mergeする操作で、mainへ直接pushする例ではありません。source branchを削除するまではA・B・Cも残り、Sとは別のSHAを持つことを強調します。
+-->
+
+---
+
+# squashはPR単位で残し、<br><span class="nw">commit粒度を畳む</span> <Ico name="scales" class="h1ico"/>
+
+<div class="cols cols-2 mt-4">
+
+<div class="card good">
+
+### <Ico name="check"/> mainで得るもの
+
+- 機能・PR単位の<strong>短い履歴</strong>
+- 取り消すときの対象が<strong>S 1個</strong>
+- WIPや修正commitをtarget履歴へ持ち込まない
+
+</div>
+
+<div class="card warn">
+
+### <Ico name="warning"/> mainで畳まれるもの
+
+- 元commitごとの<strong>粒度・順序・個別メッセージ</strong>
+- <strong>commit別のauthor情報</strong>を追う手掛かり
+- source SHAとtarget SHAの<strong>同一性</strong>
+
+</div>
+
+</div>
+
+<div class="note mt-4"><Ico name="bulb"/> A・B・Cが「完全に消える」のではない。source branchやreflogに残る場合があるが、<strong>mainの祖先には入らない</strong>。</div>
+
+<div class="tk concl">個別commitを監査するなら<strong>通常merge</strong>、PR単位の読みやすさなら<strong>squash</strong>。常に一択ではない。</div>
+
+<!--
+左はsquash mergeの利点、右は引き換えにtarget branchで失う追跡粒度です。S一つをrevertすればPR全体を取り消しやすい一方、A・B・Cの順序や個別メッセージ、author情報はmainの独立commitとしては残りません。ただし元commitが世界中から即消えるわけではありません。監査やbisectで個別commitを追いたいチームは通常merge、PR単位で読むチームはsquashを選びます。
+-->
+
+---
+
+# squash後は、祖先判定と内容反映が一致しない <Ico name="warning" class="h1ico"/>
+
+<div class="cols cols-2 mt-4">
+
+<div>
+  <div class="scenario-panel is-goal">
+    <div class="scenario-panel__title">SQUASH後｜祖先関係</div>
+    <div class="scenario-lane"><span class="scenario-lane__label">main</span><div class="scenario-history"><span class="scenario-node">O</span><span class="scenario-edge"></span><span class="scenario-node is-local">S</span></div></div>
+    <div class="scenario-lane"><span class="scenario-lane__label">feature</span><div class="scenario-history"><span class="scenario-node">O</span><span class="scenario-edge"></span><span class="scenario-node">A</span><span class="scenario-edge"></span><span class="scenario-node">B</span><span class="scenario-edge"></span><span class="scenario-node">C</span></div></div>
+  </div>
+  <div class="scenario-summary">変更内容は同じでも、A/B/C は S の祖先ではない</div>
+</div>
+
+<div class="stack gap-sm">
+  <div class="card accent"><div class="cmd"><code>git branch --merged main</code></div><p>mainからtipへ<strong>到達できるbranch</strong>だけを列挙</p></div>
+  <div class="card warn"><div class="cmd"><code>git branch -d feature</code></div><p><strong class="nw">HEADまたは設定済みの追跡先</strong>への祖先判定で、<strong class="nw">未mergeとして拒否</strong>し得る</p></div>
+</div>
+
+</div>
+
+<div class="note mt-4"><Ico name="warning"/> 拒否は「HEADまたは追跡先からA/B/Cへ到達できない」という意味。<strong>変更が未反映という証明ではない</strong>。</div>
+
+<div class="tk concl">squash後は、祖先関係だけで「消してよい／未反映」を決めない。<a class="doc" href="https://git-scm.com/docs/git-branch" target="_blank" rel="noopener">git-branch</a></div>
+
+<!--
+ここが通常mergeとの重要な差です。squashではmainに新しいSを作るため、A・B・Cはmainの祖先になりません。`branch --merged main` はmainからの到達可能性、`branch -d` は設定済みの追跡先（upstream branch）、なければHEADからの到達可能性を見ます。内容の同一性ではないため、拒否は安全弁として正常でも未反映の証明にはなりません。次ページでPR・作業ツリー・内容の順に証拠を集めます。
+-->
+
+---
+
+# 削除は「PR・作業・内容」の3段階で確認 <Ico name="search" class="h1ico"/>
+
+<ol class="command-sequence command-sequence--stages">
+  <li><span class="command-sequence__no">1</span><div><strong>PR</strong><br><code>gh pr view &lt;番号&gt; --json state,mergedAt</code><br><code>gh pr list --head feature --state open</code><div class="command-sequence__why">対象PRがMERGEDで、同じbranchのopen PRがないか</div></div></li>
+  <li><span class="command-sequence__no">2</span><div><strong>worktree</strong><br><code>git worktree list</code><br><code>git -C &lt;path&gt; status --short</code><div class="command-sequence__why">対象の場所と、未保存変更がないことを確認</div></div></li>
+  <li class="command-sequence__wide"><span class="command-sequence__no">3</span><div><strong>内容</strong><div class="command-evidence-grid">
+    <div><code>git diff --quiet main feature</code><div class="command-sequence__why">treeが同じなら終了code 0</div></div>
+    <div><code>git cherry main feature</code><div class="command-sequence__why"><code>-</code>は同等patchあり。squash後は<code>+</code>も残り得る</div></div>
+    <div class="command-evidence-grid__wide"><strong>必要時：</strong><code>git cherry</code>だけで判定できなければ、合成差分とSのpatch IDを比較（補足参照）</div>
+  </div></div></li>
+</ol>
+
+<div class="note mt-3"><strong>確認問題：</strong><code>git branch -d feature</code> が拒否したら、最初に <code>-D</code> を付ける？ <strong>答え：いいえ。</strong><br>全部を確認し、<strong>dirty・固有commit・固有file・tree差分</strong>を1つでも見つけたら削除しない。</div>
+
+<div class="tk concl"><code>git branch -D</code> は拒否直後の答えではない。<a class="doc" href="https://git-scm.com/docs/git-cherry" target="_blank" rel="noopener">git-cherry</a> / <a class="doc" href="https://git-scm.com/docs/git-patch-id" target="_blank" rel="noopener">git-patch-id</a></div>
+
+<!--
+答えは「すぐに-Dを付けない」です。PRがmergedでopen PRがなく、対象worktreeがcleanで、mainとfeatureのtreeに差がないことを確認します。`git cherry`の`-`は同等patchがmainにある証拠ですが、複数commitのsquashでは`+`も残り得ます。必要なら`git diff $(git merge-base main feature)..feature | git patch-id --stable`と`git show S | git patch-id --stable`の先頭IDを比較します。
+-->
+
+---
+
 # <span class="gterm" data-term="merge-rebase">rebase</span>は土台を置き直す <Ico name="rebase" class="h1ico"/>
 
 <div class="cols cols-2 mt-4">
@@ -720,23 +837,27 @@ gitGraph
 
 ---
 
-# 共有後はmerge、共有前はrebase <Ico name="scales" class="h1ico"/>
+# 合流は「何を履歴に残すか」で選ぶ <Ico name="scales" class="h1ico"/>
 
-<div class="mt-4">
-
-| | merge | rebase |
-|---|---|---|
-| 履歴の形 | **分岐＆合流** | **一直線** |
-| コミット ID | 変わらない | **変わる** |
-| 共有済みコミット | **書き換えない** | 原則避ける |
-| 向く場面 | 共同作業の合流 | <span class="nw">未共有の自分用</span>を最新追従 |
-
+<div class="stack gap-sm mt-4">
+  <div class="row rowline accent">
+    <div class="row__head"><span class="row__ico"><Ico name="merge"/></span><span class="row__title">通常 merge</span></div>
+    <div class="row__body"><strong>元commitと合流点M</strong>を残す。監査や個別commitの追跡向け。</div>
+  </div>
+  <div class="row rowline accent-b">
+    <div class="row__head"><span class="row__ico"><Ico name="layers"/></span><span class="row__title">squash merge</span></div>
+    <div class="row__body"><strong>PR単位の新commit S</strong>を残す。読みやすいmainと一括revertを重視。</div>
+  </div>
+  <div class="row rowline">
+    <div class="row__head"><span class="row__ico"><Ico name="rebase"/></span><span class="row__title">rebase</span></div>
+    <div class="row__body">未共有commitを<strong>新しい土台へ積み直す</strong>。他者が参照済みなら原則避ける。</div>
+  </div>
 </div>
 
-<div class="tk concl"><Ico name="bulb"/> <span class="mk">自分だけの未共有コミット</span>は rebase、共有済みなら merge。</div>
+<div class="tk concl"><Ico name="bulb"/> <strong>追跡粒度</strong>ならmerge、<strong>PR単位</strong>ならsquash、<strong>未共有の土台替え</strong>ならrebase。</div>
 
 <!--
-表を上から読み、最後に共有済みかどうかへ戻ります。merge は分岐と合流を残し、既存コミット ID を変えません。rebase は自分の変更を新しい土台で作り直し、一直線にします。重要なのは main や feature というブランチ名ではなく、そのコミットを他の人がすでに取得・参照しているかです。未共有の自分用なら rebase、共有済みなら merge を基本ルールにします。
+三つを上から読みます。通常mergeはsource commitを祖先として残すので監査やbisectで個別commitを追いやすく、squash mergeはPR全体を新しいSへ畳むのでmainを機能単位で読みやすくします。rebaseは未共有の自分用commitを新しい土台へ適用し直す操作です。「常にsquashが正解」ではありません。チームの監査要件、revert単位、共有状況に合わせてリポジトリの運用ルールを優先します。
 -->
 
 ---
@@ -941,14 +1062,14 @@ chapter: "07 · まとめ"
   <div class="pillar"><span class="pillar__k">commit</span><span class="pillar__d">比較と復旧の手掛かりになる<strong>スナップショット</strong></span></div>
   <div class="pillar"><span class="pillar__k">branch / HEAD</span><span class="pillar__d">履歴を指す付箋と<strong>現在地</strong></span></div>
   <div class="pillar"><span class="pillar__k">fetch / status</span><span class="pillar__d">作業を変えず<strong>比較対象と差を観測</strong></span></div>
-  <div class="pillar"><span class="pillar__k">FF / merge / rebase</span><span class="pillar__d">分岐と<strong>共有済みか</strong>で合流方法を選ぶ</span></div>
+  <div class="pillar"><span class="pillar__k">FF / merge / squash / rebase</span><span class="pillar__d">分岐、共有状況、<strong>残す履歴単位</strong>で選ぶ</span></div>
   <div class="pillar"><span class="pillar__k">stash / revert / reflog</span><span class="pillar__d">消す前に<strong>退避・取り消し・救出</strong></span></div>
 </div>
 
 <div class="tk concl">最初の一手はいつも同じ。<code>git status</code> で<strong>「いま、どこ？」</strong>を確かめる。</div>
 
 <!--
-七つを上から読みます。clone と fork はコピーを作る場所、4 areas は変更の置き場所、commit は写真、branch と HEAD は付箋と現在地です。fetch と status で観測し、FF・merge・rebase は分岐と共有状況で選びます。最後は消す前の復旧手段です。受講者には、自分が一番曖昧だった項目を一つ選んでもらい、隣の人へ30秒で説明できるか試してもらいます。
+七つを上から読みます。clone と fork はコピーを作る場所、4 areas は変更の置き場所、commit は写真、branch と HEAD は付箋と現在地です。fetch と status で観測し、FF・通常merge・squash・rebase は分岐、共有状況、残したい履歴単位で選びます。最後は消す前の復旧手段です。受講者には、自分が一番曖昧だった項目を一つ選んでもらい、隣の人へ30秒で説明できるか試してもらいます。
 -->
 
 ---

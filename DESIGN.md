@@ -161,16 +161,17 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。投影�
 - Git グラフでは時間方向を一貫させ、現在位置を HEAD、付箋、強調色で示す。
 - 破線、実線、色には文章ラベルも伴わせる。
 - SVG のテキストは背景とのコントラストと縮小時の可読性を確認する。
+- 「4つのエリア」「HEAD → branch → commit」「ahead / behind」のような基幹図は、補助図ではなくページの主役として十分な面積を与える。原寸980pxで主要ラベル12px未満を避け、contact sheetだけでなく個別ページでも読めることを確認する。
 
 ## 7. Deck structure
 
-全32枚、次の学習順序を維持する。
+全36枚、次の学習順序を維持する。
 
 1. **導入:** 免責、学習ゴール、目次
 2. **地図:** 4つのエリア
 3. **メンタルモデル:** commit、branch、HEAD
 4. **同期:** clone、shallow clone、fetch、pull、push、fork、ahead / behind
-5. **合流:** fast-forward、merge、rebase
+5. **合流:** fast-forward、通常 merge、squash merge、rebase、squash後の安全なbranch整理
 6. **実例:** 状態確認から push まで
 7. **復旧:** stash、revert、reflog、conflict
 8. **まとめ:** 判断軸、翌日の練習、公式資料
@@ -193,6 +194,10 @@ Slidev は画面幅に合わせてキャンバス全体を拡縮する。投影�
 - `fetch` で観測を更新してから ahead / behind を判断する。
 - `pull` を「fetch + merge」とだけ定義しない。
 - merge と rebase を好みで選ばせず、共有済みか、履歴を書き換えてよいかで判断する。
+- squash merge はsource commit群の合計差分からtarget上へ新commitを作る方式とし、source SHAとsquash SHAが異なること、個別commitの粒度とauthor情報の一部がtarget履歴で畳まれることを同時に示す。
+- 通常 mergeは個別commit追跡、squash mergeはPR単位の読みやすさという判断軸を示し、「常にsquashが正解」と一般化しない。
+- squash後はsource tipがtargetの祖先にならない。`branch --merged <target>` はtargetから、`branch -d` は設定済みの追跡先（upstream branch）またはHEADからの到達可能性で判定するため、内容が反映済みでも未mergeと判断し得る。削除前にPR状態、open PR、worktreeのclean、tree差分、`git cherry`、必要時のpatch IDを確認する。
+- `git cherry` の `-` は個別patchと同等なcommitがupstreamにある証拠だが、複数commitを1つへsquashした場合は `+` が残り得るため、単独の削除判定に使わない。
 - `reset --hard`、強制 push、履歴削除は初心者の標準手順として置かない。
 - conflict は失敗として脅さず、対象を確認し、内容を選び、add し、続行する手順として示す。
 - 復旧可能性を断定しない。reflog にも保持期間と到達可能性の制約がある。
@@ -312,6 +317,8 @@ npm run export:png
 - clone / shallow clone / fork
 - ahead / behind / diverged の3状態
 - merge / rebase 比較
+- squash merge のbefore / after、利点と損失、祖先判定の罠
+- squash後のbranch / worktree整理に使う安全確認と確認問題
 - 実例の前提図と6コマンド
 - 復旧
 - conflict

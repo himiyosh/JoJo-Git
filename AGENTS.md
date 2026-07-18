@@ -64,6 +64,8 @@ DOM、navigation、responsiveなどのWeb規則はReaderへ必要な場合に限
 - `origin/main` は remote-tracking branch であり、サーバー上のブランチそのものとして説明しません。
 - `git pull` は設定により merge または rebase になるため、単一の挙動として断定しません。
 - merge / rebase の判断では、共有済みの履歴を書き換えない安全性を優先します。
+- squash merge は、source branch の複数commitそのものをtargetへ入れる操作ではなく、合計差分からtarget上に新しい1commitを作る方式として説明します。「元commitが完全に消える」とは断定しません。
+- squash merge 後のbranch整理は、`branch --merged` や `branch -d` の祖先判定だけで決めません。PR、open PR、worktreeのclean、tree差分、必要ならpatch equivalenceを確認し、`git branch -D` を拒否直後の主解にしません。
 - 破壊的な操作を主解として示さず、`status`、`fetch`、`stash`、`revert`、`reflog` など確認・退避・復旧の導線を併記します。
 - 全スライドに、本文の読み上げではない150〜350字の読者向け登壇者ノートを付けます。章扉も、章の目的、読み順、省略条件のいずれかを含めます。
 - 登壇者ノートは `/reader/` へ公開されます。秘密、個人情報、社内限定URL、公開前メモを置かず、非公開情報は別の管理場所へ分離します。
@@ -100,7 +102,7 @@ DOM、navigation、responsiveなどのWeb規則はReaderへ必要な場合に限
 2. `npm run qa` と `npm run build` で変更前の状態を把握する。
 3. 本文、登壇者ノート、スタイル、README、利用者影響がある場合の `CHANGELOG.md` を必要な範囲でまとめて更新する。
 4. `npm run qa`、`npm run build:pages`、`npm run qa:pages` を実行する。`build` は正式Readerも同時生成し、`qa:pages` はデッキとReaderの両方を検査する。
-5. 視覚変更では `QA_SCREENSHOTS=1 npm run qa:layout`、`QA_SCREENSHOTS=1 npm run qa:reader`、または `npm run export:png` で全32枚とReaderを確認する。章扉変更時は全章扉を、文章変更時は実レンダリング行を確認する。
+5. 視覚変更では `QA_SCREENSHOTS=1 npm run qa:layout`、`QA_SCREENSHOTS=1 npm run qa:reader`、または `npm run export:png` で全36枚とReaderを確認する。章扉変更時は全章扉を、文章変更時は実レンダリング行を確認する。
 6. 発表者ビュー、キーボード操作、外部リンク、PDF / PNG 出力に影響がないことを確認する。
 
 ## 完了条件

@@ -7,18 +7,20 @@
 ### Highlights
 
 - スマートフォン、全文検索、キーボード、印刷に対応する静的Readerを追加し、投影スライドと同じ教材を通常のWeb文書として読めるようにしました。
-- Git初学者向けの学習導線を全32枚へ再構成し、clone、shallow clone、fetch、pull、forkを「どのコピーを、どこへ作る／更新するか」から比較できるようにしました。
+- Git初学者向けの学習導線を全36枚へ再構成し、clone、shallow clone、fetch、pull、forkを「どのコピーを、どこへ作る／更新するか」から比較できるようにしました。
 
 ### Added
 
 - 全スライドの公開登壇者ノート、投影サムネイル、外部出典から `/reader/` を自動生成するbuildと、no-JS・モバイル・印刷・Pages baseを確認するQAを追加しました。
 - detached HEAD、ahead / behind / diverged、merge / rebase、stash、revert、reflogを、安全な次の一手と復旧導線まで含めて説明しました。
+- squash mergeを通常 merge / fast-forward / rebaseと比較し、PR単位の利点、失われる追跡粒度、squash後のbranch / worktree整理に必要な安全確認まで追加しました。
 - 目次、公式資料、用語集との往復を整え、Readerと投影スライドのどちらからも調べ直せるようにしました。
 
 ### Changed
 
 - 「4つのエリア」「コミットは写真」「ブランチは付箋」を軸に、コマンド列挙より先に状態と判断基準を理解する7章構成へ改めました。
 - 数字付き章扉を章題領域と章番号領域へ分離し、Gitオレンジ、濃紺、白を中心とした視覚階層を全ページで統一しました。
+- 「4つのエリア」「HEADとbranch」「ahead / behind」の基幹図を拡大し、投影時に操作ラベルと参照の動きを追いやすくしました。
 - READMEを閲覧者優先の順序へ変更し、投影スライド、Reader、開発・公開手順の役割を分けました。
 
 ### Fixed
