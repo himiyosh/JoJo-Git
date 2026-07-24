@@ -1,17 +1,17 @@
 name: Deploy Slidev to GitHub Pages
 
 on:
-  # main への push で自動公開
+  # 既定ブランチへの push で自動公開
   push:
-    branches: [main]
+    branches:
+      - himiyosh-jojo-slide-agent
+      - main
   # 手動実行も可能
   workflow_dispatch:
 
-# GitHub Pages へのデプロイに必要な権限
+# 既定権限（最小権限）
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # 同時実行を1つに（進行中のデプロイはキャンセルしない）
 concurrency:
@@ -22,6 +22,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,9 +53,6 @@ jobs:
       - name: Check production deck and Reader
         run: npm run qa:pages
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -63,10 +62,16 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
