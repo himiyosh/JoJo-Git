@@ -26,6 +26,7 @@
 - 章番号と章題の重なり、述語やGit用語の不自然な改行、孤立行を修正し、実レンダリング行を自動検査するようにしました。
 - GitHub Pagesのbase-path遷移、用語集から元の語へ戻るフォーカス、Readerの履歴移動と公開ノート検査を修正しました。
 - `origin/main`、`git pull`、fast-forward、merge / rebaseなど、初学者が誤解しやすい説明を公式仕様に沿う表現へ改めました。
+- GitHub Pages公開ワークフローのpush対象を既定ブランチへ合わせ、deploy jobだけに`pages:write`/`id-token:write`を付与して最小権限で公開できるようにしました。
 
 ## [v1.0.0] - 2026-06-27
 

@@ -160,10 +160,10 @@ QA契約を保ったまま実装まで進めます。
 
 ### GitHub Pages で公開する
 
-`.github/workflows/deploy.yml` が `main` への push または手動実行で公開します。
+`.github/workflows/deploy.yml` が既定ブランチへの push または手動実行で公開します。
 
 1. **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定
-2. `main` に push
+2. 既定ブランチに push
 3. `https://<owner>.github.io/<repo>/` を確認
 
 ワークフローはリポジトリ名から base path を動的に設定します。content/layout QA の後にデッキとReaderを同じ成果物へ生成し、Pages/Reader QA を通してから公開します。
